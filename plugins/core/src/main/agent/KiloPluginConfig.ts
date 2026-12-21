@@ -17,7 +17,7 @@ function validateId(label: string, value: string): string | undefined {
 }
 
 function ownershipMarker(sourceId: string, pluginId: string): string {
-	return `// Kilo Desktop managed plugin: ${sourceId}/${pluginId}\n`;
+	return `// Semafour managed plugin: ${sourceId}/${pluginId}\n`;
 }
 
 /**
@@ -125,17 +125,18 @@ export class KiloPluginConfig {
 				throw error;
 			}
 
-			const ownedPluginIds: string[] = [];
-			for (const filename of filenames.sort()) {
-				const match = /^anaconda-(.+)\.js$/.exec(filename);
-				const pluginId = match?.[1];
-				if (!pluginId || validateId("plugin id", pluginId)) continue;
-				const contents = await readIfPresent(path.join(this.#pluginDirectory, filename));
-				if (!contents) continue;
-				if (isOwnedBy(contents, sourceId, pluginId)) {
-					ownedPluginIds.push(pluginId);
-				}
-			}
+			const ownedPluginIds = (
+				await Promise.all(
+					filenames.sort().map(async (filename) => {
+						const match = /^anaconda-(.+)\.js$/.exec(filename);
+						const pluginId = match?.[1];
+						if (!pluginId || validateId("plugin id", pluginId)) return undefined;
+						const contents = await readIfPresent(path.join(this.#pluginDirectory, filename));
+						if (!contents || !isOwnedBy(contents, sourceId, pluginId)) return undefined;
+						return pluginId;
+					}),
+				)
+			).filter((pluginId): pluginId is string => pluginId !== undefined);
 			return ownedPluginIds;
 		});
 	}

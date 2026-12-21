@@ -4,7 +4,7 @@ import {
 	KILO_AI_PROVIDER_ID,
 	type CustomAiProvider,
 	type CustomAiProviderApiFormat,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 /**
  * The custom AI provider form's model, its validation and its conversion to

@@ -8,10 +8,10 @@ import {
 	KernelError,
 	KernelTelemetrySink,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
-import { Composer } from "@kilo-desktop/plugin-chat/contracts";
-import { Generation, Models, type GenerateInput } from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
+import { Composer } from "@semafour/plugin-chat/contracts";
+import { Generation, Models, type GenerateInput } from "@semafour/plugin-core/contracts";
 
 import type { GitHost, GitHostOptions } from "./git-host";
 

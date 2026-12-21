@@ -1,4 +1,4 @@
-import type { MethodSpec } from "@kilo-desktop/kernel";
+import type { MethodSpec } from "@semafour/kernel";
 
 /**
  * Writes the zod schemas behind extension points and domain objects as

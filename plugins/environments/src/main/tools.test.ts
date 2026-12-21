@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import type { ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
+import { KernelError } from "@semafour/kernel";
+import type { ToolCallContext } from "@semafour/plugin-core/contracts";
 
 import manifest from "../../plugin.json";
 import { formatEnvironmentsErrorMessage } from "../contracts/common";

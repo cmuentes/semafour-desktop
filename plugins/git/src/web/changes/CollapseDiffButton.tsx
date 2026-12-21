@@ -1,7 +1,7 @@
 import { ChevronDownIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
 
 const COLLAPSE_BUTTON_QA_ID = "git-diff-file-collapse";
 const INTERACTIVE_SELECTOR = "a, button, input, select, textarea, [role='button']";

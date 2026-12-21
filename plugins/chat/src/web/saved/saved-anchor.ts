@@ -1,4 +1,4 @@
-import type { TextQuote } from "@kilo-desktop/ui/lib/reading/text-anchor";
+import type { TextQuote } from "@semafour/ui/lib/reading/text-anchor";
 
 /** Saved text from a reply: the reply it is in and its quote. */
 export interface ChatTextAnchor {

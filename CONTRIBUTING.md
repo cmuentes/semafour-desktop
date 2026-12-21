@@ -1,11 +1,11 @@
-# Contributing to Kilo Desktop
+# Contributing to Semafour
 
-Thanks for your interest in Kilo Desktop. Please read this guide before you open an issue
+Thanks for your interest in Semafour. Please read this guide before you open an issue
 or a pull request.
 
 ## How we work with the community
 
-Kilo Desktop is built by the Kilo team. The source is public so you can read it, build it,
+Semafour is built by the Kilo team. The source is public so you can read it, build it,
 and tell us what you find, but community contributions are not our focus right now.
 
 - **Issues are welcome.** Bug reports and feature requests help us the most. The team
@@ -22,10 +22,10 @@ how-to questions, and discussion, join the [Kilo Discord](https://kilo.ai/discor
 
 ## Reporting issues
 
-1. Search [existing issues](https://github.com/Kilo-Org/kilo-desktop/issues) first, including closed ones. If your problem is
+1. Search [existing issues](https://github.com/Kilo-Org/semafour/issues) first, including closed ones. If your problem is
    already reported, add a 👍 reaction or a comment with new information instead of
    opening a duplicate.
-2. Use the issue template. Include your Kilo Desktop version, update track (Stable or
+2. Use the issue template. Include your Semafour version, update track (Stable or
    Preview), and operating system.
 3. Attach the application log when it helps: **Settings → About → Support** shows where the
    log file is. Copy it, trim the copy to the lines around the problem, and attach the
@@ -54,7 +54,7 @@ issues without action.
   macOS, Visual Studio Build Tools on Windows, `build-essential` on Linux). Windows has
   its own guide: [docs/windows-setup.md](docs/windows-setup.md).
 
-## Developing Kilo Desktop
+## Developing Semafour
 
 ### 1. Install dependencies
 
@@ -76,7 +76,7 @@ pnpm dev
 
 `pnpm dev` (or `pnpm start`) runs the web Vite server on port 5173 and then launches
 Electron pointed at it through `KILO_WEB_DEV_SERVER_URL`. Electron proxies the renderer
-through `kilo-desktop-dev://app/#/`. Don't run `electron-forge start` directly: without the
+through `semafour-dev://app/#/`. Don't run `electron-forge start` directly: without the
 web dev server, the window loads empty.
 
 Use `pnpm dev:web` for the React app alone: the page boots the main kernel in-process and
@@ -88,7 +88,7 @@ explains what works in that mode.
 Browser-mode web tests drive real Chromium, so install the browser once:
 
 ```bash
-pnpm --filter @kilo-desktop/web exec playwright install chromium
+pnpm --filter @semafour/web exec playwright install chromium
 pnpm test
 ```
 
@@ -123,7 +123,7 @@ covers signing, release tracks, and publishing.
 
 ## Writing a plugin
 
-Every feature of Kilo Desktop is a plugin, the shell included. To add or change one, read
+Every feature of Semafour is a plugin, the shell included. To add or change one, read
 [docs/plugins](docs/plugins/README.md) and start from
 [examples/hello-plugin](examples/hello-plugin). A plugin reaches other plugins only through
 the kernel and imports nothing from them except their `./contracts` export; `pnpm lint`
@@ -143,7 +143,7 @@ KILO_LOG_LEVEL=debug pnpm dev
 
 To persist a level across launches, set `"logLevel": "debug"` in `preferences.json` inside
 the app's userData directory (for example,
-`~/Library/Application Support/Kilo Desktop Dev/` on macOS).
+`~/Library/Application Support/Semafour Dev/` on macOS).
 
 ### Local Sentry via Spotlight
 

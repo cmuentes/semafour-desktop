@@ -39,7 +39,7 @@ describe("hasForbiddenDebugArgs", () => {
 		expect(hasForbiddenDebugArgs(["/kilo"], noSwitches)).toBe(false);
 		expect(
 			hasForbiddenDebugArgs(
-				["--user-data-dir=/tmp/profile", "kilo-desktop://app/#/plugins/chat"],
+				["--user-data-dir=/tmp/profile", "semafour://app/#/plugins/chat"],
 				noSwitches,
 			),
 		).toBe(false);

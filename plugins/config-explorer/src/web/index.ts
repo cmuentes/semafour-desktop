@@ -1,8 +1,8 @@
 import { LayersIcon } from "lucide-react";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { DeveloperToolRow } from "@kilo-desktop/plugin-developer/contracts";
-import { RightSidebarPanel } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { DeveloperToolRow } from "@semafour/plugin-developer/contracts";
+import { RightSidebarPanel } from "@semafour/plugin-shell/contracts";
 
 import { ConfigExplorerPanel } from "./ConfigExplorerPanel";
 import { ConfigExplorerToolRow } from "./ConfigExplorerToolRow";

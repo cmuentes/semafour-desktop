@@ -1,5 +1,5 @@
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { cn } from "@semafour/ui/lib/utils";
 import { useAui, useAuiState } from "@assistant-ui/react";
 import { LexicalComposerInput } from "@assistant-ui/react-lexical";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Chats } from "@semafour/plugin-core/contracts";
 
 import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS, PermissionAutoAnswer } from "../../contracts";
 import type { ChatsById } from "./session-chats";

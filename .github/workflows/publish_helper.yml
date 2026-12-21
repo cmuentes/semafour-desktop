@@ -132,7 +132,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pnpm install --frozen-lockfile --ignore-scripts --config.sideEffectsCache=false --filter '@kilo-desktop/desktop...'
+          pnpm install --frozen-lockfile --ignore-scripts --config.sideEffectsCache=false --filter '@semafour/desktop...'
           for forge_bin in node_modules/@electron-forge/cli/dist/electron-forge.js apps/desktop/node_modules/@electron-forge/cli/dist/electron-forge.js; do
             if [[ -f "$forge_bin" ]]; then
               chmod 755 "$forge_bin"
@@ -302,7 +302,7 @@ jobs:
           mkdir -p "$SBOM_DIR"
           VERSION="${RELEASE_TAG#v}"
           ESCAPED_VERSION=$(printf '%s' "$VERSION" | sed 's/[.]/\\./g')
-          NAME_PATTERN="^kilo-desktop_${ESCAPED_VERSION}_${SBOM_PLATFORM}\.sbom\.(cyclonedx|spdx)\.json$"
+          NAME_PATTERN="^semafour_${ESCAPED_VERSION}_${SBOM_PLATFORM}\.sbom\.(cyclonedx|spdx)\.json$"
           ASSETS=()
           while IFS= read -r -d '' entry; do
             name=$(basename "$entry")

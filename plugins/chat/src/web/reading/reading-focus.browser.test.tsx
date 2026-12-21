@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { definePlugin, KernelTelemetrySink, type TelemetryEnvelope } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { Reading, ReadingPresets } from "@kilo-desktop/plugin-shell/contracts";
-import { readingBackgroundStyle } from "@kilo-desktop/ui/lib/reading/reading-theme";
+import { definePlugin, KernelTelemetrySink, type TelemetryEnvelope } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { Reading, ReadingPresets } from "@semafour/plugin-shell/contracts";
+import { readingBackgroundStyle } from "@semafour/ui/lib/reading/reading-theme";
 
 import { chatPaneObject } from "../../contracts";
 import { agentPane, chatSummary } from "../../test/chat-host";

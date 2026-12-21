@@ -6,8 +6,8 @@ import {
 } from "@assistant-ui/react-opencode";
 import type { KiloClient } from "@kilocode/sdk/v2/client";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { KiloServer, ServerConnection } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { KiloServer, ServerConnection } from "@semafour/plugin-core/contracts";
 
 import { ChatSelections } from "../selection/chat-selections";
 import { createDeferredKiloClient } from "./deferred-client";

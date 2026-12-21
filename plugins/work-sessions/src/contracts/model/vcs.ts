@@ -1,4 +1,4 @@
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
 
 /** True while a version control contribution (kilo.git) is present. */
 export const HAS_VCS_KEY = "kilo.work-sessions/hasVcs";

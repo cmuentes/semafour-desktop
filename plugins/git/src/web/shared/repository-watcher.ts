@@ -3,7 +3,7 @@ import type { Query, QueryClient, QueryKey } from "@tanstack/react-query";
 import {
 	createWorkspaceChangeFilter,
 	type FileChangeEvent,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import type { RepositoryQueryMethod } from "./repository-queries";
 

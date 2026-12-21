@@ -2,9 +2,9 @@ import type { AssistantRuntime, Attachment, CompleteAttachment } from "@assistan
 import { useOpenCodeRuntime } from "@assistant-ui/react-opencode";
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import { PromptQueues } from "../../contracts";
 import { KiloAttachmentAdapter } from "./attachment-adapter";

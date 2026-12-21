@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
-import type { DomainObjectAccess, DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import type { DomainObjectAccess, DomainObjectHandle, PluginSdk } from "@semafour/kernel";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	addColumn,

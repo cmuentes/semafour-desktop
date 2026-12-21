@@ -10,9 +10,9 @@ import {
 	RefreshCwIcon,
 } from "lucide-react";
 
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
+import { toast } from "@semafour/ui/components/sonner";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -21,9 +21,9 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type {
 	CondaPackageChange,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Workspace } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { Workspace } from "@semafour/plugin-work-sessions/contracts";
 
 import type { PullRequestEntry } from "../../contracts";
 import { branchAwaitingLookup, visiblePullRequest, workSessionDirectory } from "./select";

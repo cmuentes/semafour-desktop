@@ -1,10 +1,10 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Textarea } from "@kilo-desktop/ui/components/textarea";
+import { cn } from "@semafour/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Input } from "@semafour/ui/components/input";
+import { Textarea } from "@semafour/ui/components/textarea";
 
 function InputGroup({
 	className,

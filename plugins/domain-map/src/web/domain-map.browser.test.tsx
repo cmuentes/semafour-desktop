@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 
-import { expectSettingTargets, renderShell } from "@kilo-desktop/plugin-shell/testing";
+import { expectSettingTargets, renderShell } from "@semafour/plugin-shell/testing";
 
 import {
 	chime,

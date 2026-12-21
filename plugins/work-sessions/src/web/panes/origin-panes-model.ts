@@ -1,5 +1,5 @@
-import { ref } from "@kilo-desktop/kernel";
-import { Chat } from "@kilo-desktop/plugin-core/contracts";
+import { ref } from "@semafour/kernel";
+import { Chat } from "@semafour/plugin-core/contracts";
 
 import type { Pane, PaneArrangementId, WorkSession, WorkSessionPanes } from "../../contracts/model";
 
@@ -7,7 +7,7 @@ import type { Pane, PaneArrangementId, WorkSession, WorkSessionPanes } from "../
  * Origin's saved panes: its main window's localStorage key
  * `kilo-ui:right-panel-state:v3`, a zustand persist value
  * `{ state: { bySessionId } }`. Each session's entry lists its extra tabs, the
- * active tab, the canvas layout (`@kilo-desktop/pane-layout` JSON, read as is)
+ * active tab, the canvas layout (`@semafour/pane-layout` JSON, read as is)
  * and the arrangement; origin showed the session's chat without saving it,
  * in the layout as `agent:<sessionId>`.
  */

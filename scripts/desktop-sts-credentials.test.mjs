@@ -67,7 +67,7 @@ function runExchange(
 		assert.equal(process.env.OSX_NOTARIZATION_KEY, undefined);
 		assert.equal(process.env.OSX_P12_PASSWORD, undefined);
 		assert.equal(process.env.SENTRY_AUTH_TOKEN, ${JSON.stringify(operation === "mac-build" ? undefined : sentryToken)});
-		assert.deepEqual(process.argv.slice(2), ${JSON.stringify(operation === "mac-build" ? ["run", "make"] : ["--filter", "@kilo-desktop/desktop", "run", "publish", "--", "--dry-run"])});
+		assert.deepEqual(process.argv.slice(2), ${JSON.stringify(operation === "mac-build" ? ["run", "make"] : ["--filter", "@semafour/desktop", "run", "publish", "--", "--dry-run"])});
 		if (${mac}) {
 			assert.equal(process.env.APPLE_SIGNING_IDENTITY, 'Developer ID Application: Fixture');
 			assert.equal(process.env.APPLE_API_KEY_ID, ${JSON.stringify(notarization ? notarization.id : undefined)});

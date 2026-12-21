@@ -16,7 +16,7 @@ import {
 	type SendOptions,
 	type TransportOrigin,
 	type TransportResult,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { isTrustedIpcSender } from "../platform/ElectronSecurity.js";
 

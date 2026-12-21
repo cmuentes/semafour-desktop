@@ -5,10 +5,10 @@ import {
 	KernelDataCollection,
 	KernelTelemetrySink,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import type { GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
+} from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
+import { testManifest } from "@semafour/kernel/testing";
+import type { GuestPlugin } from "@semafour/plugin-shell/testing";
 
 import { CHAT_PLUGIN_ID } from "../contracts";
 

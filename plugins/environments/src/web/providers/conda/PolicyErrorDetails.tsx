@@ -2,14 +2,11 @@ import { useState } from "react";
 
 import { LogInIcon } from "lucide-react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import {
-	AnacondaAccount,
-	type AnacondaAccountResult,
-} from "@kilo-desktop/plugin-anaconda/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { AnacondaAccount, type AnacondaAccountResult } from "@semafour/plugin-anaconda/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type {
 	EnvironmentsErrorCode,

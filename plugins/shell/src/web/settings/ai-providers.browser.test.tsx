@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Models, type ModelsState } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Models, type ModelsState } from "@semafour/plugin-core/contracts";
 
 import { AiProviderPanel } from "../../contracts";
 import { contributor, renderShell } from "../../testing";

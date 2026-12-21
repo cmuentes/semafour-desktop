@@ -7,7 +7,7 @@ import type { Readable } from "node:stream";
 import { createInterface } from "node:readline";
 import { promisify, stripVTControlCharacters } from "node:util";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 import { execa } from "execa";
 import isEqual from "lodash/isEqual.js";
 
@@ -25,9 +25,6 @@ const GENERIC_STARTUP_ERROR = "Kilo server failed to start.";
 
 // Dropped from the inherited env so the host shell can't hand the CLI a Kilo credential.
 const INHERITED_KILO_CREDENTIAL_ENV = new Set(["KILO_API_KEY"]);
-
-// The CLI's own default gateway origin, used when nothing injects KILO_API_URL.
-const DEFAULT_KILO_GATEWAY_ORIGIN = "https://api.kilo.ai";
 
 class KiloOperationalError extends Error {}
 
@@ -663,7 +660,7 @@ export class KiloServerManager {
 				password,
 				version,
 				globalDirectory: this.#options.runtimeDirectory,
-				gatewayOrigin: this.#kiloBaseUrl(),
+				gatewayOrigin: this.#options.environment.KILO_API_URL ?? "",
 				pid: child.pid,
 			};
 			this.#connection = connection;
@@ -778,11 +775,6 @@ export class KiloServerManager {
 		return sanitized;
 	}
 
-	// Mirrors the CLI's default; an injected KILO_API_URL (the e2e stub) steers it.
-	#kiloBaseUrl(): string {
-		return this.#options.environment.KILO_API_URL ?? DEFAULT_KILO_GATEWAY_ORIGIN;
-	}
-
 	async #inlineConfigContent(): Promise<string> {
 		const files = await listManagedKiloPluginFiles(this.#options.managedPluginDirectory);
 		// Read at every spawn: the login shell's XDG_CONFIG_HOME may arrive after activation.
@@ -790,7 +782,7 @@ export class KiloServerManager {
 			resolveUserConfigDirectory(this.#options.environment),
 			"AGENTS.md",
 		);
-		return kiloInlineConfigContent(files, this.#kiloBaseUrl(), globalInstructions);
+		return kiloInlineConfigContent(files, globalInstructions);
 	}
 
 	#createEnvironment(password: string, configContent: string): NodeJS.ProcessEnv {
@@ -814,22 +806,9 @@ export class KiloServerManager {
 			// `kilo-cli` on the host OS, making Desktop-spawned events
 			// indistinguishable from terminal usage in PostHog. Set after the
 			// spreads so inherited shell values cannot override attribution.
-			KILO_APP_NAME: "kilo-desktop",
+			KILO_APP_NAME: "semafour",
 			KILO_PLATFORM: "desktop",
 			KILO_TELEMETRY_LEVEL: this.#telemetryEnabled ? "all" : "off",
-			// Anonymous identity attribution: the CLI's Identity takes
-			// KILO_MACHINE_ID over its own persisted telemetry-id, so Desktop's
-			// installation id becomes the CLI's anonymous PostHog distinct_id
-			// and the X-KILOCODE-MACHINEID gateway header. Set after the spreads
-			// so inherited shell values cannot override it.
-			...(this.#options.installationId ? { KILO_MACHINE_ID: this.#options.installationId } : {}),
-			// Kilo Gateway usage attribution: the CLI forwards this as the
-			// X-KILOCODE-FEATURE header. Must match a value in the gateway's
-			// FEATURE_VALUES enum (Kilo-Org/cloud feature-detection.ts) or the
-			// gateway drops it to NULL.
-			KILOCODE_FEATURE: "desktop",
-			// Covers the CLI's env-default paths; the pinned config also sets it.
-			KILO_API_URL: this.#kiloBaseUrl(),
 			KILO_ENABLE_QUESTION_TOOL: "true",
 			KILO_EXPERIMENTAL_MCP_APPS: "true",
 			// Capability advertisement for the managed (UTS) account wire; a legacy CLI ignores it.
@@ -853,8 +832,8 @@ export class KiloServerManager {
 			const upper = name.toUpperCase();
 			if (
 				(upper === "KILO_TELEMETRY_LEVEL" && name !== "KILO_TELEMETRY_LEVEL") ||
-				(upper === "KILO_MACHINE_ID" &&
-					(name !== "KILO_MACHINE_ID" || this.#options.installationId === undefined))
+				upper === "KILO_MACHINE_ID" ||
+				upper === "KILOCODE_FEATURE"
 			) {
 				delete environment[name];
 				continue;

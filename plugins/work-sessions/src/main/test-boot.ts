@@ -1,25 +1,25 @@
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	KernelError,
 	type DomainObjectProvider,
 	type KernelLogger,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel, type MainKernelHost } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel, type MainKernelHost } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testPlugin } from "@semafour/kernel/testing";
 import {
 	Chats,
 	CORE_DEFINITIONS,
 	KiloServer,
 	type ChatSummary,
 	type CreateChatInput,
-} from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
+} from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
 import {
 	Notifications,
 	SHELL_DEFINITIONS,
 	type NotificationContent,
-} from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-shell/contracts";
 
 import manifest from "../../plugin.json";
 import {

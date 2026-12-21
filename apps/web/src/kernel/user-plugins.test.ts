@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { USER_PLUGINS_CHANNEL } from "@kilo-desktop/kernel";
+import { USER_PLUGINS_CHANNEL } from "@semafour/kernel";
 
 import { userPluginRegistrations } from "./user-plugins";
 

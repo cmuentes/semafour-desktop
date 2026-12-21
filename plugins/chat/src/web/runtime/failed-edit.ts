@@ -1,6 +1,6 @@
 import { OpenCodeEditError } from "@assistant-ui/react-opencode";
 
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 /**
  * Reports an edit of a sent prompt that failed (see the runtime's `onEdit`).

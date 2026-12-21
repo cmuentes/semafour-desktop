@@ -10,9 +10,9 @@ import {
 	type MouseEvent,
 } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useApprovePlan } from "../plan/use-approve-plan";
 

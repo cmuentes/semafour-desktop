@@ -2,9 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { ImageOffIcon } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
-import { resolvePathInFolders } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { resolvePathInFolders } from "@semafour/plugin-work-sessions/contracts";
+import { Skeleton } from "@semafour/ui/components/skeleton";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useChatConnection } from "../runtime/chat-connection";
 import { directoryClient } from "../runtime/kilo-client";

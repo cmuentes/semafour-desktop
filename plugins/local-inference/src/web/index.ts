@@ -1,6 +1,11 @@
-import { definePlugin } from "@kilo-desktop/kernel";
-import { ModelSource } from "@kilo-desktop/plugin-chat/contracts";
-import { Navigation, SettingsSection, StatusBarItem } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { ModelSource } from "@semafour/plugin-chat/contracts";
+import {
+	Navigation,
+	OnboardingStep,
+	SettingsSection,
+	StatusBarItem,
+} from "@semafour/plugin-shell/contracts";
 import { ServerIcon } from "lucide-react";
 
 import {
@@ -9,6 +14,7 @@ import {
 	MODEL_LOADING_STATUS_ITEM,
 	ModelServer,
 } from "../contracts/index";
+import { localModelOnboardingStep } from "./LocalModelOnboardingStep";
 import { LocalModelLoadingToast } from "./LocalModelLoadingToast";
 import { localModelSource } from "./model-source";
 import { LocalModelServerSettings } from "./settings/LocalModelServerSettings";
@@ -36,6 +42,7 @@ export const localInferenceWebEntry = definePlugin({
 				() => sdk.domainObjects.get(Navigation),
 			),
 		);
+		sdk.extensions.implement(OnboardingStep, "local-model", localModelOnboardingStep);
 		sdk.extensions.implement(StatusBarItem, MODEL_LOADING_STATUS_ITEM, {
 			kind: "view",
 			Component: LocalModelLoadingToast,

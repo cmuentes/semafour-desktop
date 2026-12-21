@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import type { AiProviderOAuthAuthorization, customAiProviderSchema } from "../../contracts";
 import {

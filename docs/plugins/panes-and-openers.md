@@ -4,7 +4,7 @@ A work session holds **panes**: agent, terminal, browser, files, changes,
 notebook. kilo.work-sessions owns which panes exist (shared by every window,
 in main) and draws them. A plugin adds a **pane kind** and, optionally,
 **openers** that send objects (a file, a URL) to it. The contracts are in
-`@kilo-desktop/plugin-work-sessions/contracts`.
+`@semafour/plugin-work-sessions/contracts`.
 
 ## A pane kind
 
@@ -30,7 +30,7 @@ in main) and draws them. A plugin adds a **pane kind** and, optionally,
 
 ```tsx
 // src/web/index.ts
-import { PaneKind, type PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { PaneKind, type PaneProps } from "@semafour/plugin-work-sessions/contracts";
 
 sdk.extensions.implement(PaneKind, "terminal", { component: TerminalView, icon: TerminalIcon });
 
@@ -114,8 +114,8 @@ sdk.extensions.implement(PaneKind, "files", {
 ```
 
 Return `false` to keep the pane. Guards fail open: one that throws lets the
-pane close, so a bug can never trap the person. `@kilo-desktop/ui` has the
-standard Save / Discard / Cancel dialog (`@kilo-desktop/ui/components/pane-close-dialog`).
+pane close, so a bug can never trap the person. `@semafour/ui` has the
+standard Save / Discard / Cancel dialog (`@semafour/ui/components/pane-close-dialog`).
 
 ## Prefetch
 

@@ -16,21 +16,21 @@ import {
 	type PluginEntry,
 	type PluginRegistration,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
+} from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
 	testPlugin,
-} from "@kilo-desktop/kernel/testing";
-import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.json";
+} from "@semafour/kernel/testing";
+import localInferenceManifest from "@semafour/plugin-local-inference/plugin.json";
 import {
 	LOCAL_INFERENCE_DEFINITIONS,
 	ModelCatalogPoint,
-} from "@kilo-desktop/plugin-local-inference/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-local-inference/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
 
 import manifest from "../../plugin.json";
 import {

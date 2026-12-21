@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createPluginModuleHooks, sharedModuleSource } from "./user-plugin-modules.js";
 
-const REGISTRY = Symbol.for("kilo-desktop.plugin-shared-modules");
+const REGISTRY = Symbol.for("semafour.plugin-shared-modules");
 
 async function importEsm(source: string): Promise<Record<string, unknown>> {
 	const url = `data:text/javascript;base64,${Buffer.from(source, "utf8").toString("base64")}`;
@@ -22,7 +22,7 @@ describe("sharedModuleSource", () => {
 		};
 		const source = sharedModuleSource("zod", exports);
 
-		expect(source).toContain('globalThis[Symbol.for("kilo-desktop.plugin-shared-modules")]["zod"]');
+		expect(source).toContain('globalThis[Symbol.for("semafour.plugin-shared-modules")]["zod"]');
 		expect(source).not.toContain("not-an-id");
 
 		const previous = (globalThis as Record<symbol, unknown>)[REGISTRY];
@@ -104,15 +104,15 @@ describe("createPluginModuleHooks", () => {
 	it("loads valid ESM for every real shared module", async () => {
 		const previous = (globalThis as Record<symbol, unknown>)[REGISTRY];
 		const zod = await import("zod");
-		const kernel = await import("@kilo-desktop/kernel");
+		const kernel = await import("@semafour/kernel");
 		(globalThis as Record<symbol, unknown>)[REGISTRY] = {
 			zod,
-			"@kilo-desktop/kernel": kernel,
+			"@semafour/kernel": kernel,
 		};
 		try {
 			for (const [specifier, expected] of [
 				["zod", zod],
-				["@kilo-desktop/kernel", kernel],
+				["@semafour/kernel", kernel],
 			] as const) {
 				const loaded = hooks.load(`kilo-plugin-shared:${specifier}`, loadFromDisk) as {
 					source: string;

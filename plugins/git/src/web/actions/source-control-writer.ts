@@ -1,4 +1,4 @@
-import type { GenerateInput } from "@kilo-desktop/plugin-core/contracts";
+import type { GenerateInput } from "@semafour/plugin-core/contracts";
 
 export interface CommitMessageInput {
 	readonly directory: string;

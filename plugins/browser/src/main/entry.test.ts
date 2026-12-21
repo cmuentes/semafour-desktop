@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import type { KernelLogger, PluginRegistration } from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import { Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
-import { Panes, type Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { KernelLogger, PluginRegistration } from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import { Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
+import { Panes, type Pane } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import {

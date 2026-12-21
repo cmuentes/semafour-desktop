@@ -4,9 +4,9 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost } from "@kilo-desktop/kernel/testing";
+import type { KernelLogger } from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost } from "@semafour/kernel/testing";
 
 import manifest from "../../plugin.json";
 import {

@@ -1,4 +1,4 @@
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 /** Structural logger seam so tests can pass a no-op logger. */
 export type OAuthLogger = Pick<KernelLogger, "info" | "warn" | "error">;

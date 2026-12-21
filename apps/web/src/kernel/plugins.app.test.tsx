@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BUNDLED_PLUGINS, webPluginIds } from "@kilo-desktop/bundled-plugins";
+import { BUNDLED_PLUGINS, webPluginIds } from "@semafour/bundled-plugins";
 
 import { WEB_ENTRIES } from "./plugins";
 

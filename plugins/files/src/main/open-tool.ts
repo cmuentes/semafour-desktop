@@ -1,12 +1,12 @@
 import { z } from "zod";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { defineTool, Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { defineTool, Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
 import {
 	Panes,
 	resolvePathInFolders,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { OPEN_FILE_TOOL_ID } from "../contracts";
 import { absoluteFilePath } from "../contracts/panes";

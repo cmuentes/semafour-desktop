@@ -2,18 +2,18 @@ import { createElement, type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { testPlugin } from "@semafour/kernel/testing";
 import {
 	MarkdownExtension,
 	type ChatMarkdownContext,
 	type MarkdownExtensionImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
+} from "@semafour/plugin-chat/contracts";
 import {
 	ResourceAction,
 	singleResource,
 	type ResourceActionTarget,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { MarkdownAnchor, MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
+} from "@semafour/plugin-work-sessions/contracts";
+import { MarkdownAnchor, MarkdownContent } from "@semafour/ui/components/markdown-content";
 
 import type { FileLinkResolution } from "../../contracts/models.js";
 import { FILE_ENTITY, FILES_PANE_KIND } from "../../contracts/panes.js";

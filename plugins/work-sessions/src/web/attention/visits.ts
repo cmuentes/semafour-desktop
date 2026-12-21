@@ -1,6 +1,6 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Chats } from "@semafour/plugin-core/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import { WorkSessions, WorkSessionsWindow } from "../../contracts";
 import { lastVisitedOf, type LastVisitedStore } from "./last-visited";

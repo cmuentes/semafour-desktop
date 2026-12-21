@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"description": "An example plugin contributing two panels to the shell's right sidebar, each opened from its icon in the rail.",
 	"engines": {
-		"kilo-desktop": "^1.0"
+		"semafour": "^1.0"
 	},
 	"web": "./src/web/index.tsx",
 	"requires": {

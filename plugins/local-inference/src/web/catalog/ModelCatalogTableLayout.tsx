@@ -1,12 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import {
-	Table,
-	TableBody,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@kilo-desktop/ui/components/table";
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@semafour/ui/components/table";
 
 // Shared by the loaded table and its loading skeleton so both keep the same
 // column widths and container-query breakpoints.

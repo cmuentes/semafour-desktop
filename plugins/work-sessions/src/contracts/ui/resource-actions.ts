@@ -5,7 +5,7 @@ import {
 	implementation,
 	type Contribution,
 	type EntityRef,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 /**
  * Actions on an object a surface shows (a file or folder today), offered

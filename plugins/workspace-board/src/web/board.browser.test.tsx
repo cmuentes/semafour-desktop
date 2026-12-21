@@ -4,14 +4,14 @@ import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelWindowView } from "@kilo-desktop/kernel";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
+import { KernelWindowView } from "@semafour/kernel";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
 import {
 	chat,
 	NOW,
 	workSession as session,
 	workspace,
-} from "@kilo-desktop/plugin-work-sessions/testing";
+} from "@semafour/plugin-work-sessions/testing";
 
 import { renderBoard } from "../test/board-host";
 import { COLUMN_DRAG_FORMAT } from "./BoardColumnHeader";

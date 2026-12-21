@@ -5,7 +5,7 @@ import {
 	type PluginEntry,
 	type PluginRegistration,
 	type WindowUserPlugin,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 const defaultImport = (url: string): Promise<unknown> => import(/* @vite-ignore */ url);
 

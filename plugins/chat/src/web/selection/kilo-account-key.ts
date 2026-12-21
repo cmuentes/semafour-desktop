@@ -1,6 +1,6 @@
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { KiloAccount } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { KiloAccount } from "@semafour/plugin-core/contracts";
 
 const selectAccountKey = (state: DomainObjectState<typeof KiloAccount>) =>
 	`${state.signedIn ?? "unknown"}:${state.profile?.currentOrgId ?? ""}`;

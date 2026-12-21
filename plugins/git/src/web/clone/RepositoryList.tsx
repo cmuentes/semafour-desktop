@@ -2,8 +2,8 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { BookMarkedIcon, LockIcon, PlusIcon } from "lucide-react";
 import { useRef, type ReactNode, type RefObject } from "react";
 
-import { CommandItem, CommandList } from "@kilo-desktop/ui/components/command";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { CommandItem, CommandList } from "@semafour/ui/components/command";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import type { GithubRepository } from "../../contracts";
 

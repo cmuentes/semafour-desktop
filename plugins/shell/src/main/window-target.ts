@@ -3,7 +3,7 @@ import {
 	KernelWindows,
 	type DomainObjectAccess,
 	type DomainObjectCaller,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 export interface WindowTargetOptions {
 	/** Windows whose frame reported where it is: kilo.shell is drawn there. */

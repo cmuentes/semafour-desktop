@@ -2,7 +2,7 @@ import path from "node:path";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { manifestSchema, type MainHostServices } from "@kilo-desktop/kernel";
+import { manifestSchema, type MainHostServices } from "@semafour/kernel";
 
 import { createHostServices, type HostServiceDeps } from "./host-services.js";
 

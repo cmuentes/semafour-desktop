@@ -1,14 +1,14 @@
 import type { QueryClient } from "@tanstack/react-query";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Composer } from "@kilo-desktop/plugin-chat/contracts";
-import { Notifications } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Composer } from "@semafour/plugin-chat/contracts";
+import { Notifications } from "@semafour/plugin-shell/contracts";
 import {
 	resolvePathInFolders,
 	ResourceAction,
 	singleResource,
 	type ResourceActionTarget,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { Documents } from "../contracts/index.js";
 import { externalEditorIdSchema } from "../contracts/models.js";

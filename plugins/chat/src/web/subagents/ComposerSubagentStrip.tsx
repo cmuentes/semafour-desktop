@@ -1,6 +1,6 @@
 import { ArrowUpIcon } from "lucide-react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { COMPOSER_SHELF_HEADER_CLASS, ComposerShelf } from "../thread/composer-shelf";
 import { useDelegationRevealStore } from "./delegation-reveal-store";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { KernelKeybindings } from "@kilo-desktop/kernel";
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { KernelKeybindings } from "@semafour/kernel";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import manifest from "../../../plugin.json";
 import { bootWorkSessions, type MemoryStorage } from "../test-boot";

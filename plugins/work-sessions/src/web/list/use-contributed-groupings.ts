@@ -1,6 +1,6 @@
 import { useRef, useSyncExternalStore } from "react";
 
-import { useExtensions } from "@kilo-desktop/kernel/web";
+import { useExtensions } from "@semafour/kernel/web";
 
 import { WorkSessionGrouping, type WorkSessionGroup } from "../../contracts";
 import type { SessionListContributedGrouping } from "./session-list-view";

@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, KernelError, type DomainObjectProvider } from "@kilo-desktop/kernel";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+import { definePlugin, KernelError, type DomainObjectProvider } from "@semafour/kernel";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	CORE_DEFINITIONS,
 	EXTERNAL_AI_APPS_FLAG,
 	ExternalApps,
 	type ExternalAppsState,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import shellManifest from "../../../plugin.json";
 import { SettingsSection, SHELL_DEFINITIONS } from "../../contracts";
@@ -167,7 +167,7 @@ describe("ExternalAiAppsSettings", () => {
 
 		await expect
 			.element(dialog.getByTestId("external-client-setup"))
-			.toMatchTextContent(/\[mcp_servers\.kilo-desktop\]/);
+			.toMatchTextContent(/\[mcp_servers\.semafour\]/);
 		await expect
 			.element(dialog.getByTestId("external-client-setup-description"))
 			.toMatchTextContent(/~\/\.codex\/config\.toml/);

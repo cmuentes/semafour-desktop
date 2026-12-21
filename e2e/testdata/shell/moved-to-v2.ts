@@ -9,7 +9,7 @@ export const movedToV2Data = {
 		`Your Kilo v1 backup folder: ${backupFolder}`,
 	],
 	title: "You've already started migrating to Kilo V2",
-	description: "Update Kilo Desktop to continue with Kilo V2.",
+	description: "Update Semafour to continue with Kilo V2.",
 	restoreLabel: "Restore your V1 backup",
 	restoreUrl: "https://kilo.ai/docs/getting-started/restore-v1",
 	/** The server daemon starts once the window shows; the fake CLI exits at once. */

@@ -2,14 +2,14 @@
  * One-time adoption of the Preview-only profile into the shared profile.
  *
  * Builds before Preview and Stable shared a profile kept Preview's data in
- * `Kilo Desktop Preview`. A Preview build adopts that folder as the shared
- * `Kilo Desktop` profile when it was the profile used last, so a Preview user
+ * `Semafour Preview`. A Preview build adopts that folder as the shared
+ * `Semafour` profile when it was the profile used last, so a Preview user
  * keeps workspaces and settings across the update. Nothing is merged: the
  * whole folder wins, and a shared profile it replaces is renamed to a backup,
  * never deleted.
  *
  * The adoption leaves a link at the old path, which also marks it as done:
- * only a real `Kilo Desktop Preview` directory is adopted. The link keeps
+ * only a real `Semafour Preview` directory is adopted. The link keeps
  * absolute paths saved inside the old folder working. A failed step rolls the
  * renames back, so the next launch retries from the same state. It runs
  * before Electron takes the single-instance lock, so it skips a Preview
@@ -19,7 +19,7 @@ import { lstatSync, readlinkSync, renameSync, statSync, symlinkSync, type Stats 
 import { hostname } from "node:os";
 import path from "node:path";
 
-export const PREVIEW_PROFILE_NAME = "Kilo Desktop Preview";
+export const PREVIEW_PROFILE_NAME = "Semafour Preview";
 
 export type PreviewProfileAdoption =
 	| { readonly outcome: "skipped"; readonly reason: SkipReason }

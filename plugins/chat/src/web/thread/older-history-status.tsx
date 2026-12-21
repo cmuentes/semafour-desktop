@@ -1,8 +1,8 @@
 import { useAui } from "@assistant-ui/react";
 import type { FC } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import {
 	selectOpenCodeExtras,

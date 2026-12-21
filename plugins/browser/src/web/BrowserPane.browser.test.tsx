@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { BrowserPages, FILE_ENTITY, localFileUrl } from "../contracts/index.js";
 import { attachGuest, bootBrowserHost, webview } from "../test/browser-host.js";

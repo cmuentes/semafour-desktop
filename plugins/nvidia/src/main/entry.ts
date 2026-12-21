@@ -18,12 +18,12 @@
  */
 import path from "node:path";
 
-import { definePlugin, mainHost, type PluginEntry } from "@kilo-desktop/kernel";
+import { definePlugin, mainHost, type PluginEntry } from "@semafour/kernel";
 import {
 	ModelCatalogPoint,
 	ModelLaunchRecipePoint,
 	ModelServer,
-} from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/plugin-local-inference/contracts";
 
 import { NVIDIA_LAUNCH_RECIPES, NVIDIA_MODEL_CATALOG } from "../contracts";
 import { HfClient } from "./hf/HfClient";

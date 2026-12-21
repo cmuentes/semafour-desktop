@@ -515,7 +515,7 @@ describe("packaged production dependencies", () => {
 		) as { scripts?: Record<string, string> };
 
 		expect(terminalManifest.scripts?.["prepare-assets"]).toContain("build-terminal-app");
-		expect(dependencies["@kilo-desktop/plugin-terminal"]).toBe("workspace:*");
+		expect(dependencies["@semafour/plugin-terminal"]).toBe("workspace:*");
 		expect(forge).toContain('"node-pty"');
 		expect(forge).toContain("ensureNodePtySpawnHelpersExecutable");
 		expect(forge).toContain("beforeAsar");
@@ -534,10 +534,10 @@ describe("packaged production dependencies", () => {
 		);
 		const nodeModules = await mkdtemp(path.join(os.tmpdir(), "kilo-production-dependencies-"));
 		temporaryDirectories.push(nodeModules);
-		const stagedTerminal = path.join(nodeModules, "@kilo-desktop", "plugin-terminal");
+		const stagedTerminal = path.join(nodeModules, "@semafour", "plugin-terminal");
 		await mkdir(path.join(stagedTerminal, "resources", "terminal"), { recursive: true });
 
-		await pruneProductionDependencies(nodeModules, ["@kilo-desktop/plugin-terminal"]);
+		await pruneProductionDependencies(nodeModules, ["@semafour/plugin-terminal"]);
 
 		expect(frameConfig).toContain('"../../resources/terminal"');
 		expect(extraResources).toContain('"plugins/terminal/resources/terminal"');
@@ -666,7 +666,7 @@ describe("packaged production dependencies", () => {
 			files?: string[];
 		};
 
-		expect(dependencies["@kilo-desktop/plugin-core"]).toBe("workspace:*");
+		expect(dependencies["@semafour/plugin-core"]).toBe("workspace:*");
 		expect(readFileSync(path.join(coreRoot, "THIRD_PARTY_NOTICES.md"), "utf8")).toContain(
 			"Kilo CLI",
 		);
@@ -698,10 +698,10 @@ describe("packaged production dependencies", () => {
 		).scripts;
 		const preparePlugins = scripts?.["prepare:plugins"] ?? "";
 		// cmd.exe treats single quotes as literals, so a filter like
-		// `'@kilo-desktop/plugin-*'` matches no workspace packages.
+		// `'@semafour/plugin-*'` matches no workspace packages.
 		expect(preparePlugins).toContain("run prepare-assets");
 		expect(preparePlugins).not.toMatch(/--filter\s+'/);
-		expect(preparePlugins).toMatch(/--filter\s+"@kilo-desktop\/plugin-\*"/);
+		expect(preparePlugins).toMatch(/--filter\s+"@semafour\/plugin-\*"/);
 	});
 
 	it("caches the Kilo CLI on test packaging hosts", () => {

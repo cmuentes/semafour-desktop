@@ -10,10 +10,15 @@ import {
 	rm,
 	writeFile,
 } from "node:fs/promises";
-import { createRequire } from "node:module";
 import path from "node:path";
 
-import { getKiloCliArtifact, KILO_CLI_VERSION, type KiloCliArtifact } from "./artifacts.js";
+import {
+	getKiloCliArtifact,
+	KILO_CLI_VERSION,
+	missingSemafourCliMessage,
+	semafourCliPackageDirectory,
+	type KiloCliArtifact,
+} from "./artifacts.js";
 
 interface CliDistributionManifest {
 	readonly version: string;
@@ -55,16 +60,9 @@ async function isCurrent(
 	}
 }
 
-function resolvePackageDirectory(packageName: string): string {
-	const require = createRequire(import.meta.url);
-	try {
-		return path.dirname(require.resolve(`${packageName}/package.json`));
-	} catch (error) {
-		throw new Error(
-			`Kilo CLI package ${packageName} is not installed for this platform. Run pnpm install.`,
-			{ cause: error },
-		);
-	}
+function resolvePackageDirectory(artifact: KiloCliArtifact): string {
+	const packageDirectory = semafourCliPackageDirectory(artifact);
+	return packageDirectory;
 }
 
 async function stageArtifact(
@@ -83,6 +81,11 @@ async function stageArtifact(
 		);
 	}
 
+	try {
+		await access(path.join(packageDirectory, "bin", artifact.executable));
+	} catch (error) {
+		throw new Error(missingSemafourCliMessage(packageDirectory), { cause: error });
+	}
 	await cp(path.join(packageDirectory, "bin"), path.join(stagingDirectory, "bin"), {
 		recursive: true,
 	});
@@ -125,13 +128,15 @@ async function replaceStaging(targetDirectory: string, stagedDirectory: string):
 }
 
 async function collectExecutables(directory: string): Promise<string[]> {
-	const result: string[] = [];
-	for (const entry of await readdir(directory, { withFileTypes: true })) {
-		const entryPath = path.join(directory, entry.name);
-		if (entry.isDirectory()) result.push(...(await collectExecutables(entryPath)));
-		else if (entry.isFile() && entry.name.toLowerCase().endsWith(".exe")) result.push(entryPath);
-	}
-	return result;
+	const nested = await Promise.all(
+		(await readdir(directory, { withFileTypes: true })).map(async (entry) => {
+			const entryPath = path.join(directory, entry.name);
+			if (entry.isDirectory()) return collectExecutables(entryPath);
+			if (entry.isFile() && entry.name.toLowerCase().endsWith(".exe")) return [entryPath];
+			return [];
+		}),
+	);
+	return nested.flat();
 }
 
 export async function stageKiloCli(options: StageKiloCliOptions): Promise<StageKiloCliResult> {
@@ -145,14 +150,11 @@ export async function stageKiloCli(options: StageKiloCliOptions): Promise<StageK
 	await mkdir(options.resourceRoot, { recursive: true });
 
 	const staged = !(await isCurrent(targetDirectory, manifest, artifact));
+	const packageDirectory = options.packageDirectory ?? resolvePackageDirectory(artifact);
 	if (staged) {
 		const stagedDirectory = await mkdtemp(path.join(options.resourceRoot, ".staging-"));
 		try {
-			await stageArtifact(
-				stagedDirectory,
-				artifact,
-				options.packageDirectory ?? resolvePackageDirectory(artifact.packageName),
-			);
+			await stageArtifact(stagedDirectory, artifact, packageDirectory);
 			await replaceStaging(targetDirectory, stagedDirectory);
 		} finally {
 			await rm(stagedDirectory, { recursive: true, force: true });
@@ -165,8 +167,11 @@ export async function stageKiloCli(options: StageKiloCliOptions): Promise<StageK
 	if (process.platform !== "win32") await chmod(targetDirectory, 0o755);
 
 	if (artifact.platform === "win32" && options.signExecutable) {
+		const signExecutable = options.signExecutable;
 		for (const executable of await collectExecutables(path.join(targetDirectory, "bin"))) {
-			await options.signExecutable(executable);
+			// Sequential on purpose: Windows signing talks to one certificate service.
+			// react-doctor-disable-next-line react-doctor/async-await-in-loop
+			await signExecutable(executable);
 		}
 	}
 

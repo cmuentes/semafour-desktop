@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Notifications, type NotificationContent } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Notifications, type NotificationContent } from "@semafour/plugin-shell/contracts";
 
 /*
  * Toasts for what a person did (a click, a command): failures and outcomes

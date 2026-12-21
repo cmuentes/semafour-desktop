@@ -9,8 +9,8 @@ import {
 	type ReactNode,
 } from "react";
 
-import { MediaLightbox, type LightboxItem } from "@kilo-desktop/ui/components/media-lightbox";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { MediaLightbox, type LightboxItem } from "@semafour/ui/components/media-lightbox";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import { toLightboxItem } from "../../media/lightbox-items";
 import { useOpenMediaPane, type ViewerItem } from "../../media/open-media-pane";

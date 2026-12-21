@@ -4,8 +4,8 @@ import {
 	KernelDomainObjects,
 	type DomainObjectSubscription,
 	type QualifiedId,
-} from "@kilo-desktop/kernel";
-import { useKernel, useSdk } from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel";
+import { useKernel, useSdk } from "@semafour/kernel/web";
 
 import {
 	buildDomainMap,

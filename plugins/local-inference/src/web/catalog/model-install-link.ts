@@ -2,7 +2,7 @@ import { LOCAL_INFERENCE_TELEMETRY_EVENTS, MODEL_INSTALL_DEEP_LINK } from "../..
 
 /**
  * A web catalog's "Install via Desktop" link
- * (`kilo-desktop://models/install?model=…[&file=…]`), as kilo.shell hands it
+ * (`semafour://models/install?model=…[&file=…]`), as kilo.shell hands it
  * to the settings page: the action as `modelAction`, the rest as search
  * parameters. The link comes from a web page, so every identifier is checked
  * before it is used.

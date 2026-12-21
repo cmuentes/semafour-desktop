@@ -25,7 +25,7 @@ import { useLocalStorage } from "react-use";
 
 import type { DiffIndicators } from "@pierre/diffs";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 export type DiffStyle = "split" | "unified";
 

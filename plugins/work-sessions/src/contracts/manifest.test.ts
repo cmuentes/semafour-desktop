@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { discoverPlugins, KERNEL_CONTEXT_KEYS, KERNEL_DEFINITIONS } from "@kilo-desktop/kernel";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
+import { discoverPlugins, KERNEL_CONTEXT_KEYS, KERNEL_DEFINITIONS } from "@semafour/kernel";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
 
 import manifest from "../../plugin.json";
 import { WORK_SESSIONS_DEFINITIONS } from "./index";

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
-import type { PermissionRequest } from "@kilo-desktop/plugin-core/contracts";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
+import type { PermissionRequest } from "@semafour/plugin-core/contracts";
 
 /**
  * How long a plugin has to answer a request it takes. One still pending

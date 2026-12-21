@@ -3,7 +3,7 @@ import {
 	type KernelLogger,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { activateAccount, type AccountOptions } from "./account";
 import { activateAgent, type AgentLifecycle, type AgentOptions } from "./agent";

@@ -1,24 +1,21 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelClipboard, KernelError, KernelOs, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelClipboard, KernelError, KernelOs, type PluginSdk } from "@semafour/kernel";
 import {
 	Chats,
 	KiloConfigInspection,
 	type ConfigInspectionSnapshot,
 	type InspectConfigInput,
-} from "@kilo-desktop/plugin-core/contracts";
-import { developer as developerPlugin } from "@kilo-desktop/plugin-developer/testing";
+} from "@semafour/plugin-core/contracts";
+import { developer as developerPlugin } from "@semafour/plugin-developer/testing";
 import {
 	expectSettingTargets,
 	renderShell,
 	type GuestPlugin,
-} from "@kilo-desktop/plugin-shell/testing";
-import {
-	WORK_SESSIONS_DEFINITIONS,
-	Workspaces,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-shell/testing";
+import { WORK_SESSIONS_DEFINITIONS, Workspaces } from "@semafour/plugin-work-sessions/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 
 import manifest from "../../plugin.json";
 import { CONFIG_EXPLORER_DEFINITIONS } from "../contracts";

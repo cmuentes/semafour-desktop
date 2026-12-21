@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 /**
  * Port of the kilo.ai hero `InteractiveDotGrid`: a WebGL field of tiny square

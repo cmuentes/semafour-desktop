@@ -1,13 +1,13 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
-import { DEFAULT_APP_THEME_PREFERENCES } from "@kilo-desktop/ui/themes/app-themes";
-import type { TerminalPalette } from "@kilo-desktop/ui/themes/appearance-types";
+import { defineDomainObject, method } from "@semafour/kernel";
+import { DEFAULT_APP_THEME_PREFERENCES } from "@semafour/ui/themes/app-themes";
+import type { TerminalPalette } from "@semafour/ui/themes/appearance-types";
 import {
 	DEFAULT_TEXT_SIZES,
 	THEME_SOURCES,
 	type ThemeSource,
-} from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/themes/theme-tokens";
 
 const nothing = z.undefined();
 

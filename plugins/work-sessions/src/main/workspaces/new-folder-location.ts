@@ -1,7 +1,7 @@
 import { homedir } from "node:os";
 import path from "node:path";
 
-import type { KvStore } from "@kilo-desktop/kernel";
+import type { KvStore } from "@semafour/kernel";
 
 import type { PersistedNewFolderLocation } from "../storage/stores";
 import { isAvailableDirectory } from "./folders";

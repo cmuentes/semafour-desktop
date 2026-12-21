@@ -1,4 +1,4 @@
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
 
 import type { AutoAnswerPolicy } from "../../contracts";
 

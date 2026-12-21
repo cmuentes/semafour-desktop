@@ -4,12 +4,12 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
+import { Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	WorkSessions,
 	type WorkSessionPanes,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { Terminals, type TerminalExited } from "../contracts";
 import { TERMINAL_PROTOCOL_VERSION, type TerminalReadout } from "../contracts/session";

@@ -1,5 +1,5 @@
 // Pane canvas performance benchmarks (run with
-// `pnpm --filter @kilo-desktop/plugin-work-sessions perf`): dragging a
+// `pnpm --filter @semafour/plugin-work-sessions perf`): dragging a
 // column splitter, switching panes and adding a tab, in a real kernel with
 // kilo.work-sessions' real web entry. Panes render a heavy body (as chat and
 // files panes do) and count their renders. Each scenario logs one
@@ -7,7 +7,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cdp, page } from "vitest/browser";
 
-import { createLayout, descriptor, serializeLayout } from "@kilo-desktop/pane-layout";
+import { createLayout, descriptor, serializeLayout } from "@semafour/pane-layout";
 
 import { EMPTY_WORK_SESSION_PANES, type PaneProps } from "../contracts";
 import { paneKindPlugin, pane, renderWorkSessions, workSession, workspace } from "../testing";

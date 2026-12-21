@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 import {
 	MENU_SIDE_OFFSET,
 	fieldMenuWidth,
@@ -12,7 +12,7 @@ import {
 	menuRowWithIndicator,
 	menuSeparator,
 	menuSurface,
-} from "@kilo-desktop/ui/lib/menu-styles";
+} from "@semafour/ui/lib/menu-styles";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 
 const Select = SelectPrimitive.Root;

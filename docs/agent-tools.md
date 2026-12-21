@@ -62,7 +62,7 @@ Declare the tool in the manifest (presentation and policy) and implement it in m
 
 ```ts
 // main entry
-import { defineTool, Tool } from "@kilo-desktop/plugin-core/contracts";
+import { defineTool, Tool } from "@semafour/plugin-core/contracts";
 
 sdk.extensions.implement(
 	Tool,
@@ -148,7 +148,7 @@ The per-start URL and token never touch disk: `KiloServerManager` sets both vari
 spawn, strips inherited values, and the `KILO_` prefix is reserved so contributed env
 (such as `kilo.core/server-env`'s) cannot set them. A server spawned with another
 endpoint (the daemon restarted) is restarted. The ownership sidecar
-`<kilo.core storage>/agent/runtime/config/kilo/.kilo-desktop-ownership.json` tracks which MCP
+`<kilo.core storage>/agent/runtime/config/kilo/.semafour-ownership.json` tracks which MCP
 entries Desktop owns.
 
 ---

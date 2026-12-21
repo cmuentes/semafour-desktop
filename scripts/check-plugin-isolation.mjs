@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Proves bundled plugins build outside the monorepo (docs/plugins/testing.md),
 // i.e. they only lean on what their package.json declares and on
-// published-shape packages: @kilo-desktop/kernel, @kilo-desktop/ui, other
+// published-shape packages: @semafour/kernel, @semafour/ui, other
 // plugins' exports, and the few private libraries listed below.
 //
 // For every bundled plugin (the plugin-* dependencies of packages/bundled-plugins)
@@ -48,12 +48,12 @@ const DEV_ONLY =
 	/\.(?:test|spec)\.tsx?$|[\\/]test-[\w-]+\.tsx?$|[\\/]src[\\/](?:test|testing|packaging)[\\/]|vite\.config\.ts$/;
 const IMPORT =
 	/^\s*(?:import|export)\s+(?:type\s+)?(?:[\w$*{}\s,]+?\s+from\s+)?["']([^"'\n]+)["']|\bimport\(\s*["']([^"'\n]+)["']\s*\)/gm;
-const PUBLISHED_SHAPE = /^@kilo-desktop\/(?:kernel|ui|plugin-[\w-]+)$/;
+const PUBLISHED_SHAPE = /^@semafour\/(?:kernel|ui|plugin-[\w-]+)$/;
 /** Workspace libraries that one plugin owns; its deploy carries them. */
 const PRIVATE_LIBRARIES = {
-	"@kilo-desktop/git-client": "@kilo-desktop/plugin-git",
-	"@kilo-desktop/pane-layout": "@kilo-desktop/plugin-work-sessions",
-	"@opencode-ai/sdk": "@kilo-desktop/plugin-chat",
+	"@semafour/git-client": "@semafour/plugin-git",
+	"@semafour/pane-layout": "@semafour/plugin-work-sessions",
+	"@opencode-ai/sdk": "@semafour/plugin-chat",
 };
 const BUILTINS = new Set(builtinModules.flatMap((name) => [name, `node:${name}`]));
 
@@ -117,7 +117,7 @@ const targetPath = (target) =>
 	typeof target === "string" ? target : (target?.import ?? target?.default ?? target?.types);
 
 async function checkStatically(plugins, workspace) {
-	const { manifestSchema } = await tsImport("@kilo-desktop/kernel", import.meta.url);
+	const { manifestSchema } = await tsImport("@semafour/kernel", import.meta.url);
 	const problems = [];
 	for (const [name, dir] of plugins) {
 		const report = (message) => problems.push(`${path.relative(root, dir)}: ${message}`);
@@ -200,10 +200,10 @@ async function buildOutside(name, dir) {
 				env: { ...process.env, HUSKY: "0", PNPM_CONFIG_TRUST_LOCKFILE: "true" },
 			},
 		);
-		const scoped = path.join(target, "node_modules", "@kilo-desktop");
+		const scoped = path.join(target, "node_modules", "@semafour");
 		for (const entry of existsSync(scoped) ? readdirSync(scoped) : []) {
 			if (lstatSync(path.join(scoped, entry)).isSymbolicLink()) {
-				throw new Error(`@kilo-desktop/${entry} is linked into the workspace, not copied`);
+				throw new Error(`@semafour/${entry} is linked into the workspace, not copied`);
 			}
 		}
 		const base = readJson(path.join(root, "tsconfig.base.json")).compilerOptions;
@@ -268,7 +268,7 @@ const workspace = workspacePackages();
 const bundled = Object.keys(
 	readJson(path.join(root, "packages/bundled-plugins/package.json")).dependencies ?? {},
 )
-	.filter((name) => name.startsWith("@kilo-desktop/plugin-"))
+	.filter((name) => name.startsWith("@semafour/plugin-"))
 	.map((name) => [name, workspace.get(name)]);
 const missing = bundled.filter(([, dir]) => !dir);
 if (missing.length > 0)

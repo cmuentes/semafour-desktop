@@ -7,7 +7,7 @@ import {
 	implementation,
 	method,
 	type CommandHandler,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 const nothing = z.undefined();
 

@@ -3,7 +3,7 @@ import siftWasmUrl from "@nteract/sift/sift.wasm?url";
 import csvWasmUrl from "@nteract/sift-csv/wasm?url";
 import { useEffect, useEffectEvent } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import type { SiftRuntime, SiftTableSource, SiftTableViewProps } from "./sift-runtime.js";
 import { TABLE_LOAD_LIMITS } from "./table-limits.js";

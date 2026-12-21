@@ -11,9 +11,9 @@ import {
 	type ReactNode,
 } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
 import {
 	Panes,
 	WorkSessions,
@@ -21,12 +21,12 @@ import {
 	type PaneProps,
 	type PaneStatus,
 	type WorkspacesState,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { FindScope } from "@kilo-desktop/ui/components/find-bar";
-import { ProgressOverlay } from "@kilo-desktop/ui/components/progress-overlay";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+} from "@semafour/plugin-work-sessions/contracts";
+import { FindScope } from "@semafour/ui/components/find-bar";
+import { ProgressOverlay } from "@semafour/ui/components/progress-overlay";
+import { toast } from "@semafour/ui/components/sonner";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
 
 import {
 	paneChatId,

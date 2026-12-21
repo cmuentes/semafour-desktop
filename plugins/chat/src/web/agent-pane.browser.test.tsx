@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import { Panes, type Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelError } from "@semafour/kernel";
+import { Panes, type Pane } from "@semafour/plugin-work-sessions/contracts";
 
 import { chatPaneObject, COMPOSER_FOCUSED_KEY, Drafts } from "../contracts";
 import { agentPane, chatSummary, workSession } from "../test/chat-host";

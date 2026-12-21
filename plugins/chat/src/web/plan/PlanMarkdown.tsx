@@ -1,4 +1,4 @@
-import { MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
 import type { FC } from "react";
 
 type PlanMarkdownProps = {

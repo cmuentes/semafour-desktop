@@ -2,7 +2,7 @@ import { TerminalFrameController } from "./TerminalFrameController.js";
 import { terminalKeyPlatformFrom } from "./terminal-key-bindings.js";
 import "./styles.css";
 
-const ALLOWED_PARENT_PROTOCOLS = new Set(["kilo-desktop:", "kilo-desktop-dev:"]);
+const ALLOWED_PARENT_PROTOCOLS = new Set(["semafour:", "semafour-dev:"]);
 
 function trustedParentOriginFrom(href: string): string {
 	const parentOrigin = new URL(href).searchParams.get("parentOrigin");

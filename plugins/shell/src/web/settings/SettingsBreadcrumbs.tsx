@@ -7,11 +7,11 @@ import {
 	BreadcrumbLink,
 	BreadcrumbList,
 	BreadcrumbSeparator,
-} from "@kilo-desktop/ui/components/breadcrumb";
+} from "@semafour/ui/components/breadcrumb";
 import type {
 	SettingsCrumb,
 	SettingsTrailStore,
-} from "@kilo-desktop/ui/components/settings-page-header";
+} from "@semafour/ui/components/settings-page-header";
 
 import { useSettingsSections } from "./sections";
 

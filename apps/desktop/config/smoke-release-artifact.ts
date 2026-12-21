@@ -240,7 +240,7 @@ export async function smokeReleaseArtifact(platform: NodeJS.Platform): Promise<v
 			await execa("spctl", ["--assess", "--type", "execute", "--verbose=4", appBundle]);
 			await execa("xcrun", ["stapler", "validate", appBundle]);
 			await assertNativePeerCredentialAddon(path.join(appBundle, "Contents", "Resources"));
-			executable = path.join(appBundle, "Contents", "MacOS", identity.productName);
+			executable = path.join(appBundle, "Contents", "MacOS", identity.executableName);
 		} else {
 			await mkdir(extractedDirectory);
 			await execa("tar", ["-xf", artifact, "-C", extractedDirectory]);

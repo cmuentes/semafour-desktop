@@ -6,7 +6,7 @@ import path from "node:path";
 import { writeFile as atomicWriteFile } from "atomically";
 import { globbyStream, type Options as GlobbyOptions } from "globby";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import {
 	type BinaryTableFormat,

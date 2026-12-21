@@ -1,12 +1,12 @@
-import { definePlugin, KernelCommand } from "@kilo-desktop/kernel";
-import { Dialog, Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin, KernelCommand } from "@semafour/kernel";
+import { Dialog, Navigation } from "@semafour/plugin-shell/contracts";
 import {
 	WorkSessionGrouping,
 	WorkSessionListAction,
 	WorkSessionMenu,
 	WorkSessionsView,
 	WorkSessionsWindow,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { BOARD_COMMANDS, BOARD_VIEW, BoardWindow, CLEAR_BOARD_DIALOG } from "../contracts";
 import {

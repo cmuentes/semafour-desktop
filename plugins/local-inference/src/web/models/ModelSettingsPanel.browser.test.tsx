@@ -2,7 +2,7 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { SettingsTargetProvider } from "@kilo-desktop/ui/components/settings-page-header";
+import { SettingsTargetProvider } from "@semafour/ui/components/settings-page-header";
 
 import {
 	codingToolsSettingKey,

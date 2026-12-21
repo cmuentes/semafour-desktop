@@ -6,19 +6,19 @@ const deb = {
 	platform: "linux",
 	arch: "x64",
 	type: "deb",
-	fileName: "kilo-desktop.deb",
-	url: "https://downloads.example.test/kilo-desktop/latest/linux/x64/kilo-desktop_1.2.3_amd64.deb",
+	fileName: "semafour.deb",
+	url: "https://downloads.example.test/semafour/latest/linux/x64/semafour_1.2.3_amd64.deb",
 	size: 1024,
 	sha256: "abc123",
 };
 const rpm = {
 	...deb,
 	type: "rpm",
-	fileName: "kilo-desktop.rpm",
-	url: "https://downloads.example.test/kilo-desktop/latest/linux/x64/kilo-desktop-1.2.3-1.x86_64.rpm",
+	fileName: "semafour.rpm",
+	url: "https://downloads.example.test/semafour/latest/linux/x64/semafour-1.2.3-1.x86_64.rpm",
 };
 const appImage = { ...deb, type: "appimage", fileName: "Kilo.AppImage" };
-const freebsd = { ...deb, platform: "freebsd", type: "pkg", fileName: "kilo-desktop.pkg" };
+const freebsd = { ...deb, platform: "freebsd", type: "pkg", fileName: "semafour.pkg" };
 
 function manifest(downloads: unknown[], additionalDownloads?: unknown[]) {
 	return {
@@ -26,7 +26,7 @@ function manifest(downloads: unknown[], additionalDownloads?: unknown[]) {
 		track: "stable",
 		version: "1.2.3",
 		publishedAt: "2026-08-26T12:00:00.000Z",
-		releaseNotesUrl: "https://downloads.example.test/kilo-desktop/latest/release-notes/1.2.3.json",
+		releaseNotesUrl: "https://downloads.example.test/semafour/latest/release-notes/1.2.3.json",
 		downloads,
 		...(additionalDownloads && { additionalDownloads }),
 	};

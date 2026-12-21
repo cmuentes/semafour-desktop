@@ -1,10 +1,10 @@
 import { BinaryIcon, EyeIcon, MessageCircleIcon, WrenchIcon } from "lucide-react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { ScrollArea } from "@kilo-desktop/ui/components/scroll-area";
-import { FieldContent } from "@kilo-desktop/ui/components/field";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Badge } from "@semafour/ui/components/badge";
+import { ScrollArea } from "@semafour/ui/components/scroll-area";
+import { FieldContent } from "@semafour/ui/components/field";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type {
 	LocalInferenceHardwareProfile,

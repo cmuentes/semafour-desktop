@@ -1,4 +1,4 @@
-import { KernelTelemetry, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelTelemetry, type PluginSdk } from "@semafour/kernel";
 
 /**
  * Origin's paths for the main window's routes, so "Page Visit" continues

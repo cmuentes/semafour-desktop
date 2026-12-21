@@ -98,7 +98,7 @@ describe("KernelRoot", () => {
 	it("reports a healthy kernel with nothing installed yet", async () => {
 		await boot([]);
 
-		await expect.element(page.getByText("Kilo Desktop is running")).toBeVisible();
+		await expect.element(page.getByText("Semafour is running")).toBeVisible();
 		await expect.element(page.getByText(/no plugins are installed yet/i)).toBeVisible();
 		await expect.element(page.getByText("Kernel 1.0.0 on macOS")).toBeVisible();
 		await expect.element(page.getByTestId("kernel-recovery-safe-mode")).not.toBeInTheDocument();
@@ -112,7 +112,7 @@ describe("KernelRoot", () => {
 
 		await boot([quiet]);
 
-		await expect.element(page.getByText("Kilo Desktop is running")).toBeVisible();
+		await expect.element(page.getByText("Semafour is running")).toBeVisible();
 		await expect.element(page.getByText("1 plugin started: Quiet Helper")).toBeVisible();
 		await expect
 			.element(page.getByText(/none of them provides the app's interface/i))
@@ -167,7 +167,7 @@ describe("KernelRoot", () => {
 
 		const { host: mainHost } = await boot([], { main: [failing] });
 
-		await expect.element(page.getByText("Kilo Desktop started with problems")).toBeVisible();
+		await expect.element(page.getByText("Semafour started with problems")).toBeVisible();
 		await expect.element(page.getByText(/could not start/)).toBeVisible();
 		await page.getByTestId("kernel-recovery-safe-mode").click();
 		await expect.poll(() => mainHost.relaunch).toHaveBeenCalledWith({ safeMode: true });
@@ -180,7 +180,7 @@ describe("KernelRoot", () => {
 
 		await boot([], { host: mainHost });
 
-		await expect.element(page.getByText("Kilo Desktop is running in safe mode")).toBeVisible();
+		await expect.element(page.getByText("Semafour is running in safe mode")).toBeVisible();
 		await page.getByTestId("kernel-recovery-restart").click();
 		await expect.poll(() => mainHost.relaunch).toHaveBeenCalledWith({ safeMode: false });
 	});

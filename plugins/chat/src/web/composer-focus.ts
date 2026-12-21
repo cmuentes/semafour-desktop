@@ -4,14 +4,14 @@ import {
 	type DomainObjectContext,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	Panes,
 	WorkSessions,
 	WorkSessionsWindow,
 	Workspaces,
 	type Pane,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	AGENT_PANE_KIND,

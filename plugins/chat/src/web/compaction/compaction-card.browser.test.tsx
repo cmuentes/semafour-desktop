@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
 
 import { chatPaneObject } from "../../contracts";
 import { agentPane, chatSummary } from "../../test/chat-host";

@@ -1,14 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import {
-	definePlugin,
-	type DomainObjectProvider,
-	type DomainObjectState,
-} from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { Chats, CORE_DEFINITIONS, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
-import type { PaneTitleSource } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin, type DomainObjectProvider, type DomainObjectState } from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { Chats, CORE_DEFINITIONS, type ChatSummary } from "@semafour/plugin-core/contracts";
+import type { PaneTitleSource } from "@semafour/plugin-work-sessions/contracts";
 
 import { chatPaneObject } from "../../contracts";
 import { chat } from "../../main/test-boot";

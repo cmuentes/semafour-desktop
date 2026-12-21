@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
 import { NOTEBOOK_COMMANDS, NOTEBOOK_PANE_KIND } from "../contracts/index.js";
-import type { Pane, PaneImplementation } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { Pane, PaneImplementation } from "@semafour/plugin-work-sessions/contracts";
 
 import { bootNotebookHost } from "../test/notebook-host.js";
 
 describe("kilo.notebook in the window", () => {
-	it("contributes the Notebook pane kind, gated on sign-in like origin's tab", async () => {
+	it("contributes the Notebook pane kind without a sign-in gate", async () => {
 		const host = await bootNotebookHost();
 
 		expect(host.paneKind().metadata).toMatchObject({
@@ -15,9 +15,9 @@ describe("kilo.notebook in the window", () => {
 			keepAlive: true,
 			layoutKind: "notebook",
 			launch: { newSession: true, inSession: true },
-			availableWhen: { all: ["kilo.core/signedIn"] },
-			unavailableHint: "Sign in to Kilo to use embedded notebooks.",
 		});
+		expect(host.paneKind().metadata.availableWhen).toBeUndefined();
+		expect(host.paneKind().metadata.unavailableHint).toBeUndefined();
 	});
 
 	it("renders without kilo.core's account, as when nothing gates notebooks", async () => {

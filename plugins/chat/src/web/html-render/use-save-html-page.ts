@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { FileEntity, Opener, Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { FileEntity, Opener, Panes } from "@semafour/plugin-work-sessions/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { HtmlPages } from "../../contracts";
 import { useOptionalExtensions } from "../optional-extensions";

@@ -1,4 +1,4 @@
-import { manifestSchema, ownerOf, type PluginEntry, type QualifiedId } from "@kilo-desktop/kernel";
+import { manifestSchema, ownerOf, type PluginEntry, type QualifiedId } from "@semafour/kernel";
 
 import type { BundledPlugin } from "./registrations";
 
@@ -57,5 +57,6 @@ export function entriesWithout(
 	entries: Readonly<Record<string, PluginEntry>>,
 	removedIds: readonly string[],
 ): Record<string, PluginEntry> {
-	return Object.fromEntries(Object.entries(entries).filter(([id]) => !removedIds.includes(id)));
+	const removed = new Set(removedIds);
+	return Object.fromEntries(Object.entries(entries).filter(([id]) => !removed.has(id)));
 }

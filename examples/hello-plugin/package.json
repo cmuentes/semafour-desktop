@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/example-hello",
+	"name": "@semafour/example-hello",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
@@ -18,16 +18,16 @@
 		"coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@kilo-desktop/kernel": "workspace:*",
+		"@semafour/kernel": "workspace:*",
 		"zod": "catalog:"
 	},
 	"peerDependencies": {
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	},
 	"devDependencies": {
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",

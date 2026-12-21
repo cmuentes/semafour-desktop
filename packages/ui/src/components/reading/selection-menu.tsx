@@ -2,8 +2,8 @@ import { BookmarkMinusIcon, BookmarkPlusIcon, CopyIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FC } from "react";
 import { createPortal } from "react-dom";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useFocusLayer, useFocusPortalContainer } from "./focus-context";
 

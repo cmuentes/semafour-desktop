@@ -5,8 +5,8 @@ import {
 	useDomainObject,
 	useDomainObjectState,
 	useKernel,
-} from "@kilo-desktop/kernel/web";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/kernel/web";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { SurveyPrompt } from "../../contracts";
 import { SurveyCard } from "./SurveyCard";

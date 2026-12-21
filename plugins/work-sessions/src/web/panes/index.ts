@@ -1,4 +1,4 @@
-import { KernelWindowView, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelWindowView, type PluginSdk } from "@semafour/kernel";
 
 import { handOverOriginPanes } from "./origin-panes";
 import { PaneWindowView } from "./PaneWindowView";

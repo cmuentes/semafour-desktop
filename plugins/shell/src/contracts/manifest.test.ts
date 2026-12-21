@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { discoverPlugins, KERNEL_CONTEXT_KEYS, KERNEL_DEFINITIONS } from "@kilo-desktop/kernel";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
+import { discoverPlugins, KERNEL_CONTEXT_KEYS, KERNEL_DEFINITIONS } from "@semafour/kernel";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
 
 import manifest from "../../plugin.json";
 import { SHELL_DEFINITIONS } from "./index";

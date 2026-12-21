@@ -1,4 +1,4 @@
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 
 import type { WorkSessions, WorkSessionsWindow, Workspaces } from "../../contracts";
 import { matchesWorkspaceFocus } from "../shared/workspace-focus";

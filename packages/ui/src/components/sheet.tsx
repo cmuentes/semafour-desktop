@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
 import { XIcon } from "lucide-react";
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {

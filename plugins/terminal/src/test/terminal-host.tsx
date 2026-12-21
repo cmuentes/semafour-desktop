@@ -13,14 +13,14 @@ import {
 	type DomainObjectProvider,
 	type DomainObjectState,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS, Theme } from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS, Theme } from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	PaneKind,
@@ -30,7 +30,7 @@ import {
 	type Pane,
 	type PaneImplementation,
 	type PaneProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { TERMINAL_DEFINITIONS, TERMINAL_PROTOCOL_VERSION, Terminals } from "../contracts";

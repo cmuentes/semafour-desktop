@@ -1,9 +1,9 @@
 import { CircleAlertIcon, MessageCircleQuestionMarkIcon } from "lucide-react";
 import { useEffect, useState, type FC } from "react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	formatRelativeTimeLabel,

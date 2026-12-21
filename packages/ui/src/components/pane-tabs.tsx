@@ -1,8 +1,8 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import type { ComponentProps, ReactNode } from "react";
 
-import { buttonVariants } from "@kilo-desktop/ui/components/button";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { buttonVariants } from "@semafour/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
 
 /**
  * The tab look of the session's pane groups, shared so other tabbed surfaces

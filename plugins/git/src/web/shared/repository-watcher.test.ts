@@ -1,7 +1,7 @@
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { FileChangeEvent } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { FileChangeEvent } from "@semafour/plugin-work-sessions/contracts";
 
 import { watchRepositoryQueries, type FileChangeSource } from "./repository-watcher";
 

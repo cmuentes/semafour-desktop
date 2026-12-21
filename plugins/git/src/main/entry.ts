@@ -1,4 +1,4 @@
-import { definePlugin, type PluginEntry } from "@kilo-desktop/kernel";
+import { definePlugin, type PluginEntry } from "@semafour/kernel";
 
 import { activateBranchNamer } from "./branch-namer";
 import { activateChangesTool } from "./changes-tool";

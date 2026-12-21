@@ -1,8 +1,8 @@
 import type { ComponentType, FC } from "react";
 
-import type { Arrangement } from "@kilo-desktop/pane-layout";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import type { Arrangement } from "@semafour/pane-layout";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 export interface PaneSessionArrangementOption {
 	readonly id: string;

@@ -1,10 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 
-import { KernelOs, KernelTelemetry } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Generation, Models } from "@kilo-desktop/plugin-core/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelOs, KernelTelemetry } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Generation, Models } from "@semafour/plugin-core/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	GIT_TELEMETRY_EVENTS,

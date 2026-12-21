@@ -12,9 +12,9 @@ import {
 	removePane,
 	setActivePane,
 	togglePin,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
-import { Tabs } from "@kilo-desktop/ui/components/tabs";
+import { Tabs } from "@semafour/ui/components/tabs";
 
 import type { PaneArrangementImplementation, PaneArrangementProps } from "../../contracts";
 import { PaneCanvas } from "./PaneCanvas";

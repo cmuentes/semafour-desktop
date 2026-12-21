@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/plugin-anaconda",
+	"name": "@semafour/plugin-anaconda",
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
@@ -19,9 +19,9 @@
 	},
 	"dependencies": {
 		"@github/keytar": "^7.10.6",
-		"@kilo-desktop/kernel": "workspace:*",
-		"@kilo-desktop/plugin-local-inference": "workspace:*",
-		"@kilo-desktop/plugin-shell": "workspace:*",
+		"@semafour/kernel": "workspace:*",
+		"@semafour/plugin-local-inference": "workspace:*",
+		"@semafour/plugin-shell": "workspace:*",
 		"atomically": "catalog:",
 		"lodash": "catalog:",
 		"lucide-react": "catalog:",
@@ -31,15 +31,15 @@
 		"zod": "catalog:"
 	},
 	"peerDependencies": {
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	},
 	"devDependencies": {
-		"@kilo-desktop/plugin-chat": "workspace:*",
-		"@kilo-desktop/plugin-core": "workspace:*",
-		"@kilo-desktop/plugin-work-sessions": "workspace:*",
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/plugin-chat": "workspace:*",
+		"@semafour/plugin-core": "workspace:*",
+		"@semafour/plugin-work-sessions": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"@tailwindcss/vite": "^4.3.5",
 		"@testing-library/react": "^16.3.2",
 		"@types/lodash": "^4.17.28",

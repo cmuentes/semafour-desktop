@@ -2,7 +2,7 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import type {
 	LocalInferenceHardwareProfile,

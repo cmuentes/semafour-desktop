@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
-import { formatChord, parseChord } from "@kilo-desktop/kernel";
-import { useKernel } from "@kilo-desktop/kernel/web";
+import { formatChord, parseChord } from "@semafour/kernel";
+import { useKernel } from "@semafour/kernel/web";
 
 const NO_KEYS: readonly string[] = [];
 

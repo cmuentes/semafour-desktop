@@ -34,7 +34,7 @@ const hidden: CanvasPaneKind = {
 
 const unavailableNotebook: CanvasPaneKind = {
 	...notebook,
-	unavailableHint: "Sign in to Kilo to use embedded notebooks.",
+	unavailableHint: "Notebooks are unavailable right now.",
 };
 
 function renderMenu(kinds: readonly CanvasPaneKind[]) {
@@ -65,9 +65,7 @@ describe("PaneAddTab", () => {
 
 		await page.getByTestId("chat-pane-launch-notebook.notebook-unavailable").hover();
 
-		await expect
-			.element(page.getByText("Sign in to Kilo to use embedded notebooks."))
-			.toBeVisible();
+		await expect.element(page.getByText("Notebooks are unavailable right now.")).toBeVisible();
 	});
 
 	it("offers available kinds and omits ones that are not addable", async () => {

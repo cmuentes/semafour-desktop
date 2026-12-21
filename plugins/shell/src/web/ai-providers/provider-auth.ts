@@ -2,7 +2,7 @@ import type {
 	AiProvider,
 	AiProviderAuthMethod,
 	AiProviderAuthPrompt,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 export const LOCAL_PROVIDER_API_KEY_PLACEHOLDER = "local";
 

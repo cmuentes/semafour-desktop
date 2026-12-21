@@ -1,14 +1,14 @@
 import type { ExecaError } from "execa";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import type { UnsupportedGitVersionError } from "@kilo-desktop/git-client";
+import { KernelError } from "@semafour/kernel";
+import type { UnsupportedGitVersionError } from "@semafour/git-client";
 
 /**
  * User-facing copy for a git binary that could not be resolved. git-client
  * memoizes the failed resolution for the client's lifetime, so installing
  * git only takes effect after a restart — the copy says so.
  */
-export const GIT_NOT_FOUND_MESSAGE = "Git was not found. Install Git, then restart Kilo Desktop.";
+export const GIT_NOT_FOUND_MESSAGE = "Git was not found. Install Git, then restart Semafour.";
 
 /** "2.17.0" → "2.17": git releases are referred to by major.minor. */
 function displayVersion(version: string): string {
@@ -23,7 +23,7 @@ function displayVersion(version: string): string {
 export function unsupportedGitVersionToKernelError(error: UnsupportedGitVersionError): KernelError {
 	return new KernelError(
 		"BUSINESS",
-		`Kilo Desktop needs Git ${displayVersion(error.minimumVersion)} or newer, but found Git ${displayVersion(error.version)}. Update Git, then restart Kilo Desktop.`,
+		`Semafour needs Git ${displayVersion(error.minimumVersion)} or newer, but found Git ${displayVersion(error.version)}. Update Git, then restart Semafour.`,
 	);
 }
 

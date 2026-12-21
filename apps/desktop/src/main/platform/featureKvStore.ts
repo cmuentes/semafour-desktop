@@ -1,6 +1,6 @@
 import Store, { type Options } from "electron-store";
 
-import type { KvStore, KvStoreOptions } from "@kilo-desktop/kernel";
+import type { KvStore, KvStoreOptions } from "@semafour/kernel";
 
 type KvStoreFactory = <T extends Record<string, unknown>>(options: KvStoreOptions<T>) => KvStore<T>;
 

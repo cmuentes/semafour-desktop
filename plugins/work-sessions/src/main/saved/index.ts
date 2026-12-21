@@ -1,11 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import {
-	KernelError,
-	mainHost,
-	type DomainObjectProvider,
-	type PluginSdk,
-} from "@kilo-desktop/kernel";
+import { KernelError, mainHost, type DomainObjectProvider, type PluginSdk } from "@semafour/kernel";
 
 import {
 	SavedItems,

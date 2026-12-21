@@ -26,9 +26,9 @@ export const SHARED_MODULES: readonly {
 	{ specifier: "react-dom", kind: "cjs" },
 	{ specifier: "react-dom/client", kind: "cjs" },
 	{ specifier: "zod", kind: "esm", defaultExport: true },
-	{ specifier: "@kilo-desktop/kernel", kind: "esm" },
-	{ specifier: "@kilo-desktop/kernel/web", kind: "esm" },
-	{ specifier: "@kilo-desktop/ui/lib/utils", kind: "esm" },
+	{ specifier: "@semafour/kernel", kind: "esm" },
+	{ specifier: "@semafour/kernel/web", kind: "esm" },
+	{ specifier: "@semafour/ui/lib/utils", kind: "esm" },
 	...[
 		"alert",
 		"badge",
@@ -51,7 +51,7 @@ export const SHARED_MODULES: readonly {
 		"textarea",
 		"tooltip",
 	].map((component) => ({
-		specifier: `@kilo-desktop/ui/components/${component}`,
+		specifier: `@semafour/ui/components/${component}`,
 		kind: "esm" as const,
 	})),
 ];

@@ -51,9 +51,9 @@ afterEach(async () => {
 });
 
 describe("ElectronProtocol", () => {
-	it("uses distinct Kilo Desktop schemes", () => {
-		expect(getDesktopUrl(false)).toBe("kilo-desktop://app/#/");
-		expect(getDesktopUrl(true)).toBe("kilo-desktop-dev://app/#/");
+	it("uses distinct Semafour schemes", () => {
+		expect(getDesktopUrl(false)).toBe("semafour://app/#/");
+		expect(getDesktopUrl(true)).toBe("semafour-dev://app/#/");
 	});
 
 	it("registers privileged desktop schemes", () => {
@@ -62,10 +62,10 @@ describe("ElectronProtocol", () => {
 			expect.arrayContaining([
 				// codeCache: Chromium keeps V8's code cache for a custom scheme only when it opts in.
 				expect.objectContaining({
-					scheme: "kilo-desktop",
+					scheme: "semafour",
 					privileges: expect.objectContaining({ standard: true, codeCache: true }),
 				}),
-				expect.objectContaining({ scheme: "kilo-desktop-dev" }),
+				expect.objectContaining({ scheme: "semafour-dev" }),
 				// Plugin protocol schemes are manifest-declared (mainSdk.protocol).
 				expect.objectContaining({
 					scheme: "kilo-git",
@@ -121,7 +121,7 @@ describe("ElectronProtocol", () => {
 			request: Request,
 		) => Promise<Response>;
 
-		const response = await protocolHandler(new Request("kilo-desktop://app/missing"));
+		const response = await protocolHandler(new Request("semafour://app/missing"));
 
 		expect(response.headers.get("Content-Security-Policy")).toContain("kilo-git:");
 	});
@@ -151,13 +151,13 @@ describe("ElectronProtocol", () => {
 		) => Promise<Response>;
 
 		const served = await protocolHandler(
-			new Request("kilo-desktop-dev://app/user-plugins/acme.hello/web.js?v=abc"),
+			new Request("semafour-dev://app/user-plugins/acme.hello/web.js?v=abc"),
 		);
 		const servedMjs = await protocolHandler(
-			new Request("kilo-desktop-dev://app/user-plugins/acme.hello/web.mjs?v=abc"),
+			new Request("semafour-dev://app/user-plugins/acme.hello/web.mjs?v=abc"),
 		);
 		const missing = await protocolHandler(
-			new Request("kilo-desktop-dev://app/user-plugins/acme.hello/other.js"),
+			new Request("semafour-dev://app/user-plugins/acme.hello/other.js"),
 		);
 
 		expect(await served.text()).toBe("export default {};");
@@ -195,7 +195,7 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const response = await protocolHandler(new Request("kilo-desktop-dev://app/"));
+		const response = await protocolHandler(new Request("semafour-dev://app/"));
 
 		const scriptSrc = response.headers
 			.get("Content-Security-Policy")
@@ -213,7 +213,7 @@ describe("ElectronProtocol", () => {
 		// sha256; an injected inline script is therefore refused by the browser.
 		// MCP App widgets no longer force 'unsafe-inline' here — they render under
 		// the isolated `mcp-app` origin.
-		const root = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const root = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(root);
 		const inlineScript = "window.startDesktop()";
 		await writeFile(
@@ -224,7 +224,7 @@ describe("ElectronProtocol", () => {
 		adapter.register({ isDevelopment: false, rendererRoot: root });
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const response = await protocolHandler(new Request("kilo-desktop://app/"));
+		const response = await protocolHandler(new Request("semafour://app/"));
 
 		const scriptSrc =
 			response.headers
@@ -243,7 +243,7 @@ describe("ElectronProtocol", () => {
 		// into a packaged app's environment. It must NOT re-enable 'unsafe-inline'
 		// or widen script/connect-src to the dev origin when `isDevelopment` is
 		// false — the production guarantee has to be structural, not env-dependent.
-		const root = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const root = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(root);
 		await writeFile(
 			path.join(root, "index.html"),
@@ -257,7 +257,7 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const csp = (await protocolHandler(new Request("kilo-desktop://app/"))).headers.get(
+		const csp = (await protocolHandler(new Request("semafour://app/"))).headers.get(
 			"Content-Security-Policy",
 		);
 		const directive = (name: string) =>
@@ -282,8 +282,8 @@ describe("ElectronProtocol", () => {
 		) => Promise<Response>;
 
 		const response = await protocolHandler(
-			new Request("kilo-desktop-dev://app/@vite/client", {
-				headers: { origin: "kilo-desktop-dev://app" },
+			new Request("semafour-dev://app/@vite/client", {
+				headers: { origin: "semafour-dev://app" },
 			}),
 		);
 
@@ -294,7 +294,7 @@ describe("ElectronProtocol", () => {
 	});
 
 	it("serves production renderer files and rejects unknown hosts", async () => {
-		const root = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const root = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(root);
 		await writeFile(path.join(root, "index.html"), "<html>home</html>");
 		await writeFile(path.join(root, "asset.bin"), "binary");
@@ -307,26 +307,26 @@ describe("ElectronProtocol", () => {
 
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const html = await protocolHandler(new Request("kilo-desktop://app/"));
+		const html = await protocolHandler(new Request("semafour://app/"));
 		expect(html.status).toBe(200);
 		expect(html.headers.get("Content-Type")).toContain("text/html");
 		expect(html.headers.get("X-Content-Type-Options")).toBe("nosniff");
 		expect(await html.text()).toBe("<html>home</html>");
 
-		const unknown = await protocolHandler(new Request("kilo-desktop://app/asset.bin"));
+		const unknown = await protocolHandler(new Request("semafour://app/asset.bin"));
 		expect(unknown.headers.get("Content-Type")).toBe("application/octet-stream");
 
-		const lottie = await protocolHandler(new Request("kilo-desktop://app/mark.lottie"));
+		const lottie = await protocolHandler(new Request("semafour://app/mark.lottie"));
 		expect(lottie.headers.get("Content-Type")).toBe("application/zip");
 
-		const missing = await protocolHandler(new Request("kilo-desktop://app/missing.js"));
+		const missing = await protocolHandler(new Request("semafour://app/missing.js"));
 		expect(missing.status).toBe(404);
 
-		const foreignHost = await protocolHandler(new Request("kilo-desktop://evil/"));
+		const foreignHost = await protocolHandler(new Request("semafour://evil/"));
 		expect(foreignHost.status).toBe(404);
 
 		adapter.dispose();
-		expect(protocol.unhandle).toHaveBeenCalledWith("kilo-desktop");
+		expect(protocol.unhandle).toHaveBeenCalledWith("semafour");
 		adapter.dispose();
 	});
 
@@ -347,7 +347,7 @@ describe("ElectronProtocol", () => {
 		) => Promise<Response>;
 
 		const response = await protocolHandler(
-			new Request("kilo-desktop-dev://app/nested/page.html", {
+			new Request("semafour-dev://app/nested/page.html", {
 				headers: { "Sec-Fetch-Dest": "empty" },
 			}),
 		);
@@ -359,7 +359,7 @@ describe("ElectronProtocol", () => {
 	});
 
 	it("serves a nested HTML document from the filesystem in production", async () => {
-		const root = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const root = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(root);
 		await mkdir(path.join(root, "nested"));
 		await writeFile(path.join(root, "nested", "page.html"), "<html>page</html>");
@@ -371,7 +371,7 @@ describe("ElectronProtocol", () => {
 		) => Promise<Response>;
 
 		const response = await protocolHandler(
-			new Request("kilo-desktop://app/nested/page.html"),
+			new Request("semafour://app/nested/page.html"),
 			// no Sec-Fetch-Dest, no query string
 		);
 
@@ -397,7 +397,7 @@ describe("ElectronProtocol", () => {
 		) => Promise<Response>;
 
 		const response = await protocolHandler(
-			new Request("kilo-desktop-dev://app/nested/page.html", {
+			new Request("semafour-dev://app/nested/page.html", {
 				headers: { "Sec-Fetch-Dest": "iframe", Accept: "text/html" },
 			}),
 		);
@@ -428,7 +428,7 @@ describe("ElectronProtocol", () => {
 
 		const response = await protocolHandler(
 			new Request(
-				"kilo-desktop-dev://app/nested/page.html?tab=abc123",
+				"semafour-dev://app/nested/page.html?tab=abc123",
 				// no Sec-Fetch-Dest, no Accept
 			),
 		);
@@ -458,7 +458,7 @@ describe("ElectronProtocol", () => {
 		) => Promise<Response>;
 
 		const response = await protocolHandler(
-			new Request("kilo-desktop-dev://app/nested/page.html"),
+			new Request("semafour-dev://app/nested/page.html"),
 			// no headers, no query
 		);
 
@@ -474,11 +474,11 @@ describe("ElectronProtocol", () => {
 	});
 
 	it("grants an embedded bundle only what it needs, and names the app as its framer", () => {
-		const policy = createEmbeddedContentSecurityPolicy("kilo-desktop://app");
+		const policy = createEmbeddedContentSecurityPolicy("semafour://app");
 		expect(policy).toContain("'wasm-unsafe-eval'");
 		expect(policy).not.toContain("ws://127.0.0.1:*");
 		expect(policy).toContain("worker-src 'self' blob:");
-		expect(policy).toContain("frame-ancestors kilo-desktop://app");
+		expect(policy).toContain("frame-ancestors semafour://app");
 		// A wasm grant is not an eval grant; embedded renderers stay blocked.
 		expect(policy).not.toContain("'unsafe-eval'");
 	});
@@ -515,17 +515,13 @@ describe("ElectronProtocol", () => {
 
 		expect(createContentSecurityPolicy()).not.toContain("cdn.bokeh.org");
 		expect(createContentSecurityPolicy()).not.toContain("cdn.holoviz.org");
-		expect(createEmbeddedContentSecurityPolicy("kilo-desktop://app")).not.toContain(
-			"cdn.bokeh.org",
-		);
-		expect(createEmbeddedContentSecurityPolicy("kilo-desktop://app")).not.toContain(
-			"cdn.holoviz.org",
-		);
+		expect(createEmbeddedContentSecurityPolicy("semafour://app")).not.toContain("cdn.bokeh.org");
+		expect(createEmbeddedContentSecurityPolicy("semafour://app")).not.toContain("cdn.holoviz.org");
 	});
 
 	it("serves an embedded host from its own root under its own policy", async () => {
-		const appRoot = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
-		const enclosing = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-enclosing-"));
+		const appRoot = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
+		const enclosing = await mkdtemp(path.join(os.tmpdir(), "semafour-enclosing-"));
 		const bundleRoot = path.join(enclosing, "canvas");
 		temporaryDirectories.push(appRoot, enclosing);
 		await mkdir(bundleRoot);
@@ -555,15 +551,13 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const shell = await protocolHandler(new Request("kilo-desktop://canvas/"));
+		const shell = await protocolHandler(new Request("semafour://canvas/"));
 		expect(shell.status).toBe(200);
 		expect(await shell.text()).toBe("<html>canvas</html>");
 		expect(shell.headers.get("Content-Security-Policy")).toContain("'wasm-unsafe-eval'");
 		expect(shell.headers.get("Content-Security-Policy")).not.toContain("'unsafe-eval'");
 
-		const activeFrame = await protocolHandler(
-			new Request("kilo-desktop://canvas/active-frame.html"),
-		);
+		const activeFrame = await protocolHandler(new Request("semafour://canvas/active-frame.html"));
 		expect(await activeFrame.text()).toBe("<html>active</html>");
 		const activeFramePolicy = activeFrame.headers.get("Content-Security-Policy") ?? "";
 		const activeFrameScriptPolicy = activeFramePolicy
@@ -574,34 +568,32 @@ describe("ElectronProtocol", () => {
 		expect(activeFramePolicy).not.toContain("frame-ancestors");
 
 		// Streaming wasm compilation rejects any other MIME type.
-		const wasm = await protocolHandler(new Request("kilo-desktop://canvas/assets/module.wasm"));
+		const wasm = await protocolHandler(new Request("semafour://canvas/assets/module.wasm"));
 		expect(wasm.headers.get("Content-Type")).toBe("application/wasm");
 
-		const config = await protocolHandler(new Request("kilo-desktop://canvas/runtime/config"));
+		const config = await protocolHandler(new Request("semafour://canvas/runtime/config"));
 		expect(await config.json()).toEqual({ token: "t" });
 		expect(configRoute).toHaveBeenCalledWith({
-			origin: "kilo-desktop://canvas",
+			origin: "semafour://canvas",
 		});
 
 		// The app keeps its strict policy and only learns to frame the sibling host.
 		// `blob:` is present so MCP App widgets can render in sandboxed blob-URL iframes.
-		const appShell = await protocolHandler(new Request("kilo-desktop://app/"));
+		const appShell = await protocolHandler(new Request("semafour://app/"));
 		const appPolicy = appShell.headers.get("Content-Security-Policy") ?? "";
-		expect(appPolicy).toContain("frame-src 'self' blob: kilo-desktop://canvas");
+		expect(appPolicy).toContain("frame-src 'self' blob: semafour://canvas");
 		expect(appPolicy).toContain("frame-ancestors 'self'");
 		expect(appPolicy).toContain("'wasm-unsafe-eval'");
 		expect(appPolicy).not.toContain("'unsafe-eval'");
 
 		// New caller of resolveRendererPath, so assert containment holds for it too.
-		const escape = await protocolHandler(
-			new Request("kilo-desktop://canvas/%2e%2e/secret-sibling"),
-		);
+		const escape = await protocolHandler(new Request("semafour://canvas/%2e%2e/secret-sibling"));
 		expect(escape.status).toBe(404);
 		expect(escape.headers.get("Content-Security-Policy")).toContain("'wasm-unsafe-eval'");
 	});
 
 	it("serves an inline document under the active-untrusted policy", async () => {
-		const appRoot = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const appRoot = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(appRoot);
 		await writeFile(path.join(appRoot, "index.html"), "app");
 
@@ -622,7 +614,7 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const shell = await protocolHandler(new Request("kilo-desktop://mcp-app/widget-host.html"));
+		const shell = await protocolHandler(new Request("semafour://mcp-app/widget-host.html"));
 		expect(shell.status).toBe(200);
 		expect(shell.headers.get("Content-Type")).toContain("text/html");
 		expect(await shell.text()).toContain("<!doctype html>");
@@ -633,13 +625,13 @@ describe("ElectronProtocol", () => {
 		expect(shellScriptSrc).toContain("'unsafe-inline'");
 
 		// A document path with no bundled root still 404s for anything else.
-		const missing = await protocolHandler(new Request("kilo-desktop://mcp-app/other.html"));
+		const missing = await protocolHandler(new Request("semafour://mcp-app/other.html"));
 		expect(missing.status).toBe(404);
 
 		// The app origin learns to frame the widget host but keeps its own strict policy.
-		const appShell = await protocolHandler(new Request("kilo-desktop://app/"));
+		const appShell = await protocolHandler(new Request("semafour://app/"));
 		const appPolicy = appShell.headers.get("Content-Security-Policy") ?? "";
-		expect(appPolicy).toContain("kilo-desktop://mcp-app");
+		expect(appPolicy).toContain("semafour://mcp-app");
 		const appScriptSrc =
 			appPolicy.split(";").find((directive) => directive.trimStart().startsWith("script-src")) ??
 			"";
@@ -647,7 +639,7 @@ describe("ElectronProtocol", () => {
 	});
 
 	it("serves an inline document under the html-render policy without network access", async () => {
-		const appRoot = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const appRoot = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(appRoot);
 		await writeFile(path.join(appRoot, "index.html"), "app");
 
@@ -666,7 +658,7 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const page = await protocolHandler(new Request("kilo-desktop://mcp-app/html-render.html"));
+		const page = await protocolHandler(new Request("semafour://mcp-app/html-render.html"));
 		const directives = (page.headers.get("Content-Security-Policy") ?? "")
 			.split(";")
 			.map((directive) => directive.trim());
@@ -681,7 +673,7 @@ describe("ElectronProtocol", () => {
 	});
 
 	it("keeps the app policy byte-identical when no host is contributed", async () => {
-		const root = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const root = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(root);
 		await writeFile(path.join(root, "index.html"), "app");
 
@@ -689,14 +681,14 @@ describe("ElectronProtocol", () => {
 		adapter.register({ isDevelopment: false, rendererRoot: root, embeddedHosts: () => [] });
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const response = await protocolHandler(new Request("kilo-desktop://app/"));
+		const response = await protocolHandler(new Request("semafour://app/"));
 		expect(response.headers.get("Content-Security-Policy")).toBe(createContentSecurityPolicy());
-		const unknown = await protocolHandler(new Request("kilo-desktop://canvas/"));
+		const unknown = await protocolHandler(new Request("semafour://canvas/"));
 		expect(unknown.status).toBe(404);
 	});
 
 	it("reads contributed hosts per request, since features boot after registration", async () => {
-		const bundleRoot = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-canvas-"));
+		const bundleRoot = await mkdtemp(path.join(os.tmpdir(), "semafour-canvas-"));
 		temporaryDirectories.push(bundleRoot);
 		await writeFile(path.join(bundleRoot, "index.html"), "late");
 
@@ -707,9 +699,9 @@ describe("ElectronProtocol", () => {
 		adapter.register({ isDevelopment: false, rendererRoot: "/unused", embeddedHosts: () => hosts });
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		expect((await protocolHandler(new Request("kilo-desktop://canvas/"))).status).toBe(404);
+		expect((await protocolHandler(new Request("semafour://canvas/"))).status).toBe(404);
 		hosts = [{ host: "canvas", root: bundleRoot }];
-		const served = await protocolHandler(new Request("kilo-desktop://canvas/"));
+		const served = await protocolHandler(new Request("semafour://canvas/"));
 		expect(await served.text()).toBe("late");
 	});
 
@@ -723,12 +715,12 @@ describe("ElectronProtocol", () => {
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
 		// An expected state, not an error: this build has no embedded bundle.
-		const response = await protocolHandler(new Request("kilo-desktop://canvas/"));
+		const response = await protocolHandler(new Request("semafour://canvas/"));
 		expect(response.status).toBe(404);
 	});
 
 	it("prefers a route over a file the bundle ships at the same path", async () => {
-		const bundleRoot = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-canvas-"));
+		const bundleRoot = await mkdtemp(path.join(os.tmpdir(), "semafour-canvas-"));
 		temporaryDirectories.push(bundleRoot);
 		await mkdir(path.join(bundleRoot, "runtime"), { recursive: true });
 		await writeFile(path.join(bundleRoot, "runtime", "config"), "stale-from-disk");
@@ -747,12 +739,12 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const response = await protocolHandler(new Request("kilo-desktop://canvas/runtime/config"));
+		const response = await protocolHandler(new Request("semafour://canvas/runtime/config"));
 		expect(await response.json()).toEqual({ live: true });
 	});
 
 	it("does not proxy embedded-host requests to the web dev server", async () => {
-		const bundleRoot = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-canvas-"));
+		const bundleRoot = await mkdtemp(path.join(os.tmpdir(), "semafour-canvas-"));
 		temporaryDirectories.push(bundleRoot);
 		await mkdir(path.join(bundleRoot, "assets"));
 		await writeFile(path.join(bundleRoot, "assets", "widget.js"), "canvas chunk");
@@ -766,9 +758,7 @@ describe("ElectronProtocol", () => {
 		});
 		const protocolHandler = handle.mock.calls[0]?.[1] as (request: Request) => Promise<Response>;
 
-		const response = await protocolHandler(
-			new Request("kilo-desktop-dev://canvas/assets/widget.js"),
-		);
+		const response = await protocolHandler(new Request("semafour-dev://canvas/assets/widget.js"));
 
 		// The Vite server serves the app, not embedded bundles; proxying would 404.
 		expect(fetch).not.toHaveBeenCalled();
@@ -776,7 +766,7 @@ describe("ElectronProtocol", () => {
 	});
 
 	it("resolves the SPA shell and assets inside the renderer root", async () => {
-		const root = await mkdtemp(path.join(os.tmpdir(), "kilo-desktop-renderer-"));
+		const root = await mkdtemp(path.join(os.tmpdir(), "semafour-renderer-"));
 		temporaryDirectories.push(root);
 		await writeFile(path.join(root, "index.html"), "home");
 		await mkdir(path.join(root, "assets"));

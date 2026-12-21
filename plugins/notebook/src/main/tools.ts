@@ -2,13 +2,13 @@ import path from "node:path";
 
 import { z } from "zod";
 
-import { KernelError, type DomainObjectHandle } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectHandle } from "@semafour/kernel";
 import {
 	defineTool,
 	type ToolCallContext,
 	type ToolImplementation,
-} from "@kilo-desktop/plugin-core/contracts";
-import type { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-core/contracts";
+import type { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	FILE_ENTITY,

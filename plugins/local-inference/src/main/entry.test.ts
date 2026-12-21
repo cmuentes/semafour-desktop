@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { KernelDaemons, type PluginRegistration } from "@kilo-desktop/kernel";
+import { KernelDaemons, type PluginRegistration } from "@semafour/kernel";
 
 import {
 	LOCAL_AI_PROVIDER_ID,

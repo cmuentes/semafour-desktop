@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Chats } from "@semafour/plugin-core/contracts";
 import {
 	Panes,
 	SAVED_ANCHOR_MAX,
@@ -10,9 +10,9 @@ import {
 	WorkSessionsWindow,
 	type SavedItem,
 	type SavedRevealResult,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { ageBucket, countBucket, lengthBucket } from "@kilo-desktop/ui/lib/reading/buckets";
-import type { TextQuote } from "@kilo-desktop/ui/lib/reading/text-anchor";
+} from "@semafour/plugin-work-sessions/contracts";
+import { ageBucket, countBucket, lengthBucket } from "@semafour/ui/lib/reading/buckets";
+import type { TextQuote } from "@semafour/ui/lib/reading/text-anchor";
 
 import { chatPaneObject } from "../../contracts";
 import type { ChatReading } from "../reading/chat-reading";

@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { discoverPlugins, KERNEL_CONTEXT_KEYS, KERNEL_DEFINITIONS } from "@kilo-desktop/kernel";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import { CHAT_DEFINITIONS } from "@kilo-desktop/plugin-chat/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
-import { WORK_SESSIONS_DEFINITIONS } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { discoverPlugins, KERNEL_CONTEXT_KEYS, KERNEL_DEFINITIONS } from "@semafour/kernel";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import { CHAT_DEFINITIONS } from "@semafour/plugin-chat/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
+import { WORK_SESSIONS_DEFINITIONS } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import {

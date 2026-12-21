@@ -8,15 +8,15 @@ import {
 	XIcon,
 } from "lucide-react";
 
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { toast } from "@semafour/ui/components/sonner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { Notifications, type Notice, type NotificationContent } from "../../contracts";
 

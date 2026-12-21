@@ -81,8 +81,8 @@ import {
 } from "vscode-jsonrpc/node";
 
 import { compareCondaVersions } from "../../../compare-conda-versions";
-import { KernelError } from "@kilo-desktop/kernel";
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 import {
 	environmentsErrorCodeToKernelErrorCode,
@@ -148,7 +148,7 @@ const BRIDGE_TELEMETRY_VARIABLES = new Set([
  *
  * `"user"` resolves to the running user's `~/.condarc` in the bridge. The
  * plugin-scoped condarc (`resolveDefaultCondaFilesRoot` →
- * `~/.kilo-desktop/conda`) is not yet wired into the bridge spawn (no
+ * `~/.semafour/conda`) is not yet wired into the bridge spawn (no
  * `CONDARC`), so `~/.condarc` is the only target that round-trips with
  * `conda_tools.list_channels` today. Revisit together with the bridge-side
  * channel confinement tracked in `c1-gate-4-bridge-channel-allowlist-prefix-jail.md`.
@@ -1084,7 +1084,7 @@ export class SidecarCondaBackend implements CondaBackend {
 			// and share the system package cache. See ADR-002.
 			//
 			// Plugin environments (CondaRuntime) bypass this entirely via
-			// explicit `prefix` paths at ~/.kilo-desktop/conda/envs/.
+			// explicit `prefix` paths at ~/.semafour/conda/envs/.
 			BRIDGE_PROTECT_STDIO: "1",
 			// The bridge enables telemetry when this is unset, so it is always stamped.
 			BRIDGE_TELEMETRY_ENABLED: telemetryEnabled ? "1" : "0",

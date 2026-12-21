@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { defineDomainObject, method, type PluginDefinitions } from "@kilo-desktop/kernel";
-import { FileEntity } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { defineDomainObject, method, type PluginDefinitions } from "@semafour/kernel";
+import { FileEntity } from "@semafour/plugin-work-sessions/contracts";
 
 export * from "./notebook-theme";
 

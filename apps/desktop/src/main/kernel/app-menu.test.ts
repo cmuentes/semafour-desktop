@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AppMenuNode } from "@kilo-desktop/kernel";
+import type { AppMenuNode } from "@semafour/kernel";
 
 import { acceleratorFor, buildMenuTemplate, WindowMenus, type MenuCommands } from "./app-menu.js";
 

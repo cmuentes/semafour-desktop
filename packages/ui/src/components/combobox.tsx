@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 import {
 	MENU_SIDE_OFFSET,
 	fieldMenuWidth,
@@ -12,15 +12,15 @@ import {
 	menuSeparator,
 	menuSurface,
 	menuListHeight,
-} from "@kilo-desktop/ui/lib/menu-styles";
+} from "@semafour/ui/lib/menu-styles";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupButton,
 	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/input-group";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
 
 const Combobox = ComboboxPrimitive.Root;

@@ -103,10 +103,10 @@ import ZhipuColor from "@lobehub/icons/es/Zhipu/components/Color.js";
 import ZhipuMono from "@lobehub/icons/es/Zhipu/components/Mono.js";
 import { ServerIcon } from "lucide-react";
 
-import { AnacondaLogo } from "@kilo-desktop/ui/components/anaconda-logo";
-import { ThinkingMachinesLogo } from "@kilo-desktop/ui/components/thinking-machines-logo";
-import { TinkerLogo } from "@kilo-desktop/ui/components/tinker-logo";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { AnacondaLogo } from "@semafour/ui/components/anaconda-logo";
+import { ThinkingMachinesLogo } from "@semafour/ui/components/thinking-machines-logo";
+import { TinkerLogo } from "@semafour/ui/components/tinker-logo";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { resolveProviderIconId } from "../lib/provider-icon-id.js";
 

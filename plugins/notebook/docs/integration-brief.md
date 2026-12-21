@@ -1,4 +1,4 @@
-# Embed nteract notebooks in Kilo Desktop
+# Embed nteract notebooks in Semafour
 
 ## Goal
 
@@ -8,7 +8,7 @@ another nteract client without creating a competing daemon or a private copy of 
 
 ## System boundary
 
-Kilo Desktop stages nteract's published, platform-independent notebook UI bundle and a pinned,
+Semafour stages nteract's published, platform-independent notebook UI bundle and a pinned,
 platform-specific `runtimed` executable as plugin assets. The release tag, UI archive checksum,
 archive manifest, and native executable checksums all identify the same nteract build. During app
 launch it probes that release channel's canonical endpoint in the background. A compatible daemon
@@ -48,7 +48,7 @@ Electron port and retain runtimed's negotiated protocol number.
 2. The stable tab instance id becomes the daemon `notebook_id`.
 3. The plugin opens one relay peer with a label derived from the Kilo session.
 4. nteract edits and executes the shared live document.
-5. Save writes through runtimed's typed save protocol. Save As first asks Kilo Desktop for a
+5. Save writes through runtimed's typed save protocol. Save As first asks Semafour for a
    sender-scoped native path, then sends that path through the same runtimed protocol.
 6. Closing the tab closes only that peer. It does not stop the daemon or delete notebook state.
 
@@ -81,11 +81,11 @@ Electron port and retain runtimed's negotiated protocol number.
 ## Release verification
 
 The embedded UI and bundled daemon are pinned to nteract 2.11.0 stable. The notebook
-plugin uses the stable singleton, independently of Kilo Desktop's own release track.
+plugin uses the stable singleton, independently of Semafour's own release track.
 
 1. Pin the notebook UI and `runtimed` to one nteract release and use that release's channel for
    the singleton endpoint.
-2. Keep Kilo Desktop pinned to the exact `@runtimed/node` version pinned in `plugins/notebook/package.json`, the package containing
+2. Keep Semafour pinned to the exact `@runtimed/node` version pinned in `plugins/notebook/package.json`, the package containing
    `@runtimed/node/electron` and its platform-native optional dependencies.
 3. Run the full repository gate and packaged Electron smoke both from a clean daemon state and
    against an already-running compatible singleton.

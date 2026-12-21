@@ -9,7 +9,7 @@ export type KernelErrorCode =
 	| "INTERNAL";
 
 /** Registry symbol, so every copy of the kernel brands and recognises the same errors. */
-const KERNEL_ERROR_BRAND = Symbol.for("kilo-desktop.kernel-error");
+const KERNEL_ERROR_BRAND = Symbol.for("semafour.kernel-error");
 
 /**
  * An expected failure whose code and message survive process boundaries.

@@ -1,8 +1,8 @@
 import { FolderClosedIcon } from "lucide-react";
 import { type FC, type SVGProps, useId } from "react";
 
-import { currentPlatform, isMac, isWindows } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { currentPlatform, isMac, isWindows } from "@semafour/ui/lib/reveal-in-file-manager";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { ExternalEditorId } from "../../contracts/models.js";
 

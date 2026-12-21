@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { createKiloClient, type KiloClientConfig } from "@kilocode/sdk/v2/client";
 
-import { KernelError, mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, mainHost, type PluginSdk } from "@semafour/kernel";
 
 import type { ServerConnection } from "../../contracts";
 import type { KiloModelsClient } from "./kilo-models-client";

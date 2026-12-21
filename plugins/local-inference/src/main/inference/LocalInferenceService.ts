@@ -2,7 +2,7 @@ import { lstat, realpath, rm, stat } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
 import path from "node:path";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 import { LOCAL_AI_PROVIDER_ID, type LocalInferenceStatus, type LocalModel } from "../../contracts";
 import type { LocalModelSettings } from "../../shared/settings/model-settings";
@@ -196,11 +196,11 @@ export interface AddLocalModelInput {
 /**
  * Reconciles three pieces of state behind one small interface: the persisted
  * GGUF registry, the single llama.cpp router, and Kilo's managed Local provider
- * (the `kilo-desktop-model-server` entry kilo.core's `ai-provider` reads,
+ * (the `semafour-model-server` entry kilo.core's `ai-provider` reads,
  * written through `getKilo`).
  *
  * Provider registration is fast and happens before llama-server is ready so
- * Kilo's first spawn already sees `kilo-desktop-model-server`. The router and
+ * Kilo's first spawn already sees `semafour-model-server`. The router and
  * the entry see the same described models (`describeModel`), so the context
  * the preset pins is the `limit` Kilo compacts against. Starting the router and
  * loading GGUF weights stay in the background until the first prompt.

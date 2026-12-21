@@ -1,5 +1,5 @@
-import { useKernel } from "@kilo-desktop/kernel/web";
-import { Badge } from "@kilo-desktop/ui/components/badge";
+import { useKernel } from "@semafour/kernel/web";
+import { Badge } from "@semafour/ui/components/badge";
 
 import { describeFlag } from "../domain-model";
 import { FLAG_ORIGIN_TEXT, useFlags } from "../flags";

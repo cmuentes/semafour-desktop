@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { defineTool, Tool } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { defineTool, Tool } from "@semafour/plugin-core/contracts";
 
 import {
 	HTML_RENDER_TOOL_DESCRIPTION,
@@ -8,7 +8,7 @@ import {
 } from "../../contracts";
 
 const NOT_A_KILO_CHAT =
-	"Pages can only be shown in a Kilo Desktop chat; this call did not come from one.";
+	"Pages can only be shown in a Semafour chat; this call did not come from one.";
 
 /**
  * `html_render` (`desktop_chat_html_render` to Kilo): the agent shows a

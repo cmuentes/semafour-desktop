@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-import { useDomainObject, useExtensions } from "@kilo-desktop/kernel/web";
-import { useStableCallback } from "@kilo-desktop/ui/hooks/use-stable";
+import { useDomainObject, useExtensions } from "@semafour/kernel/web";
+import { useStableCallback } from "@semafour/ui/hooks/use-stable";
 
 import { PaneKind, Panes, WorkSessions } from "../../contracts";
 import { implementationOf } from "../shared/pane-kinds";

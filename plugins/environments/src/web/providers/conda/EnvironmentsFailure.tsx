@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { CircleAlertIcon, RefreshCwIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -10,8 +10,8 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/empty";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { type FriendlyEnvironmentsError, needsAnacondaSignIn } from "./environments-error-message";
 import { PolicyErrorDetails } from "./PolicyErrorDetails";

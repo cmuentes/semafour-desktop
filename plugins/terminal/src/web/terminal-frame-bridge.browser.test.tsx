@@ -41,21 +41,21 @@ describe("terminal frame bridge", () => {
 	});
 
 	it("derives a dedicated custom-protocol origin and never uses one in standalone web", () => {
-		expect(terminalOriginFrom("kilo-desktop://app")).toBe("kilo-desktop://terminal");
-		expect(terminalOriginFrom("kilo-desktop-dev://app")).toBe("kilo-desktop-dev://terminal");
+		expect(terminalOriginFrom("semafour://app")).toBe("semafour://terminal");
+		expect(terminalOriginFrom("semafour-dev://app")).toBe("semafour-dev://terminal");
 		expect(terminalOriginFrom("http://localhost:5173")).toBeUndefined();
-		expect(terminalOriginFrom("kilo-desktop-evil://app")).toBeUndefined();
-		expect(terminalOriginFrom("kilo-desktop://evil")).toBeUndefined();
-		const frame = new URL(terminalFrameSrcFor({ protocol: "kilo-desktop-dev:", host: "app" })!);
-		expect(`${frame.protocol}//${frame.host}`).toBe("kilo-desktop-dev://terminal");
-		expect(frame.searchParams.get("parentOrigin")).toBe("kilo-desktop-dev://app");
+		expect(terminalOriginFrom("semafour-evil://app")).toBeUndefined();
+		expect(terminalOriginFrom("semafour://evil")).toBeUndefined();
+		const frame = new URL(terminalFrameSrcFor({ protocol: "semafour-dev:", host: "app" })!);
+		expect(`${frame.protocol}//${frame.host}`).toBe("semafour-dev://terminal");
+		expect(frame.searchParams.get("parentOrigin")).toBe("semafour-dev://app");
 	});
 
 	it("requires exact source, origin, and protocol version", () => {
 		const source = window;
 		const message = {
 			source,
-			origin: "kilo-desktop://terminal",
+			origin: "semafour://terminal",
 			data: { type: "terminal:ready", protocolVersion: TERMINAL_PROTOCOL_VERSION },
 		};
 		expect(trustedTerminalFrameMessageFrom(message, source, message.origin)).toEqual(message.data);
@@ -83,7 +83,7 @@ describe("terminal frame bridge", () => {
 
 	it("parses labels only from the trusted frame", () => {
 		const source = window;
-		const origin = "kilo-desktop://terminal";
+		const origin = "semafour://terminal";
 		const labelMessage = {
 			source,
 			origin,

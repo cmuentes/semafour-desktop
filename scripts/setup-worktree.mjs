@@ -4,7 +4,7 @@
  * checkout's gitignored env files in.
  *
  * `.husky/post-checkout` runs this with `--background` for every new worktree
- * (Agent Manager, Kilo Desktop's work sessions, plain `git worktree add`), so
+ * (Agent Manager, Semafour's work sessions, plain `git worktree add`), so
  * creating a worktree returns in under a second and the install continues
  * detached, logging to `.kilo/worktree-setup/log`. Run it without flags to set
  * up a worktree in the foreground.

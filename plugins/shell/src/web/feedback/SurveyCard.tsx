@@ -1,6 +1,6 @@
 import { XIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 
 /**
  * The survey invitation, as designed: a small card in the toast stack. The
@@ -34,8 +34,8 @@ export function SurveyCard({
 				Got 7 minutes?
 			</h2>
 			<p className="text-muted-foreground mt-1 text-xs">
-				Tell us how Kilo Desktop is working for you. Finish the survey and you're entered to win a
-				$100 gift card.
+				Tell us how Semafour is working for you. Finish the survey and you're entered to win a $100
+				gift card.
 			</p>
 			<div className="mt-3 flex items-center gap-2">
 				<Button size="xs" onClick={onAccept} data-qa-id="survey-prompt-accept">

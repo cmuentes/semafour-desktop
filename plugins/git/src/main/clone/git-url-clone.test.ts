@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { GitError, GitNotDetectedError } from "@kilo-desktop/git-client";
+import { GitError, GitNotDetectedError } from "@semafour/git-client";
 
 import { GIT_NOT_FOUND_MESSAGE } from "../shared/git-errors";
 import { cloneGitUrl, parseGitUrl } from "./git-url-clone";

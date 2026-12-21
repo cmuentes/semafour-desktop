@@ -1,4 +1,4 @@
-import { KernelError, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type PluginSdk } from "@semafour/kernel";
 
 import { Generation } from "../../../contracts";
 import type { ConversationsService } from "./index";

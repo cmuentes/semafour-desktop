@@ -18,28 +18,24 @@ import {
 	type KernelLogger,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestHost, createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, useKernel } from "@kilo-desktop/kernel/web";
-import anacondaManifest from "@kilo-desktop/plugin-anaconda/plugin.json";
+} from "@semafour/kernel";
+import { createTestHost, createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
+import { KernelProvider, useKernel } from "@semafour/kernel/web";
+import anacondaManifest from "@semafour/plugin-anaconda/plugin.json";
 import {
 	ANACONDA_DEFINITIONS,
 	AnacondaAccount,
 	type AnacondaAccountResult,
 	type AnacondaAccountSession,
 	type AnacondaAccountState,
-} from "@kilo-desktop/plugin-anaconda/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import {
-	CORE_DEFINITIONS,
-	KiloAccount,
-	type AccountState,
-} from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { Navigation, SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import { SidebarProvider } from "@kilo-desktop/ui/components/sidebar";
-import { Toaster } from "@kilo-desktop/ui/components/sonner";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/plugin-anaconda/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS, KiloAccount, type AccountState } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { Navigation, SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import { SidebarProvider } from "@semafour/ui/components/sidebar";
+import { Toaster } from "@semafour/ui/components/sonner";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import {

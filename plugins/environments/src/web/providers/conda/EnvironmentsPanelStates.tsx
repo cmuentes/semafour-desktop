@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -8,9 +8,9 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { SUMMARY_CARD_EMPTY } from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/empty";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { SUMMARY_CARD_EMPTY } from "@semafour/ui/components/summary-card";
 import { CircleAlertIcon, RefreshCwIcon } from "lucide-react";
 
 import { friendlyEnvironmentsError } from "./environments-error-message";

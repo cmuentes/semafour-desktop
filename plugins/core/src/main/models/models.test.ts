@@ -1,17 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-import {
-	definePlugin,
-	type DomainObjectProvider,
-	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
+import { definePlugin, type DomainObjectProvider, type PluginRegistration } from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
 	testPlugin,
-} from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel/testing";
 
 import manifest from "../../../plugin.json";
 import {

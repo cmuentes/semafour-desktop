@@ -3,18 +3,18 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, type KernelLogger } from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
+import { definePlugin, type KernelLogger } from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
 import {
 	CHAT_DEFINITIONS,
 	PermissionRenderer,
 	type PermissionRendererImplementation,
 	type PermissionDetailProps,
 	type PermissionInteraction,
-} from "@kilo-desktop/plugin-chat/contracts";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-chat/contracts";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 
 import manifest from "../../plugin.json";
 import { ENVIRONMENTS_DEFINITIONS, ENVIRONMENTS_FLAG } from "../contracts/index";

@@ -9,7 +9,7 @@ import {
 
 import type { ComponentType } from "react";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 import { AboutSection, SettingsSection, type IconComponent } from "../../contracts";
 import { AboutSettings } from "./about/AboutSettings";

@@ -1,6 +1,6 @@
 # Licensing and third-party notices
 
-Kilo Desktop's source code is available under the Open Core Ventures Source
+Semafour's source code is available under the Open Core Ventures Source
 Available License (OCVSAL) v1.0, copyright Anaconda, Inc.
 ([LICENSE.md](../../LICENSE.md)). The license covers the source code, not the
 built app, so packaging does not ship it.

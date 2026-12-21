@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import { useAuiState } from "@assistant-ui/react";
 import { SquareIcon } from "lucide-react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useOpenCodeExtrasSlice } from "../runtime/use-optional-opencode-runtime-extras";
 import {

@@ -182,7 +182,7 @@ index 0000000..8888888
 
 // The path-collision suite below is derived from Pierre's diffshub
 // (apps/diffshub/test/diffsHubDataAccumulator.test.ts), Copyright 2025 Pierre Computer Company,
-// Apache-2.0. Modified for Kilo Desktop; see THIRD_PARTY_NOTICES.md.
+// Apache-2.0. Modified for Semafour; see THIRD_PARTY_NOTICES.md.
 //
 // A patch can hold a file and a directory at the same path (e.g. a deleted
 // symlink replaced by a real directory); the file tree cannot.

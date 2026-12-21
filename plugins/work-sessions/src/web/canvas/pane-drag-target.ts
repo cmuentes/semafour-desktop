@@ -1,4 +1,4 @@
-import { dropPositionFromPoint, PANE_GAP, type DropPosition } from "@kilo-desktop/pane-layout";
+import { dropPositionFromPoint, PANE_GAP, type DropPosition } from "@semafour/pane-layout";
 import type { PaneDrop } from "./pane-drop";
 
 const TAB_STRIP_SLOP = 6;

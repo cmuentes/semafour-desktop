@@ -2,13 +2,13 @@ import { useRef, useState, type RefObject } from "react";
 import { Maximize2Icon, Minimize2Icon, XIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ResizableHandle, ResizePill } from "@kilo-desktop/ui/components/resizable";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { SHELL_LAYOUT_SNAP, SHELL_LAYOUT_SPRING } from "@kilo-desktop/ui/lib/shell-motion";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { ResizableHandle, ResizePill } from "@semafour/ui/components/resizable";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { SHELL_LAYOUT_SNAP, SHELL_LAYOUT_SPRING } from "@semafour/ui/lib/shell-motion";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { RightSidebarPanel, type RightSidebarPanelImplementation } from "../../contracts";
 import { useRightSidebar, useShellUi } from "./ui-state";

@@ -3,12 +3,12 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, type KernelLogger } from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, useExtensions } from "@kilo-desktop/kernel/web";
-import { ModelSource } from "@kilo-desktop/plugin-chat/contracts";
-import { SettingsSection, StatusBarItem } from "@kilo-desktop/plugin-shell/contracts";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+import { definePlugin, type KernelLogger } from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import { KernelProvider, useExtensions } from "@semafour/kernel/web";
+import { ModelSource } from "@semafour/plugin-chat/contracts";
+import { SettingsSection, StatusBarItem } from "@semafour/plugin-shell/contracts";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import { LOCAL_INFERENCE_DEFINITIONS, type LocalModel } from "../contracts/index";
@@ -71,7 +71,7 @@ describe("kilo.local-inference's renderer entry", () => {
 		const host = await boot({ connect, prepare });
 		const [source] = host.renderer.extensions.list(ModelSource);
 		expect(source!.metadata).toEqual({
-			aiProviderId: "kilo-desktop-model-server",
+			aiProviderId: "semafour-model-server",
 			title: "Local Model Server",
 			settingsSection: "local-model-server",
 		});

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { CircleCheckIcon, ShieldIcon, TriangleAlertIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -9,7 +9,7 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 
 import { KernelApp, KernelDaemons, KernelPlugins, KernelWindows } from "../builtins/domain-objects";
 import type { KernelIssue } from "../discovery";
@@ -40,7 +40,7 @@ function copyFor(
 	switch (situation) {
 		case "healthy":
 			return {
-				title: "Kilo Desktop is running",
+				title: "Semafour is running",
 				description:
 					startedCount === 0
 						? "The kernel started, but no plugins are installed yet, so there's no interface to show."
@@ -48,13 +48,13 @@ function copyFor(
 			};
 		case "problems":
 			return {
-				title: "Kilo Desktop started with problems",
+				title: "Semafour started with problems",
 				description:
 					"Some plugins couldn't start, and none of the ones that did provides the app's interface. Restart, or restart in safe mode to start without plugins.",
 			};
 		case "safe-mode":
 			return {
-				title: "Kilo Desktop is running in safe mode",
+				title: "Semafour is running in safe mode",
 				description:
 					"Plugins are turned off so you can recover from a problem. Restart normally to turn them back on.",
 			};

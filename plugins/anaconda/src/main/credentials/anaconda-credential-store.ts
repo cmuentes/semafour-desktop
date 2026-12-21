@@ -7,7 +7,7 @@ export interface AnacondaOAuthSettings {
 	domain: string;
 	clientId: string;
 	issuerUrl?: string;
-	/** Tag recorded on the created API key (`kilo-desktop/<version>`). */
+	/** Tag recorded on the created API key (`semafour/<version>`). */
 	userAgent?: string;
 }
 
@@ -25,7 +25,7 @@ export interface AnacondaCredentialStoreOptions {
 	/** OAuth client id used when the site config has none (the build's `VITE_AUTH_CLIENT_ID`). */
 	defaultClientId?: string;
 	logger?: { warn(message: string): void };
-	/** Tag recorded on Anaconda API keys created by sign-in, e.g. `kilo-desktop/1.2.3`. */
+	/** Tag recorded on Anaconda API keys created by sign-in, e.g. `semafour/1.2.3`. */
 	userAgent?: string;
 }
 
@@ -55,7 +55,7 @@ export class AnacondaCredentialStore {
 		this.#configLoader = options.configLoader;
 		this.#loadKeyring = options.loadKeyring ?? ((site) => Keyring.load(site, options.loadKeytar));
 		this.#logger = options.logger ?? SILENT;
-		this.#userAgent = options.userAgent ?? "kilo-desktop";
+		this.#userAgent = options.userAgent ?? "semafour";
 		this.#defaultClientId = options.defaultClientId ?? "";
 	}
 

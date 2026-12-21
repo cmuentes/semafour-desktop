@@ -10,8 +10,8 @@ const NO_WORKAROUND =
 export function signInRequiredToolMessage(audience: "kilo" | "external"): string {
 	if (audience === "external") {
 		return (
-			`${SIGN_IN_REQUIRED_TOOL_ERROR_CODE} This Kilo Desktop tool needs the user to be signed in ` +
-			"to Kilo. Ask them to sign in to Kilo in Kilo Desktop, then retry."
+			`${SIGN_IN_REQUIRED_TOOL_ERROR_CODE} This Semafour tool needs the user to be signed in ` +
+			"to Kilo. Ask them to sign in to Kilo in Semafour, then retry."
 		);
 	}
 	return (

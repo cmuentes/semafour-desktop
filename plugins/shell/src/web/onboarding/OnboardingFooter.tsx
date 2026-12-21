@@ -1,6 +1,6 @@
 import { ArrowRightIcon, ChevronLeftIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 
 type OnboardingFooterProps = {
 	showBack: boolean;

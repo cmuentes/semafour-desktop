@@ -69,47 +69,23 @@
 				{
 					"id": "conda.setup.open",
 					"title": "Open Conda Environments settings",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"external": true
 				},
 				{
 					"id": "conda.envs.list",
 					"title": "List conda environments",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"readOnly": true,
 					"external": true
 				},
 				{
 					"id": "conda.envs.create",
 					"title": "Create a conda environment",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"external": true
 				},
 				{
 					"id": "conda.envs.delete",
 					"title": "Delete a conda environment",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"destructive": true,
 					"external": true
@@ -117,48 +93,24 @@
 				{
 					"id": "conda.envs.clone",
 					"title": "Clone a conda environment",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"external": true
 				},
 				{
 					"id": "conda.packages.list",
 					"title": "List conda packages",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"readOnly": true,
 					"external": true
 				},
 				{
 					"id": "conda.packages.install",
 					"title": "Install conda packages",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"external": true
 				},
 				{
 					"id": "conda.packages.remove",
 					"title": "Remove conda packages",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"destructive": true,
 					"external": true
@@ -166,12 +118,6 @@
 				{
 					"id": "conda.packages.update",
 					"title": "Update conda packages",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"destructive": true,
 					"external": true
@@ -179,48 +125,24 @@
 				{
 					"id": "conda.channels.list",
 					"title": "List conda channels",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"readOnly": true,
 					"external": true
 				},
 				{
 					"id": "conda.channels.add",
 					"title": "Add a conda channel",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"external": true
 				},
 				{
 					"id": "conda.channels.remove",
 					"title": "Remove a conda channel",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"approval": "ask",
 					"external": true
 				},
 				{
 					"id": "conda.repodata.find",
 					"title": "Find conda packages",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Enable use of secure & governed Anaconda packages for Python environments?",
-						"body": "The agent wants to use Desktop's Python environment tools. To use secure & governed packages built by Anaconda, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's Python environment tools"
-					},
 					"readOnly": true,
 					"external": true
 				}

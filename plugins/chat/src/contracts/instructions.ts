@@ -14,5 +14,5 @@ export const INSTRUCTIONS_HEADING = "Instructions from: ";
  * Desktop's own text rides along with Kilo's last block, nor Kilo's text with
  * Desktop's last one, whichever order Kilo joins them in.
  */
-export const DESKTOP_CONTEXT_START = "# Kilo Desktop context";
-export const DESKTOP_CONTEXT_END = "# End of Kilo Desktop context";
+export const DESKTOP_CONTEXT_START = "# Semafour context";
+export const DESKTOP_CONTEXT_END = "# End of Semafour context";

@@ -4,7 +4,7 @@ import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
 	type Pane,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	HTML_RENDER_MAX_HTML_LENGTH,
@@ -282,7 +282,7 @@ describe("media viewers", () => {
 			viewers.methods.show({
 				workSessionId: "wses_1",
 				paneId: "media:x",
-				items: [{ ...image, src: "blob:kilo-desktop://app/123" }],
+				items: [{ ...image, src: "blob:semafour://app/123" }],
 			}),
 		).rejects.toThrow();
 	});

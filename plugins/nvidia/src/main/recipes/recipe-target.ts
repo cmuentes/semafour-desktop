@@ -1,4 +1,4 @@
-import type { LocalInferenceHardwareProfile } from "@kilo-desktop/plugin-local-inference/contracts";
+import type { LocalInferenceHardwareProfile } from "@semafour/plugin-local-inference/contracts";
 
 import type { Recipe } from "./recipe-catalog";
 

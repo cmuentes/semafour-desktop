@@ -1,4 +1,4 @@
-import { mainHost, type KvStore, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type KvStore, type PluginSdk } from "@semafour/kernel";
 
 import type { WorkSession, WorkSessionPanes, Workspace } from "../../contracts/model";
 import type { LayoutPresetsState } from "../../contracts/ui/layout-presets";

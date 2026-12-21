@@ -7,9 +7,9 @@ import { promisify } from "node:util";
 import parcelWatcher from "@parcel/watcher";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { KernelDaemons } from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { KernelDaemons } from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import { FileWatcher, type FileChangeEvent } from "../../contracts";
 import { bootWorkSessions } from "../test-boot";

@@ -6,7 +6,7 @@ import {
 	movePaneToGroup,
 	type DropPosition,
 	type PaneLayout,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
 export type PaneDrop = {
 	kind: "pane" | "group";

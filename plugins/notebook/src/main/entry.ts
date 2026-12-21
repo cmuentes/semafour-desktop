@@ -53,9 +53,9 @@ import {
 	type MainHostServices,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { ServerEnv, Tool } from "@kilo-desktop/plugin-core/contracts";
-import { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { ServerEnv, Tool } from "@semafour/plugin-core/contracts";
+import { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	DEFAULT_NOTEBOOK_SETTINGS,

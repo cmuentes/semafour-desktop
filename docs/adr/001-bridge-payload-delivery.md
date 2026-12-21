@@ -32,7 +32,7 @@ be reconsidered if the payload size or platform matrix grows significantly.
 - `resolveBridge()` returns a discriminated `BridgeResolutionResult` so callers
   can log searched paths when the payload is not found.
 - Staging copies the payload as published, with one interim exception: it adds
-  `python/condarc.d/kilo-desktop-ssl-verify.yml` (`ssl_verify: truststore`).
+  `python/condarc.d/semafour-ssl-verify.yml` (`ssl_verify: truststore`).
   It belongs in the payload build; staging skips it once a payload sets
   `ssl_verify` itself.
   Running the bridge straight from an unstaged `BRIDGE_PAYLOAD` directory does

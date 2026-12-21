@@ -1,9 +1,9 @@
 {
-	"name": "@kilo-desktop/e2e",
+	"name": "@semafour/e2e",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"description": "Playwright/Electron e2e suite for Kilo Desktop",
+	"description": "Playwright/Electron e2e suite for Semafour",
 	"author": "Anaconda, Inc.",
 	"license": "SEE LICENSE IN ../LICENSE.md",
 	"exports": {

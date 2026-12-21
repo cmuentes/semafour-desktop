@@ -10,8 +10,8 @@ import {
 	type KernelLogger,
 	type KernelTransport,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel } from "@kilo-desktop/kernel/main";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel } from "@semafour/kernel/main";
 
 const DISABLED_PLUGINS_KEY = "kernel:disabled-plugins";
 

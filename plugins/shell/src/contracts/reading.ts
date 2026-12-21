@@ -1,13 +1,13 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 import {
 	READING_PRESET_ID_MAX,
 	READING_PRESET_LIMIT,
 	READING_PRESET_NAME_MAX,
 	type ReadingPreset,
 	type ReadingPresetsState,
-} from "@kilo-desktop/ui/lib/reading/presets";
+} from "@semafour/ui/lib/reading/presets";
 import {
 	COLUMN_WIDTHS,
 	LINE_SPACINGS,
@@ -15,7 +15,7 @@ import {
 	READING_FONTS,
 	TEXT_SIZE_STEP_RANGE,
 	type ReadingSettings,
-} from "@kilo-desktop/ui/lib/reading/settings";
+} from "@semafour/ui/lib/reading/settings";
 
 const nothing = z.undefined();
 const lineSpacingSchema = z.union(LINE_SPACINGS.map((step) => z.literal(step)));

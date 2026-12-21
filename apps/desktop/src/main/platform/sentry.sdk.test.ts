@@ -47,7 +47,7 @@ const fakeToken = `fake${"TOKEN0".repeat(4)}`;
 function startRealClient(config?: { forceTracing?: boolean }): NodeClient {
 	vi.stubEnv("VITE_SENTRY_DSN", "https://public@sentry.example.test/1");
 	vi.stubGlobal("RELEASE_TRACK", "stable");
-	vi.stubGlobal("SENTRY_RELEASE_NAME", "kilo-desktop@1.2.3");
+	vi.stubGlobal("SENTRY_RELEASE_NAME", "semafour@1.2.3");
 	initSentry({ allowDataCollection: true } as PreferencesStore);
 	vi.unstubAllEnvs();
 	vi.unstubAllGlobals();

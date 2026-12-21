@@ -6,8 +6,8 @@ import {
 	type EntityRef,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Panes, WorkSessions, type Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { Panes, WorkSessions, type Pane } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	BROWSER_PANE_KIND,

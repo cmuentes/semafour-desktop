@@ -2,9 +2,9 @@
 
 import { type ComponentPropsWithRef, forwardRef } from "react";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { Button } from "@semafour/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
 
 export type TooltipIconButtonProps = ComponentPropsWithRef<typeof Button> & {
 	tooltip: string;

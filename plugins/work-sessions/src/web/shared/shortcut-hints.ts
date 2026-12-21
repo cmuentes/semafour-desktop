@@ -1,12 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import {
-	formatChord,
-	parseChord,
-	type KeyboardPlatform,
-	type KeyChord,
-} from "@kilo-desktop/kernel";
-import { useKernel, type RendererKeyboard } from "@kilo-desktop/kernel/web";
+import { formatChord, parseChord, type KeyboardPlatform, type KeyChord } from "@semafour/kernel";
+import { useKernel, type RendererKeyboard } from "@semafour/kernel/web";
 
 import { WORK_SESSIONS_PLUGIN_ID } from "../../contracts";
 import { idAtShortcutSlot, NUMBERED_SLOTS } from "./numbered";

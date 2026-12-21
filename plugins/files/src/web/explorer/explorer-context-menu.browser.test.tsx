@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import type { Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { Pane } from "@semafour/plugin-work-sessions/contracts";
 
 import { OpenFiles } from "../../contracts/index.js";
 import type { FileReadResult, OpenFile } from "../../contracts/models.js";

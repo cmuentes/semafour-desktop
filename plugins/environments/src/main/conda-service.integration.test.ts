@@ -13,8 +13,8 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { definePlugin, KernelError, type DomainObjectMethods } from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
+import { definePlugin, KernelError, type DomainObjectMethods } from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
 
 import manifest from "../../plugin.json";
 import {

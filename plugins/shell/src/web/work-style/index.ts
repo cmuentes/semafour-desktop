@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { KiloWorkStyle } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { KiloWorkStyle } from "@semafour/plugin-core/contracts";
 
 import { OnboardingStep } from "../../contracts";
 import { createWorkStyleStep } from "./work-style-step";

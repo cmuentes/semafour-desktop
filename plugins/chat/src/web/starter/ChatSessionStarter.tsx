@@ -1,18 +1,18 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useRef, type FC } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
 import {
 	Panes,
 	WorkSessions,
 	Workspaces,
 	type StartedWorkSession,
 	type WorkSessionStarterProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/plugin-work-sessions/contracts";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { AGENT_PANE_KIND, chatPaneObject, type ComposerContext } from "../../contracts";
 import { ChatThread, type AgentPaneServices } from "../AgentPane";

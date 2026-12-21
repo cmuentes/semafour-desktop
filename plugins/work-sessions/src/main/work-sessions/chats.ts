@@ -1,9 +1,9 @@
-import type { DomainObjectAccess, DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
+import type { DomainObjectAccess, DomainObjectHandle, PluginSdk } from "@semafour/kernel";
 
 type ChatsFollowerSdk = Pick<PluginSdk, "extensions" | "logger" | "onDispose"> & {
 	readonly domainObjects: DomainObjectAccess;
 };
-import { Chats, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import { Chats, type ChatSummary } from "@semafour/plugin-core/contracts";
 
 import { DEFAULT_WORK_SESSION_TITLE, Workspaces, type WorkSession } from "../../contracts/model";
 import { copyChatLinks, linkAgentManager, linksFirstChat, vcsOf } from "./isolation";

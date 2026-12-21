@@ -1,6 +1,6 @@
 import type { MenuItemConstructorOptions } from "electron";
 
-import { parseChord, type AppMenuNode, type KeyboardPlatform } from "@kilo-desktop/kernel";
+import { parseChord, type AppMenuNode, type KeyboardPlatform } from "@semafour/kernel";
 
 export interface WindowMenusOptions {
 	/** A window's tree as an Electron template; its commands run in that window. */

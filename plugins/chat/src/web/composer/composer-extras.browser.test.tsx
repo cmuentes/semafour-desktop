@@ -3,7 +3,7 @@ import { page, userEvent } from "vitest/browser";
 
 import type { ReactNode } from "react";
 
-import type { PluginEntry } from "@kilo-desktop/kernel";
+import type { PluginEntry } from "@semafour/kernel";
 
 import { chatPaneObject, ComposerAction } from "../../contracts";
 

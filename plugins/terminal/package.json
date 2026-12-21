@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/plugin-terminal",
+	"name": "@semafour/plugin-terminal",
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
@@ -21,11 +21,11 @@
 		"coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@kilo-desktop/kernel": "workspace:*",
-		"@kilo-desktop/plugin-core": "workspace:*",
-		"@kilo-desktop/plugin-shell": "workspace:*",
-		"@kilo-desktop/plugin-work-sessions": "workspace:*",
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/kernel": "workspace:*",
+		"@semafour/plugin-core": "workspace:*",
+		"@semafour/plugin-shell": "workspace:*",
+		"@semafour/plugin-work-sessions": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"atomically": "catalog:",
 		"ghostty-web": "0.4.0-next.20.g1858a59",
 		"lucide-react": "catalog:",

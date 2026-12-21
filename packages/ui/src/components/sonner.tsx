@@ -7,7 +7,7 @@ import {
 	Loader2Icon,
 } from "lucide-react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 /**
  * Toast host. Theme-agnostic: the consuming app passes `theme` (e.g. from its

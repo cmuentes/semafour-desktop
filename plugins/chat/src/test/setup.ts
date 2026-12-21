@@ -1,7 +1,7 @@
 import { afterEach } from "vitest";
 import { page } from "vitest/browser";
 
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 import "./globals.css";
 

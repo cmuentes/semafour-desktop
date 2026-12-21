@@ -17,8 +17,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { adoptPreviewProfile, type ProfileFileSystem } from "./PreviewProfileAdoption.js";
 
-const SHARED = "Kilo Desktop";
-const PREVIEW = "Kilo Desktop Preview";
+const SHARED = "Semafour";
+const PREVIEW = "Semafour Preview";
 const NOW = new Date("2026-12-02T19:45:00.123Z");
 
 let appData: string;
@@ -93,7 +93,7 @@ describe("adoptPreviewProfile", () => {
 
 		const result = adoptPreviewProfile(appData, SHARED, NOW, realFs());
 
-		const backup = path.join(appData, "Kilo Desktop (backup 2026-12-02T19-45-00)");
+		const backup = path.join(appData, "Semafour (backup 2026-12-02T19-45-00)");
 		expect(result).toEqual({ outcome: "adopted", backup });
 		expect(markerIn(SHARED)).toBe("preview");
 		expect(readFileSync(path.join(backup, "marker"), "utf8")).toBe("stable");
@@ -193,14 +193,14 @@ describe("adoptPreviewProfile", () => {
 	it("does not overwrite an existing backup with the same timestamp", () => {
 		profile(SHARED, "stable", new Date("2026-10-01"));
 		profile(PREVIEW, "preview", new Date("2026-11-01"));
-		profile("Kilo Desktop (backup 2026-12-02T19-45-00)", "older backup", new Date("2026-09-01"));
+		profile("Semafour (backup 2026-12-02T19-45-00)", "older backup", new Date("2026-09-01"));
 
 		const result = adoptPreviewProfile(appData, SHARED, NOW, realFs());
 
-		const backup = path.join(appData, "Kilo Desktop (backup 2026-12-02T19-45-00 2)");
+		const backup = path.join(appData, "Semafour (backup 2026-12-02T19-45-00 2)");
 		expect(result).toEqual({ outcome: "adopted", backup });
 		expect(readFileSync(path.join(backup, "marker"), "utf8")).toBe("stable");
-		expect(markerIn("Kilo Desktop (backup 2026-12-02T19-45-00)")).toBe("older backup");
+		expect(markerIn("Semafour (backup 2026-12-02T19-45-00)")).toBe("older backup");
 	});
 
 	it("restores the shared profile when moving the Preview profile fails", () => {

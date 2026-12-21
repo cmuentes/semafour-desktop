@@ -3,9 +3,9 @@ import {
 	KernelError,
 	type DomainObjectCaller,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
-import { KiloConfigInspection } from "@kilo-desktop/plugin-core/contracts";
-import { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { KiloConfigInspection } from "@semafour/plugin-core/contracts";
+import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import { CONFIG_EXPLORER_PLUGIN_ID, ConfigExplorerInspector } from "../contracts";
 

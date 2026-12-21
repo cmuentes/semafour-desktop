@@ -1,8 +1,8 @@
 import { OrbitIcon } from "lucide-react";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { DeveloperToolRow } from "@kilo-desktop/plugin-developer/contracts";
-import { RightSidebarPanel } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { DeveloperToolRow } from "@semafour/plugin-developer/contracts";
+import { RightSidebarPanel } from "@semafour/plugin-shell/contracts";
 
 import { DomainMapToolRow } from "./DomainMapToolRow";
 import { DomainMapPanel } from "./map/DomainMapPanel";

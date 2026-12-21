@@ -34,12 +34,12 @@ import { assertNoShippedSource } from "./config/assert-no-shipped-source.js";
 import { writeAppLegalFiles } from "./config/third-party-notices.js";
 import { listWorkspacePackageNames } from "./config/workspace-packages.js";
 import { getRpmVersion, LINUX_PACKAGE_FORMAT_FILE } from "./config/linux-package.js";
-import { createNotebookPackagingPlan } from "@kilo-desktop/plugin-notebook/packaging";
-import { createBridgePackagingPlan } from "@kilo-desktop/plugin-environments/packaging";
+import { createNotebookPackagingPlan } from "@semafour/plugin-notebook/packaging";
+import { createBridgePackagingPlan } from "@semafour/plugin-environments/packaging";
 import {
 	ensureNodePtySpawnHelpersExecutable,
 	validateTerminalBundle,
-} from "@kilo-desktop/plugin-terminal/packaging";
+} from "@semafour/plugin-terminal/packaging";
 
 const packageRoot = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(packageRoot, "../..");
@@ -66,8 +66,7 @@ const windowsPackagingTemp = getWindowsPackagingTempDirectory({
 	driveRoot: path.parse(packageRoot).root,
 	...(process.env.WINDOWS_PACKAGING_TEMP ? { override: process.env.WINDOWS_PACKAGING_TEMP } : {}),
 });
-const executableName =
-	process.platform === "darwin" ? identity.productName : identity.executableName;
+const executableName = identity.executableName;
 const macIcon = track === "preview" ? "icon-preview.icon" : "icon.icon";
 const appIcon =
 	process.platform === "darwin"
@@ -118,7 +117,7 @@ const linuxPackageOptions = {
 	icon: path.join(packageRoot, "assets/icon.png"),
 	name: identity.executableName,
 	productName: identity.productName,
-	mimeType: ["x-scheme-handler/kilo-desktop"],
+	mimeType: ["x-scheme-handler/semafour"],
 };
 const extraResources = [
 	path.join(packageRoot, "assets/icon.png"),
@@ -167,7 +166,7 @@ async function stageProductionDependencies(
 	buildPath: string,
 	workspacePackageNames: readonly string[],
 ): Promise<void> {
-	const stagingDirectory = await mkdtemp(path.join(workspaceRoot, ".kilo-desktop-production-"));
+	const stagingDirectory = await mkdtemp(path.join(workspaceRoot, ".semafour-production-"));
 	try {
 		// Modern deploy consumes the committed workspace lockfile. Keep the build
 		// offline and frozen so release artifacts cannot drift when a compatible
@@ -184,7 +183,7 @@ async function stageProductionDependencies(
 			[
 				"--config.allowUnusedPatches=true",
 				"--filter",
-				"@kilo-desktop/desktop",
+				"@semafour/desktop",
 				"deploy",
 				"--prod",
 				"--ignore-scripts",
@@ -260,7 +259,7 @@ const config: ForgeConfig = {
 		extraResource: extraResources,
 		icon: appIcon,
 		name: identity.productName,
-		protocols: [{ name: identity.productName, schemes: ["kilo-desktop"] }],
+		protocols: [{ name: identity.productName, schemes: ["semafour"] }],
 		...(windowsPackagingTemp ? { tmpdir: windowsPackagingTemp } : {}),
 		// Production node_modules are staged in packageAfterCopy via `pnpm deploy`.
 		// Packager prune runs `pnpm install --production` against this workspace

@@ -1,4 +1,4 @@
-import type { DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle, PluginSdk } from "@semafour/kernel";
 
 import { Panes, WorkSessions, type WorkSession, type WorkSessionPanes } from "../../contracts";
 import { originPaneSessionIds, readOriginPanes } from "./origin-panes-model";

@@ -1,7 +1,4 @@
-import type {
-	SessionCleanupVerdict,
-	WorkSession,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { SessionCleanupVerdict, WorkSession } from "@semafour/plugin-work-sessions/contracts";
 
 import type { PullRequest, PullRequestsState } from "../../contracts";
 

@@ -2,7 +2,7 @@ import { StrictMode, type ComponentType } from "react";
 import type { Root } from "react-dom/client";
 import { TriangleAlertIcon } from "lucide-react";
 
-import { BUNDLED_PLUGINS, withEntries, type BundledPlugin } from "@kilo-desktop/bundled-plugins";
+import { BUNDLED_PLUGINS, withEntries, type BundledPlugin } from "@semafour/bundled-plugins";
 import {
 	chordFromKeyboardEvent,
 	createBridgeTransport,
@@ -13,14 +13,14 @@ import {
 	type KernelBridge,
 	type KernelLogger,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	createRendererKernel,
 	KernelProvider,
 	KernelRoot,
 	type RendererKernel,
-} from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -28,7 +28,7 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 
 import { getKernelBridge } from "./bridge";
 import { startBrowserMainKernel } from "./browser-main";
@@ -177,7 +177,7 @@ function BootFailure({
 					<EmptyMedia variant="icon">
 						<TriangleAlertIcon />
 					</EmptyMedia>
-					<EmptyTitle>Kilo Desktop couldn't start this window</EmptyTitle>
+					<EmptyTitle>Semafour couldn't start this window</EmptyTitle>
 					<EmptyDescription>
 						{error instanceof Error && error.message
 							? error.message

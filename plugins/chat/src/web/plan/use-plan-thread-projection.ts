@@ -1,5 +1,5 @@
 import { useOpenCodeThreadState } from "@assistant-ui/react-opencode";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
 
 import { getPlanProjectionForMessage, projectPlanThread } from "./plan-projection";
 

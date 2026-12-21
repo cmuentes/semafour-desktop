@@ -6,7 +6,7 @@ import {
 	descriptor,
 	flattenPanes,
 	serializeLayout,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 import { EMPTY_WORK_SESSION_PANES, type Pane, type WorkSessionPanes } from "../../contracts";
 
 import { sessionLayout } from "./session-layout";

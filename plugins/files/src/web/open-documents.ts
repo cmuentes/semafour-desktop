@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useLayoutEffect } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { Pane } from "@semafour/plugin-work-sessions/contracts";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import type { OpenFiles, OpenFilesMoved } from "../contracts/index.js";
 import { isAtOrUnder, movedPath } from "./explorer/entry-panes.js";

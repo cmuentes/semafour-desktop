@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { CleanupSection } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { CleanupSection } from "@semafour/plugin-work-sessions/contracts";
 
 import { WorktreeCleanupSettings } from "./WorktreeCleanupSettings";
 

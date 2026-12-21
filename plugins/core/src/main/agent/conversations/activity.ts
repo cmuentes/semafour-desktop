@@ -1,4 +1,4 @@
-import type { DomainObjectEventName, DomainObjectEventPayload } from "@kilo-desktop/kernel";
+import type { DomainObjectEventName, DomainObjectEventPayload } from "@semafour/kernel";
 
 import {
 	hasKiloDesktopSessionMetadata,

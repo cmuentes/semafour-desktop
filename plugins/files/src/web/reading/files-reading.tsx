@@ -16,8 +16,8 @@ import {
 	parseChord,
 	type DomainObjectAccess,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
 import {
 	Appearance,
 	Navigation,
@@ -28,44 +28,44 @@ import {
 	Theme,
 	type ReadingPatch,
 	type TakeoverProps,
-} from "@kilo-desktop/plugin-shell/contracts";
-import { Panes, WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { FocusReader } from "@kilo-desktop/ui/components/reading/focus-reader";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+} from "@semafour/plugin-shell/contracts";
+import { Panes, WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
+import { FocusReader } from "@semafour/ui/components/reading/focus-reader";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 import {
 	ReadingControl,
 	type ReadingSettingName,
-} from "@kilo-desktop/ui/components/reading/reading-control";
+} from "@semafour/ui/components/reading/reading-control";
 import {
 	readingPresetSavedTitle,
 	readingPresetsControl,
-} from "@kilo-desktop/ui/components/reading/reading-presets";
-import type { ReadingPresetsState } from "@kilo-desktop/ui/lib/reading/presets";
+} from "@semafour/ui/components/reading/reading-presets";
+import type { ReadingPresetsState } from "@semafour/ui/lib/reading/presets";
 import {
 	countBucket,
 	daysSince,
 	durationBucket,
 	roundToTen,
-} from "@kilo-desktop/ui/lib/reading/buckets";
+} from "@semafour/ui/lib/reading/buckets";
 import {
 	ReadingFocusController,
 	type FocusEntrySource,
 	type ReadingFocusSession,
-} from "@kilo-desktop/ui/lib/reading/focus-controller";
-import { rememberExcerpt } from "@kilo-desktop/ui/lib/reading/excerpts";
+} from "@semafour/ui/lib/reading/focus-controller";
+import { rememberExcerpt } from "@semafour/ui/lib/reading/excerpts";
 import {
 	readingBackgroundStyle,
 	resolveReadingBackground,
-} from "@kilo-desktop/ui/lib/reading/reading-theme";
+} from "@semafour/ui/lib/reading/reading-theme";
 import {
 	DEFAULT_READING_SETTINGS,
 	READING_DIMMING_PERCENT,
 	type ReadingSettings,
 	type ReadingSettingsPatch,
-} from "@kilo-desktop/ui/lib/reading/settings";
-import { readingTypography } from "@kilo-desktop/ui/lib/reading/typography";
-import type { FocusVisitSummary } from "@kilo-desktop/ui/components/reading/focus-reader";
-import { DEFAULT_TEXT_SIZES, type ResolvedColorScheme } from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/lib/reading/settings";
+import { readingTypography } from "@semafour/ui/lib/reading/typography";
+import type { FocusVisitSummary } from "@semafour/ui/components/reading/focus-reader";
+import { DEFAULT_TEXT_SIZES, type ResolvedColorScheme } from "@semafour/ui/themes/theme-tokens";
 
 export type FileFocusTarget = { readonly kind: "file"; readonly block: number };
 export type FilesFocusSession = ReadingFocusSession<FileFocusTarget>;

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { createMemoryStorage, createTestKernelPair } from "@kilo-desktop/kernel/testing";
+import { definePlugin } from "@semafour/kernel";
+import { createMemoryStorage, createTestKernelPair } from "@semafour/kernel/testing";
 
 import manifest from "../../plugin.json";
 import { BOARD_DEFINITIONS, DEFAULT_BOARD } from "../contracts";

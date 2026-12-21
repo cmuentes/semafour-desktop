@@ -1,23 +1,18 @@
 // Session layout benchmarks: kilo.work-sessions' real window (tab groups,
 // splitters, the open work session) holding kilo.chat's real panes over long
 // transcripts, as the app composes them. Each scenario logs one `PERF {…}`
-// line; run with `pnpm --filter @kilo-desktop/plugin-chat perf`.
+// line; run with `pnpm --filter @semafour/plugin-chat perf`.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cdp } from "vitest/browser";
 
-import {
-	createLayout,
-	descriptor,
-	movePaneToGroup,
-	serializeLayout,
-} from "@kilo-desktop/pane-layout";
+import { createLayout, descriptor, movePaneToGroup, serializeLayout } from "@semafour/pane-layout";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
 	WorkSessionsWindow,
 	type Pane,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { testWebEntry } from "@kilo-desktop/plugin-work-sessions/testing";
+} from "@semafour/plugin-work-sessions/contracts";
+import { testWebEntry } from "@semafour/plugin-work-sessions/testing";
 
 import { AGENT_PANE_KIND, chatPaneObject } from "../contracts";
 import { agentPane, chatSummary, workSession } from "../test/chat-host";

@@ -1,7 +1,7 @@
 import type { AppendMessage } from "@assistant-ui/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 
 import type { ChatQueue, PromptQueues } from "../../contracts";
 import { createMainPromptQueue, type MainPromptQueueOptions } from "./main-prompt-queue";

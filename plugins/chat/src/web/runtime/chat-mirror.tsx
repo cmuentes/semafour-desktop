@@ -2,8 +2,8 @@ import { AssistantRuntimeProvider } from "@assistant-ui/react";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
 
 import { IMPLEMENTING_AGENT } from "../plan/use-approve-plan";
 import { useTranscriptAui } from "../thread/transcript-scope";

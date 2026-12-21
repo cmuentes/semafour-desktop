@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"description": "An example user plugin in plain JavaScript: a counter in main and a Settings page.",
 	"engines": {
-		"kilo-desktop": "^1.0"
+		"semafour": "^1.0"
 	},
 	"contracts": "./contracts.js",
 	"main": "./main.js",

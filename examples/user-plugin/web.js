@@ -1,11 +1,11 @@
 // Runs in every window, inside the app's React tree. React, the kernel and
-// some @kilo-desktop/ui components come from the app (see
+// some @semafour/ui components come from the app (see
 // docs/plugins/user-plugins.md); write JSX and bundle it, or call `jsx`
 // directly as here.
 import { jsx, jsxs } from "react/jsx-runtime";
-import { definePlugin, KernelCommand } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { definePlugin, KernelCommand } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
 
 import { Counter } from "./contracts.js";
 

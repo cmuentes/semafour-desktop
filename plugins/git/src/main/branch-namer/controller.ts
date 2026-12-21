@@ -1,4 +1,4 @@
-import type { ModelRef } from "@kilo-desktop/plugin-core/contracts";
+import type { ModelRef } from "@semafour/plugin-core/contracts";
 
 /** Prompts considered for automatic naming before disarming (kilocode's `BranchNamingController`). */
 export const MAX_PROMPTS = 4;

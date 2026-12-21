@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import { BOARD_PLUGIN_ID, DEFAULT_BOARD, type BoardState } from "../contracts";
 import { bootBoardMain as boot, recordingLogger, stopBoardMains, workSession } from "./test-boot";

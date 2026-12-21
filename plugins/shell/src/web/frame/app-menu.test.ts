@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AppMenuNode } from "@kilo-desktop/kernel";
+import type { AppMenuNode } from "@semafour/kernel";
 
 import { buildAppMenu, type AppMenuItem } from "./app-menu";
 

@@ -13,18 +13,15 @@ import {
 	blockIndexOf,
 	readingBlocks,
 	type ReadingBlock,
-} from "@kilo-desktop/ui/lib/reading/blocks";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { useStableCallback } from "@kilo-desktop/ui/hooks/use-stable";
-import { blockOpacity } from "@kilo-desktop/ui/lib/reading/dimming";
-import type { ReadingThemeStyle } from "@kilo-desktop/ui/lib/reading/reading-theme";
-import type { FocusMovesWith } from "@kilo-desktop/ui/lib/reading/settings";
-import {
-	FOCUS_COLUMN_WIDTH,
-	type ReadingTypography,
-} from "@kilo-desktop/ui/lib/reading/typography";
-import type { ResolvedColorScheme } from "@kilo-desktop/ui/themes/theme-tokens";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/lib/reading/blocks";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { useStableCallback } from "@semafour/ui/hooks/use-stable";
+import { blockOpacity } from "@semafour/ui/lib/reading/dimming";
+import type { ReadingThemeStyle } from "@semafour/ui/lib/reading/reading-theme";
+import type { FocusMovesWith } from "@semafour/ui/lib/reading/settings";
+import { FOCUS_COLUMN_WIDTH, type ReadingTypography } from "@semafour/ui/lib/reading/typography";
+import type { ResolvedColorScheme } from "@semafour/ui/themes/theme-tokens";
+import { cn } from "@semafour/ui/lib/utils";
 
 import "./reading.css";
 import { FocusReaderContext, type FocusReaderContextValue } from "./focus-context";

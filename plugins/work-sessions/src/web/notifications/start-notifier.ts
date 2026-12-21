@@ -1,5 +1,5 @@
-import { KernelNotifications, KernelWindows, type PluginSdk } from "@kilo-desktop/kernel";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import { KernelNotifications, KernelWindows, type PluginSdk } from "@semafour/kernel";
+import { Chats } from "@semafour/plugin-core/contracts";
 
 import { PermissionAutoAnswer, WorkSessions } from "../../contracts";
 import { watchDomain } from "../attention/live-activity";

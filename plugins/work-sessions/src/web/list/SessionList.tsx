@@ -29,7 +29,7 @@ import {
 	type RefObject,
 } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useDomainObject,
@@ -37,9 +37,9 @@ import {
 	dragSourceProps,
 	useExtensions,
 	useSdk,
-} from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Kbd } from "@kilo-desktop/ui/components/kbd";
+} from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { Kbd } from "@semafour/ui/components/kbd";
 import {
 	Command,
 	CommandDialog,
@@ -49,26 +49,26 @@ import {
 	CommandItem,
 	CommandList,
 	CommandSeparator,
-} from "@kilo-desktop/ui/components/command";
+} from "@semafour/ui/components/command";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	SidebarMenu,
 	SidebarMenuBadge,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from "@kilo-desktop/ui/components/sidebar";
-import { ToggleGroup, ToggleGroupItem } from "@kilo-desktop/ui/components/toggle-group";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/sidebar";
+import { ToggleGroup, ToggleGroupItem } from "@semafour/ui/components/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 import {
 	useWorkspacePickerSource,
 	workspaceGlyphColor,
-} from "@kilo-desktop/ui/components/workspace-picker";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/workspace-picker";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	SavedItems,

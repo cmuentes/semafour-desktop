@@ -13,8 +13,8 @@ import {
 	type DomainObjectProvider,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Chats, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel";
+import { Chats, type ChatSummary } from "@semafour/plugin-core/contracts";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	PaneKind,
@@ -30,7 +30,7 @@ import {
 	type WorkSession,
 	type WorkSessionPanes,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { AGENT_PANE_KIND } from "../contracts";
 

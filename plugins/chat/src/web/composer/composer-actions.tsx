@@ -1,19 +1,19 @@
 import { ChevronDownIcon } from "lucide-react";
 import { createContext, useContext, useState, type CSSProperties, type FC } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions, useKernel } from "@kilo-desktop/kernel/web";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution, useExtensions, useKernel } from "@semafour/kernel/web";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Popover, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { Popover, PopoverTrigger } from "@semafour/ui/components/popover";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	ComposerAction,

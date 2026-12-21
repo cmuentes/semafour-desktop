@@ -10,11 +10,11 @@ import {
 } from "react";
 import { ChevronDownIcon, ChevronUpIcon, XIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Toggle } from "@kilo-desktop/ui/components/toggle";
-import { useDomFind, type DomFindController } from "@kilo-desktop/ui/hooks/use-dom-find";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Input } from "@semafour/ui/components/input";
+import { Toggle } from "@semafour/ui/components/toggle";
+import { useDomFind, type DomFindController } from "@semafour/ui/hooks/use-dom-find";
+import { cn } from "@semafour/ui/lib/utils";
 
 import "./find-bar.css";
 

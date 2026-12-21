@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 /**
  * GitHub's mark (Octicons `mark-github`, MIT). Lucide dropped brand icons, so

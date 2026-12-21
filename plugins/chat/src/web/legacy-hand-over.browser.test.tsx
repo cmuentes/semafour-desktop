@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
+import { definePlugin } from "@semafour/kernel";
 
 import { AutoApprove, type ApprovalMode } from "../contracts";
 import { TEST_MODELS } from "../test/fake-core";

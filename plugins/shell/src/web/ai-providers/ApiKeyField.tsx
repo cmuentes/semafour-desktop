@@ -6,7 +6,7 @@ import {
 	InputGroupAddon,
 	InputGroupButton,
 	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/input-group";
 
 export function ApiKeyField({
 	id,

@@ -5,7 +5,7 @@ import path from "node:path";
 import Database from "better-sqlite3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import { bootWorkSessions, chat, FakeCore, type MemoryStorage } from "../test-boot";
 

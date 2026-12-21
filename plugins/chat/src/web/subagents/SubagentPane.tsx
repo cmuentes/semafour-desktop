@@ -2,11 +2,11 @@ import { ReadonlyThreadProvider, useAuiState } from "@assistant-ui/react";
 import { BotIcon, CircleAlertIcon } from "lucide-react";
 import type { FC, ReactNode } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import { WorkSessions, type PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
+import { WorkSessions, type PaneProps } from "@semafour/plugin-work-sessions/contracts";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { subagentPaneChildChatId, subagentPaneParentChatId } from "../../contracts";
 import { PendingInteractionPrompt } from "../interactions/opencode-composer-interaction";

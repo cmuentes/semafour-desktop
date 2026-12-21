@@ -9,14 +9,14 @@ import {
 
 import { MotionConfig, motion } from "motion/react";
 
-import { KernelDialogs, type Contribution } from "@kilo-desktop/kernel";
+import { KernelDialogs, type Contribution } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useContextKey,
 	useDomainObject,
 	useExtensions,
 	useSdk,
-} from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel/web";
 
 import {
 	Workspaces,

@@ -1,18 +1,18 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useRef, type ReactNode } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	WizardStepIndicator,
 	type WizardStep,
-} from "@kilo-desktop/ui/components/wizard-step-indicator";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/wizard-step-indicator";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { OnboardingStepView } from "../../contracts";
 import { OnboardingFooter } from "./OnboardingFooter";

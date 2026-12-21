@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
+import { Badge } from "@semafour/ui/components/badge";
 import {
 	Table,
 	TableBody,
@@ -15,21 +15,21 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@kilo-desktop/ui/components/table";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
+} from "@semafour/ui/components/table";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
+import { ExternalLink } from "@semafour/ui/components/external-link";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
+} from "@semafour/ui/components/collapsible";
 import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	Field,
 	FieldDescription,
@@ -38,10 +38,10 @@ import {
 	FieldLabel,
 	FieldLegend,
 	FieldSet,
-} from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Separator } from "@kilo-desktop/ui/components/separator";
-import { Checkbox } from "@kilo-desktop/ui/components/checkbox";
+} from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { Separator } from "@semafour/ui/components/separator";
+import { Checkbox } from "@semafour/ui/components/checkbox";
 import {
 	Select,
 	SelectContent,
@@ -49,13 +49,10 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import type {
-	CustomAiProvider,
-	CustomAiProviderApiFormat,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/ui/components/select";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import type { CustomAiProvider, CustomAiProviderApiFormat } from "@semafour/plugin-core/contracts";
 
 import { ApiKeyField } from "./ApiKeyField";
 import {

@@ -19,7 +19,7 @@ import {
 	type RelaySession,
 } from "@runtimed/node/relay";
 
-import { KernelError, type KernelLogger } from "@kilo-desktop/kernel";
+import { KernelError, type KernelLogger } from "@semafour/kernel";
 
 import type { NotebookOpenFileResult, NotebookSaveResult } from "../../contracts";
 
@@ -427,7 +427,7 @@ export class ElectronNotebookHostService {
 		try {
 			relay = await openRelayPath(notebookPath, {
 				socketPath: this.#socketPath,
-				peerLabel: "kilo-desktop:open-file",
+				peerLabel: "semafour:open-file",
 				description: path.basename(notebookPath),
 			});
 		} catch (error) {
@@ -479,7 +479,7 @@ export class ElectronNotebookHostService {
 			}
 			const relayOptions = {
 				socketPath: this.#socketPath,
-				peerLabel: `kilo-desktop:${args.workSessionId}`,
+				peerLabel: `semafour:${args.workSessionId}`,
 				description: args.title,
 			};
 			return args.notebookPath
@@ -669,7 +669,7 @@ export class ElectronNotebookHostService {
 					);
 				case "notebook.openInNewWindow":
 				case "notebook.openHostedInNewWindow":
-					throw new Error("Opening a notebook outside its Kilo Desktop side panel is unavailable.");
+					throw new Error("Opening a notebook outside its Semafour side panel is unavailable.");
 				case "notebook.cloneToEphemeral":
 					throw new Error("Cloning the sidecar notebook is not supported by this host.");
 				case "window.getTitle":

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ConfigInspectionSnapshot } from "@kilo-desktop/plugin-core/contracts";
+import type { ConfigInspectionSnapshot } from "@semafour/plugin-core/contracts";
 
 import {
 	evaluatePermissionTrace,

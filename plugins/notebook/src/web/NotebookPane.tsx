@@ -1,9 +1,9 @@
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { useDomainObject, useDomainObjectState, useSdk } from "@kilo-desktop/kernel/web";
-import { Theme } from "@kilo-desktop/plugin-shell/contracts";
-import type { PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { useDomainObject, useDomainObjectState, useSdk } from "@semafour/kernel/web";
+import { Theme } from "@semafour/plugin-shell/contracts";
+import type { PaneProps } from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -11,9 +11,9 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { PaneCloseDialog } from "@kilo-desktop/ui/components/pane-close-dialog";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/empty";
+import { PaneCloseDialog } from "@semafour/ui/components/pane-close-dialog";
+import { Spinner } from "@semafour/ui/components/spinner";
 import { CircleAlertIcon, NotebookIcon, RefreshCwIcon } from "lucide-react";
 
 import {
@@ -27,7 +27,6 @@ import {
 	Notebooks,
 } from "../contracts/index.js";
 import { useCloseGuard } from "./close-guards.js";
-import { KiloSignInGate } from "./KiloSignInGate.js";
 import { DESKTOP_SCHEME_PREFIX, notebookHostConnectionArgs, nteractSrc } from "./notebook-frame.js";
 import { notebookThemeMessage, notebookThemeTokensFromDocument } from "./notebook-theme.js";
 
@@ -44,10 +43,7 @@ const selectMode = (state: { mode: "light" | "dark" }) => state.mode;
 /**
  * The Notebook pane: nteract's notebook UI framed from its own protocol host,
  * talking to its notebook in main over a port the window opens and hands to
- * the frame (the daemon socket never reaches a renderer). Embedded notebooks
- * require a Kilo account, so the pane sits behind the sign-in
- * gate; while signed out the frame is unmounted and the daemon keeps the
- * notebook, which reconnects once the person signs in.
+ * the frame (the daemon socket never reaches a renderer).
  */
 export function NotebookPane(props: PaneProps) {
 	const { workSessionId, pane } = props;
@@ -56,7 +52,6 @@ export function NotebookPane(props: PaneProps) {
 	const dirty = useDomainObjectState(Notebooks, (state) =>
 		notebookId ? state.dirty[notebookId] === true : false,
 	);
-	const [connectedNotebookId, setConnectedNotebookId] = useState<string | null>(null);
 	const [closeRequest, setCloseRequest] = useState<((close: boolean) => void) | null>(null);
 	const closeGuard =
 		dirty && notebookId
@@ -71,13 +66,7 @@ export function NotebookPane(props: PaneProps) {
 
 	return (
 		<div className="bg-pane flex min-h-0 flex-1 flex-col">
-			<KiloSignInGate
-				featureName="Notebooks"
-				pendingFallback={<NotebookPaneLoading />}
-				keepMountedWhenFenced={Boolean(notebookId && connectedNotebookId === notebookId)}
-			>
-				<NotebookPaneContent {...props} onHostConnectedChange={setConnectedNotebookId} />
-			</KiloSignInGate>
+			<NotebookPaneContent {...props} />
 			{closeRequest && notebookId && notebooks ? (
 				<PaneCloseDialog
 					title={pane.title}
@@ -96,19 +85,6 @@ export function NotebookPane(props: PaneProps) {
 	);
 }
 
-function NotebookPaneLoading() {
-	return (
-		<Empty data-qa-id="notebook-view-loading">
-			<EmptyHeader>
-				<EmptyMedia variant="icon">
-					<Spinner aria-hidden="true" />
-				</EmptyMedia>
-				<EmptyTitle>Loading notebook…</EmptyTitle>
-			</EmptyHeader>
-		</Empty>
-	);
-}
-
 function Waiting({ qaId, title }: { readonly qaId: string; readonly title: string }) {
 	return (
 		<Empty data-qa-id={qaId}>
@@ -122,15 +98,9 @@ function Waiting({ qaId, title }: { readonly qaId: string; readonly title: strin
 	);
 }
 
-function NotebookPaneContent({
-	workSessionId,
-	pane,
-	directory,
-	onHostConnectedChange,
-}: PaneProps & { readonly onHostConnectedChange: (notebookId: string | null) => void }) {
+function NotebookPaneContent({ workSessionId, pane, directory }: PaneProps) {
 	const sdk = useSdk();
 	const notebooks = useDomainObject(Notebooks);
-	const notifyHostConnected = useEffectEvent(onHostConnectedChange);
 	const mode = useDomainObjectState(Theme, selectMode) ?? "light";
 	const { object, metadata, title } = pane;
 	const notebookId = notebookIdOf(pane);
@@ -274,7 +244,6 @@ function NotebookPaneContent({
 					[port],
 				);
 				transferred = true;
-				notifyHostConnected(notebookId);
 			} catch (error) {
 				port.close();
 				port = null;
@@ -288,9 +257,6 @@ function NotebookPaneContent({
 		};
 	}, [directory, frameSrc, metadata, notebookId, object, sdk, workSessionId, title]);
 
-	useEffect(() => {
-		return () => notifyHostConnected(null);
-	}, []);
 	useEffect(() => {
 		if (!frameSrc) return;
 		const frameUrl = new URL(frameSrc);

@@ -9,14 +9,9 @@ import {
 } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 
-import {
-	useDomainObject,
-	useDomainObjectState,
-	useExtensions,
-	useSdk,
-} from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
+import { useDomainObject, useDomainObjectState, useExtensions, useSdk } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -26,10 +21,10 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Checkbox } from "@kilo-desktop/ui/components/checkbox";
+} from "@semafour/ui/components/alert-dialog";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { Checkbox } from "@semafour/ui/components/checkbox";
 import {
 	Dialog,
 	DialogContent,
@@ -37,7 +32,7 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -45,10 +40,10 @@ import {
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Empty, EmptyHeader, EmptyTitle } from "@kilo-desktop/ui/components/empty";
-import { Field, FieldGroup, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
+} from "@semafour/ui/components/dropdown-menu";
+import { Empty, EmptyHeader, EmptyTitle } from "@semafour/ui/components/empty";
+import { Field, FieldGroup, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
 import {
 	Item,
 	ItemActions,
@@ -56,9 +51,9 @@ import {
 	ItemGroup,
 	ItemMedia,
 	ItemTitle,
-} from "@kilo-desktop/ui/components/item";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/item";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	LayoutPresets,

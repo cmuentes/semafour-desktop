@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { defineDomainObject, isRef, ref, type EntityRef } from "@kilo-desktop/kernel";
-import { Chat } from "@kilo-desktop/plugin-core/contracts";
-import type { Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { defineDomainObject, isRef, ref, type EntityRef } from "@semafour/kernel";
+import { Chat } from "@semafour/plugin-core/contracts";
+import type { Pane } from "@semafour/plugin-work-sessions/contracts";
 
 /** Keeps agent and subagent panes synchronized with their work sessions and chats. */
 export const ChatPanes = defineDomainObject({

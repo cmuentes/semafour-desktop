@@ -87,7 +87,7 @@ function createHarness(overrides: Partial<KiloServerManagerOptions> = {}) {
 		healthRetryDelayMs: 1,
 		shutdownTimeoutMs: 2,
 		logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
-		corsOrigins: ["kilo-desktop://app", "kilo-desktop-dev://app"],
+		corsOrigins: ["semafour://app", "semafour-dev://app"],
 		...overrides,
 	});
 	return { manager, children, spawn, fetch, statuses };
@@ -137,7 +137,7 @@ describe("KiloServerManager", () => {
 		}
 	});
 
-	it("seeds KILO_MACHINE_ID from the app installation id and strips inherited variants", async () => {
+	it("strips KILO_MACHINE_ID even when the app has an installation id", async () => {
 		const { manager, spawn } = createHarness({
 			installationId: "app-installation-id",
 			environment: { KILO_MACHINE_ID: "other-machine", kilo_machine_id: "other-machine" },
@@ -146,8 +146,8 @@ describe("KiloServerManager", () => {
 		await manager.ensureRunning();
 		await manager.restart();
 		expect(spawn.mock.calls.map(([, , options]) => options.env.KILO_MACHINE_ID)).toEqual([
-			"app-installation-id",
-			"app-installation-id",
+			undefined,
+			undefined,
 		]);
 		expect(spawn.mock.calls.map(([, , options]) => options.env.kilo_machine_id)).toEqual([
 			undefined,
@@ -257,7 +257,7 @@ describe("KiloServerManager", () => {
 			username: "kilo",
 			version: KILO_CLI_VERSION,
 			globalDirectory: "/tmp/kilo-test-runtime",
-			gatewayOrigin: "https://api.kilo.ai",
+			gatewayOrigin: "",
 		});
 		expect(first.password).toMatch(/^[a-f0-9]{64}$/);
 		expect(fetch).toHaveBeenCalledWith(
@@ -495,8 +495,8 @@ describe("KiloServerManager", () => {
 			"serve",
 			"--hostname=127.0.0.1",
 			"--port=0",
-			"--cors=kilo-desktop://app",
-			"--cors=kilo-desktop-dev://app",
+			"--cors=semafour://app",
+			"--cors=semafour-dev://app",
 		]);
 		expect(options).toMatchObject({ cwd: "/tmp/kilo-test-runtime", detached: true });
 		expect(options.env).toMatchObject({
@@ -521,13 +521,13 @@ describe("KiloServerManager", () => {
 	});
 
 	it("spawns with only the injected CORS origins in packaged mode (no dev origin)", async () => {
-		const { manager, spawn } = createHarness({ corsOrigins: ["kilo-desktop://app"] });
+		const { manager, spawn } = createHarness({ corsOrigins: ["semafour://app"] });
 		onTestFinished(() => manager.dispose());
 		await manager.ensureRunning();
 		const [, args] = spawn.mock.calls[0]!;
 
-		expect(args).toContain("--cors=kilo-desktop://app");
-		expect(args).not.toContain("--cors=kilo-desktop-dev://app");
+		expect(args).toContain("--cors=semafour://app");
+		expect(args).not.toContain("--cors=semafour-dev://app");
 	});
 
 	it("preserves the user config root and defaults state while owning the additive config directory", async () => {
@@ -567,9 +567,9 @@ describe("KiloServerManager", () => {
 		await manager.ensureRunning();
 		const environment = spawn.mock.calls[0]![2].env;
 
-		expect(environment.KILO_APP_NAME).toBe("kilo-desktop");
+		expect(environment.KILO_APP_NAME).toBe("semafour");
 		expect(environment.KILO_PLATFORM).toBe("desktop");
-		expect(environment.KILOCODE_FEATURE).toBe("desktop");
+		expect(environment.KILOCODE_FEATURE).toBeUndefined();
 		manager.dispose();
 	});
 
@@ -1312,10 +1312,10 @@ describe("owned config environment", () => {
 		await manager.ensureRunning();
 		const content = JSON.parse(spawn.mock.calls[0]![2].env.KILO_CONFIG_CONTENT!) as {
 			mcp?: unknown;
-			indexing: { kilo: { baseUrl: string } };
+			indexing?: unknown;
 		};
 		expect(content.mcp).toBeUndefined();
-		expect(content.indexing.kilo.baseUrl).toBe("https://api.kilo.ai");
+		expect(content.indexing).toBeUndefined();
 		manager.dispose();
 	});
 
@@ -1363,7 +1363,6 @@ describe("owned config environment", () => {
 		await manager.ensureRunning();
 		const firstEnv = spawn.mock.calls[0]![2].env;
 		expect(JSON.parse(firstEnv.KILO_CONFIG_CONTENT!)).toMatchObject({
-			indexing: { kilo: { baseUrl: "https://api.kilo.ai" } },
 			plugin: [pathToFileURL(callerContext).href],
 		});
 		expect(firstEnv.kilo_config_content).toBeUndefined();
@@ -1371,7 +1370,6 @@ describe("owned config environment", () => {
 		await writeFile(notebooks, "export default {};\n");
 		await manager.restart();
 		expect(JSON.parse(spawn.mock.calls[1]![2].env.KILO_CONFIG_CONTENT!)).toMatchObject({
-			indexing: { kilo: { baseUrl: "https://api.kilo.ai" } },
 			plugin: [pathToFileURL(callerContext).href, pathToFileURL(notebooks).href],
 		});
 	});
@@ -1412,20 +1410,18 @@ describe("owned config environment", () => {
 		expect(connection.gatewayOrigin).toBe("http://127.0.0.1:9/api");
 		const environment = spawn.mock.calls[0]![2].env;
 		expect(environment.KILO_API_URL).toBe("http://127.0.0.1:9/api");
-		const content = JSON.parse(environment.KILO_CONFIG_CONTENT!) as {
-			indexing: { kilo: { baseUrl: string } };
-		};
-		expect(content.indexing.kilo.baseUrl).toBe("http://127.0.0.1:9/api");
+		const content = JSON.parse(environment.KILO_CONFIG_CONTENT!) as { indexing?: unknown };
+		expect(content.indexing).toBeUndefined();
 		manager.dispose();
 	});
 
-	it("defaults the child KILO_API_URL to the production kilo origin when none is inherited", async () => {
+	it("does not set KILO_API_URL when none is inherited", async () => {
 		const { manager, spawn } = createHarness({
 			environment: { PATH: "/bin" },
 		});
 		await manager.ensureRunning();
 		const environment = spawn.mock.calls[0]![2].env;
-		expect(environment.KILO_API_URL).toBe("https://api.kilo.ai");
+		expect(environment.KILO_API_URL).toBeUndefined();
 		manager.dispose();
 	});
 

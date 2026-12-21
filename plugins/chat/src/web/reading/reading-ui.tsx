@@ -1,21 +1,18 @@
 import { use, useEffect, useLayoutEffect, useState, type FC, type ReactNode } from "react";
 
-import { useContextKey } from "@kilo-desktop/kernel/web";
-import type { TakeoverProps } from "@kilo-desktop/plugin-shell/contracts";
-import { FocusRail, type FocusRailTarget } from "@kilo-desktop/ui/components/reading/focus-rail";
-import {
-	FocusReader,
-	type FocusReaderProps,
-} from "@kilo-desktop/ui/components/reading/focus-reader";
-import { ReadingControl } from "@kilo-desktop/ui/components/reading/reading-control";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { rememberExcerpt } from "@kilo-desktop/ui/lib/reading/excerpts";
+import { useContextKey } from "@semafour/kernel/web";
+import type { TakeoverProps } from "@semafour/plugin-shell/contracts";
+import { FocusRail, type FocusRailTarget } from "@semafour/ui/components/reading/focus-rail";
+import { FocusReader, type FocusReaderProps } from "@semafour/ui/components/reading/focus-reader";
+import { ReadingControl } from "@semafour/ui/components/reading/reading-control";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { rememberExcerpt } from "@semafour/ui/lib/reading/excerpts";
 import {
 	readingBackgroundStyle,
 	resolveReadingBackground,
-} from "@kilo-desktop/ui/lib/reading/reading-theme";
-import { READING_DIMMING_PERCENT } from "@kilo-desktop/ui/lib/reading/settings";
-import { readingTypography } from "@kilo-desktop/ui/lib/reading/typography";
+} from "@semafour/ui/lib/reading/reading-theme";
+import { READING_DIMMING_PERCENT } from "@semafour/ui/lib/reading/settings";
+import { readingTypography } from "@semafour/ui/lib/reading/typography";
 
 import { TurnWorkFoldContext } from "../tools/turn-work-fold-context";
 import { chatBlockIndex, chatTargetOf, replyBlocks, type ChatFocusTarget } from "./chat-focus";

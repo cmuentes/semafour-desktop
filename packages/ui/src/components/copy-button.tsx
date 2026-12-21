@@ -1,13 +1,13 @@
 import { useEffect, useEffectEvent, useState, type ComponentProps, type MouseEvent } from "react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 import {
 	useCopyToClipboard,
 	type CopyToClipboardState,
 	type WriteText,
-} from "@kilo-desktop/ui/hooks/use-copy-to-clipboard";
+} from "@semafour/ui/hooks/use-copy-to-clipboard";
 
 interface CopyButtonProps extends Omit<
 	ComponentProps<typeof Button>,

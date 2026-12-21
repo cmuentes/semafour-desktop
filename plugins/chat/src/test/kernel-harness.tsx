@@ -13,19 +13,19 @@ import {
 	type DomainObjectProvider,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
-} from "@kilo-desktop/kernel/testing";
-import { KernelProvider } from "@kilo-desktop/kernel/web";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { Navigation, Notifications, SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
-import { WORK_SESSIONS_DEFINITIONS } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel/testing";
+import { KernelProvider } from "@semafour/kernel/web";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { Navigation, Notifications, SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
+import { WORK_SESSIONS_DEFINITIONS } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { CHAT_DEFINITIONS } from "../contracts";

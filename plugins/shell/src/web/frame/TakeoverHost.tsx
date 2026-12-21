@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 
 import { Takeover, type TakeoverProps } from "../../contracts";
 import { useShellUi, useShownTakeover } from "./ui-state";

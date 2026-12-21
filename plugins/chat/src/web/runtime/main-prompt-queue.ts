@@ -8,7 +8,7 @@ import type {
 	OpenCodeMessageQueueDriver,
 } from "@assistant-ui/react-opencode";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 
 import type { ChatQueue, PromptQueues, PromptQueueItem } from "../../contracts";
 import {

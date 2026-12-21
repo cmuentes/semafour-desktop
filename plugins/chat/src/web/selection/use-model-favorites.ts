@@ -1,5 +1,5 @@
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Models, type ModelRef, type ModelsState } from "@kilo-desktop/plugin-core/contracts";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Models, type ModelRef, type ModelsState } from "@semafour/plugin-core/contracts";
 
 import { toKiloModelRef, type KiloModelRef } from "./model-catalog";
 import { favoriteKeySet } from "./model-favorites";

@@ -9,7 +9,7 @@ import {
 	type RefObject,
 } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Command,
 	CommandGroup,
@@ -17,11 +17,11 @@ import {
 	CommandItem,
 	CommandList,
 	CommandSeparator,
-} from "@kilo-desktop/ui/components/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { pickerMenuWidth } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { pickerMenuWidth } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { GitBranch } from "../../contracts";
 import { branchDisplayName, branchSearchValue, splitRemoteBranch } from "./branch-display-name";

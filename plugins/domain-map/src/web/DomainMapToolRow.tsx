@@ -1,6 +1,6 @@
-import { SettingsTarget } from "@kilo-desktop/ui/components/settings-page-header";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+import { SettingsTarget } from "@semafour/ui/components/settings-page-header";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
 
 import { domainMapVisibility, useDomainMapVisible } from "./visibility";
 

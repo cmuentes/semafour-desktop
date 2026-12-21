@@ -14,14 +14,14 @@ import type {
 	ToolCallProps,
 	ToolRendererImplementation,
 	ToolRendererProps,
-} from "@kilo-desktop/plugin-chat/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/plugin-chat/contracts";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { FriendlyEnvironmentsError } from "../providers/conda/environments-error-message";
 import { AnacondaSignInIcon, useAnacondaSignIn } from "../providers/conda/PolicyErrorDetails";

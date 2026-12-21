@@ -1,12 +1,12 @@
 import { LogInIcon, LogOutIcon } from "lucide-react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { AnacondaLogo } from "@kilo-desktop/ui/components/anaconda-logo";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { AnacondaLogo } from "@semafour/ui/components/anaconda-logo";
+import { Button } from "@semafour/ui/components/button";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { AnacondaAccount, type AnacondaAccountSession } from "../contracts";
 import { useAnacondaAccount } from "./useAnacondaAccount";

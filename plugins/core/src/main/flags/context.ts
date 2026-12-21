@@ -1,4 +1,4 @@
-import type { Account, IdentityState } from "@kilo-desktop/kernel";
+import type { Account, IdentityState } from "@semafour/kernel";
 
 import type { FeatureFlagContext, FeatureFlagLinkedAccountContext } from "./types";
 

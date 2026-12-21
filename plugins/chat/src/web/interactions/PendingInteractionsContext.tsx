@@ -1,7 +1,7 @@
 import { createContext, use, useContext, type ReactNode } from "react";
 import { useOpenCodePermissions, useOpenCodeQuestions } from "@assistant-ui/react-opencode";
 
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
 
 import { useOptionalOpenCodeRuntimeExtras } from "../runtime/use-optional-opencode-runtime-extras";
 import {

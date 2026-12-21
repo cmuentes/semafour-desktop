@@ -6,7 +6,7 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@kilo-desktop/ui/components/command";
+} from "@semafour/ui/components/command";
 
 import { PierreFileIcon } from "../file-icons/PierreFileIcon.js";
 

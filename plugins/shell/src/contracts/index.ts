@@ -1,4 +1,4 @@
-import type { PluginDefinitions } from "@kilo-desktop/kernel";
+import type { PluginDefinitions } from "@semafour/kernel";
 
 import { SHELL_DOMAIN_OBJECTS } from "./domain-objects";
 import { SHELL_EXTENSION_POINTS } from "./extension-points";

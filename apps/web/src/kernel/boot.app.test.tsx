@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { BUNDLED_PLUGINS } from "@kilo-desktop/bundled-plugins";
-import { KernelCommand, KernelDomainObjects, definePlugin } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
+import { BUNDLED_PLUGINS } from "@semafour/bundled-plugins";
+import { KernelCommand, KernelDomainObjects, definePlugin } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
 
 import { bootKernel, startRenderer } from "./boot";
 
@@ -21,7 +21,7 @@ describe("kernel boot (browser mode)", () => {
 		render(<App />);
 
 		await expect.element(page.getByTestId("kernel-recovery")).toBeVisible();
-		await expect.element(page.getByText("Kilo Desktop is running")).toBeVisible();
+		await expect.element(page.getByText("Semafour is running")).toBeVisible();
 	});
 
 	it("boots the bundled plugins when given no overrides", async () => {

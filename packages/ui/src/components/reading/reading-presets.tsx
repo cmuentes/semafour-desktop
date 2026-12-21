@@ -11,10 +11,10 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+} from "@semafour/ui/components/alert-dialog";
+import { Button } from "@semafour/ui/components/button";
+import { Input } from "@semafour/ui/components/input";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 import {
 	READING_PRESET_LIMIT,
 	READING_PRESET_NAME_MAX,
@@ -24,10 +24,10 @@ import {
 	presetNameTaken,
 	type ReadingPreset,
 	type ReadingPresetsState,
-} from "@kilo-desktop/ui/lib/reading/presets";
-import type { ReadingSettings } from "@kilo-desktop/ui/lib/reading/settings";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import type { ResolvedColorScheme } from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/lib/reading/presets";
+import type { ReadingSettings } from "@semafour/ui/lib/reading/settings";
+import { cn } from "@semafour/ui/lib/utils";
+import type { ResolvedColorScheme } from "@semafour/ui/themes/theme-tokens";
 
 import { useFocusLayer, useFocusPortalContainer } from "./focus-context";
 

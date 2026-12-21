@@ -8,7 +8,7 @@ export interface McpSessionServer {
 	close(): Promise<void>;
 }
 
-const SERVER_INFO = { name: "kilo-desktop", version: "1.0.0" };
+const SERVER_INFO = { name: "semafour", version: "1.0.0" };
 
 /**
  * A low-level MCP server answering `tools/list` and `tools/call` from a

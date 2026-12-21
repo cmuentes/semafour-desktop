@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AiProviderAuthMethod } from "@kilo-desktop/plugin-core/contracts";
+import type { AiProviderAuthMethod } from "@semafour/plugin-core/contracts";
 
 import {
 	extractConfirmationCode,

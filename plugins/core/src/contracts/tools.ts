@@ -4,7 +4,7 @@ import {
 	defineDecisionExtensionPoint,
 	defineExtensionPoint,
 	implementation,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import type { PermissionRule } from "./chats";
 import { modelRefSchema } from "./models";

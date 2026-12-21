@@ -4,8 +4,8 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Authorization, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { Authorization, Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import { createTerminalCwdResolver } from "./cwd";
 

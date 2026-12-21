@@ -3,8 +3,8 @@ import {
 	KernelWindows,
 	type DomainObjectCaller,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import { FILES_PLUGIN_ID, OpenFiles, type OpenFile } from "../contracts";
 

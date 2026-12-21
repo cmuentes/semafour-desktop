@@ -3,14 +3,14 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { readingBackgroundStyle } from "@kilo-desktop/ui/lib/reading/reading-theme";
+import { readingBackgroundStyle } from "@semafour/ui/lib/reading/reading-theme";
 import {
 	DEFAULT_READING_SETTINGS,
 	READING_DIMMING_PERCENT,
 	type FocusMovesWith,
 	type ReadingBackground,
-} from "@kilo-desktop/ui/lib/reading/settings";
-import { READING_SERIF_FONT, readingTypography } from "@kilo-desktop/ui/lib/reading/typography";
+} from "@semafour/ui/lib/reading/settings";
+import { READING_SERIF_FONT, readingTypography } from "@semafour/ui/lib/reading/typography";
 
 import { useFocusLayer } from "./focus-context";
 import { FocusReader, type FocusExitRequest, type FocusVisitSummary } from "./focus-reader";

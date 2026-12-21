@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { definePlugin } from "@semafour/kernel";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
-import type { WorkSession } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { WorkSession } from "@semafour/plugin-work-sessions/contracts";
 
 import { PullRequests, type PullRequest, type PullRequestSnapshot } from "../../contracts";
 import type { PullRequestSource } from "../shared/pull-request-source";

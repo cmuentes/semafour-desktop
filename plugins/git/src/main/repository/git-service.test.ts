@@ -3,7 +3,7 @@ import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 import {
 	AppFileStatusKind,
 	GitError,
@@ -13,8 +13,8 @@ import {
 	GitNotDetectedError,
 	GitPatchTooLargeError,
 	UnsupportedGitVersionError,
-} from "@kilo-desktop/git-client";
-import type { IGitStringResult, WorktreeEntry } from "@kilo-desktop/git-client";
+} from "@semafour/git-client";
+import type { IGitStringResult, WorktreeEntry } from "@semafour/git-client";
 
 import type { GitClientSlice } from "../shared/git-client";
 import { GitDiffBaseError, GitService } from "./git-service";
@@ -263,7 +263,7 @@ describe("GitService", () => {
 		await expect(service.status("/some/repo")).rejects.toMatchObject({
 			name: "KernelError",
 			code: "BUSINESS",
-			message: "Git was not found. Install Git, then restart Kilo Desktop.",
+			message: "Git was not found. Install Git, then restart Semafour.",
 		});
 	});
 

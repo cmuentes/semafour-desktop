@@ -1,6 +1,6 @@
-import { KernelTelemetry } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import { KernelTelemetry } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 /** Sends a declared telemetry event (a `kernel/telemetry-event` id); never fails the caller. */
 export function useTrack(): (event: string, data?: Record<string, unknown>) => void {

@@ -8,25 +8,25 @@ import {
 	getThemeVariant,
 	isCustomAccent,
 	resolveAccentColor,
-} from "@kilo-desktop/ui/themes/app-themes";
+} from "@semafour/ui/themes/app-themes";
 import {
 	DEFAULT_TEXT_SIZES,
 	TEXT_SIZE_RANGE,
 	type TextSizeTarget,
 	type ThemeSource,
-} from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/themes/theme-tokens";
 import {
 	SettingsPageHeader,
 	SettingsSection,
 	SettingsTarget,
 	useSettingsTarget,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { RadioGroup } from "@kilo-desktop/ui/components/radio-group";
-import { Slider } from "@kilo-desktop/ui/components/slider";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+} from "@semafour/ui/components/settings-page-header";
+import { Button } from "@semafour/ui/components/button";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { RadioGroup } from "@semafour/ui/components/radio-group";
+import { Slider } from "@semafour/ui/components/slider";
+import { Switch } from "@semafour/ui/components/switch";
 import {
 	Select,
 	SelectContent,
@@ -34,9 +34,9 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { ColorSwatchPicker } from "@kilo-desktop/ui/components/color-swatch-picker";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/select";
+import { ColorSwatchPicker } from "@semafour/ui/components/color-swatch-picker";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useAppearance } from "./appearance";
 

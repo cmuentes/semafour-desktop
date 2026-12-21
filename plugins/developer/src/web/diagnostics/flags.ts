@@ -1,5 +1,5 @@
-import { KernelFlags, type DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelFlags, type DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
 
 const selectFlags = (state: DomainObjectState<typeof KernelFlags>) => state;
 

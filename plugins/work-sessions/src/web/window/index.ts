@@ -1,4 +1,4 @@
-import type { DomainObjectContext, PluginSdk } from "@kilo-desktop/kernel";
+import type { DomainObjectContext, PluginSdk } from "@semafour/kernel";
 
 import type { WorkSessionsWindow } from "../../contracts";
 import { resetListState } from "../shared/list-state";

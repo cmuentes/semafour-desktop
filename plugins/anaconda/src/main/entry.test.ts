@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { KernelIdentity } from "@kilo-desktop/kernel";
+import { KernelIdentity } from "@semafour/kernel";
 
 import { ANACONDA_SIGNED_IN_KEY } from "../contracts";
 import {

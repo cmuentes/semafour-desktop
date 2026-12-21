@@ -37,7 +37,7 @@ function pluginDirectories(pluginsDir: string): string[] {
 
 /**
  * Plugins whose plugin.json is a v1 kernel manifest. This matches the bundled
- * list without importing it (plugins depend on @kilo-desktop/e2e, so a
+ * list without importing it (plugins depend on @semafour/e2e, so a
  * package edge back would form a cycle).
  */
 export function registeredPluginIds(repoRoot: string): Set<string> {

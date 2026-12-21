@@ -8,9 +8,9 @@ import {
 	KernelError,
 	KernelFlags,
 	KernelOs,
-} from "@kilo-desktop/kernel";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
-import { expectSettingTargets, renderShell } from "@kilo-desktop/plugin-shell/testing";
+} from "@semafour/kernel";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
+import { expectSettingTargets, renderShell } from "@semafour/plugin-shell/testing";
 
 import {
 	agentServer,

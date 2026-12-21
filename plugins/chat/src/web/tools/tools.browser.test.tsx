@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { z } from "zod";
 
-import type { PluginEntry } from "@kilo-desktop/kernel";
+import type { PluginEntry } from "@semafour/kernel";
 import {
 	defineTool,
 	SIGN_IN_DECLINED_TOOL_ERROR_CODE,
@@ -10,7 +10,7 @@ import {
 	Tool,
 	toolWireName,
 	type ModelsState,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import { chatPaneObject, McpApp, ToolRenderer, type ToolRendererProps } from "../../contracts";
 import { agentPane, chatSummary } from "../../test/chat-host";

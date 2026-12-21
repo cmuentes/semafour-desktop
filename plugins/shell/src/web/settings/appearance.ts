@@ -1,11 +1,11 @@
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import type { AppThemePreferences } from "@kilo-desktop/ui/themes/app-themes";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import type { AppThemePreferences } from "@semafour/ui/themes/app-themes";
 import type {
 	ResolvedColorScheme,
 	TextSizes,
 	TextSizeTarget,
 	ThemeSource,
-} from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/themes/theme-tokens";
 
 import {
 	Appearance,

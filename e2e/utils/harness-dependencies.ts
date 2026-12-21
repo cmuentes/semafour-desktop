@@ -58,7 +58,7 @@ export function assertSharedHarnessDependencies(): void {
 		[
 			"Plugin e2e code must share the harness's Playwright packages.",
 			...problems,
-			"Remove the plugin's own dependency on these packages (depend on @kilo-desktop/e2e instead) or align the version with e2e/package.json.",
+			"Remove the plugin's own dependency on these packages (depend on @semafour/e2e instead) or align the version with e2e/package.json.",
 		].join("\n"),
 	);
 }

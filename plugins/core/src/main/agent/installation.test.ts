@@ -6,7 +6,7 @@ import { resolveKiloInstallation } from "./installation.js";
 
 describe("resolveKiloInstallation", () => {
 	it("uses the first injected resource root containing the target binary", () => {
-		const developmentExecutable = path.join("/development", "darwin-arm64", "bin", "kilo");
+		const developmentExecutable = path.join("/development", "darwin-arm64", "bin", "semafour");
 		expect(
 			resolveKiloInstallation({
 				resourceRoots: ["/packaged", "/development"],
@@ -49,7 +49,7 @@ describe("resolveKiloInstallation", () => {
 				arch: "arm64",
 				exists: () => false,
 			}),
-		).toThrow("Bundled Kilo CLI is missing from the configured resource roots");
+		).toThrow("Bundled Semafour CLI is missing from the configured resource roots");
 	});
 
 	it("falls back to process.env for the CLI path override", () => {

@@ -1,9 +1,9 @@
 import { CheckIcon, PlusIcon, RefreshCwIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useState } from "react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Badge } from "@kilo-desktop/ui/components/badge";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
+import { Badge } from "@semafour/ui/components/badge";
 import {
 	Field,
 	FieldContent,
@@ -13,7 +13,7 @@ import {
 	FieldLabel,
 	FieldLegend,
 	FieldSet,
-} from "@kilo-desktop/ui/components/field";
+} from "@semafour/ui/components/field";
 import {
 	Select,
 	SelectContent,
@@ -21,7 +21,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
+} from "@semafour/ui/components/select";
 
 import {
 	quantizationDownloadBytes,

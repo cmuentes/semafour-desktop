@@ -125,18 +125,18 @@ describe("AnacondaCredentialStore", () => {
 			domain: "anaconda.test",
 			clientId: "site-client",
 			issuerUrl: "https://auth.anaconda.test",
-			userAgent: "kilo-desktop",
+			userAgent: "semafour",
 		});
 	});
 
 	it("tags created keys with the configured app user agent", async () => {
 		const service = new AnacondaCredentialStore({
 			resolveSite: async () => ({ domain: "anaconda.test", client_id: "c" }),
-			userAgent: "kilo-desktop/1.2.3",
+			userAgent: "semafour/1.2.3",
 		});
 
 		await expect(service.getOAuthSettings()).resolves.toMatchObject({
-			userAgent: "kilo-desktop/1.2.3",
+			userAgent: "semafour/1.2.3",
 		});
 	});
 
@@ -149,7 +149,7 @@ describe("AnacondaCredentialStore", () => {
 		await expect(service.getOAuthSettings()).resolves.toEqual({
 			domain: "anaconda.test",
 			clientId: "build-client",
-			userAgent: "kilo-desktop",
+			userAgent: "semafour",
 		});
 	});
 

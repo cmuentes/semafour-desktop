@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 import { paneArrangementSchema } from "../model/panes";
 

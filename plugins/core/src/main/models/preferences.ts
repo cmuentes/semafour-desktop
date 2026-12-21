@@ -1,4 +1,4 @@
-import type { KernelLogger, PluginStorage } from "@kilo-desktop/kernel";
+import type { KernelLogger, PluginStorage } from "@semafour/kernel";
 
 import {
 	modelKey,

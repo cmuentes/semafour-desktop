@@ -11,9 +11,9 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
-import { scrollIntoNearestView } from "@kilo-desktop/ui/lib/scroll-into-view";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
+import { scrollIntoNearestView } from "@semafour/ui/lib/scroll-into-view";
+import { cn } from "@semafour/ui/lib/utils";
 
 export type SettingsSectionInfo = {
 	title: string;

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { SessionCleanupRule } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { SessionCleanupRule } from "@semafour/plugin-work-sessions/contracts";
 
 import { PullRequests, type PullRequest, type PullRequestSnapshot } from "../../contracts";
 import { activatePullRequests } from "../pull-requests";

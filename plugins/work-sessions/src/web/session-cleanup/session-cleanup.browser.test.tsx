@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { expectSettingTargets } from "@kilo-desktop/plugin-shell/testing";
+import { definePlugin } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { expectSettingTargets } from "@semafour/plugin-shell/testing";
 
 import {
 	CleanupSection,

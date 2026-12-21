@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-import { defineDomainObject, method, type PluginDefinitions } from "@kilo-desktop/kernel";
+import { defineDomainObject, method, type PluginDefinitions } from "@semafour/kernel";
 import {
 	configInspectionSnapshotSchema,
 	inspectConfigInputSchema,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 export const CONFIG_EXPLORER_PLUGIN_ID = "kilo.config-explorer";
 

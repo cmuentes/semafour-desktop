@@ -1,6 +1,6 @@
 import { Volume2Icon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Select,
 	SelectContent,
@@ -8,9 +8,9 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/select";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
 
 import type { ChatCue, NotificationMode } from "./chat-notifier";
 import { notificationPreferences, useNotificationPreferences } from "./notification-preferences";

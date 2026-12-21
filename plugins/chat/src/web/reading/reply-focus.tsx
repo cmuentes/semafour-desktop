@@ -8,11 +8,11 @@ import { BookOpenIcon } from "lucide-react";
 import { useEffect, useRef, useState, type FC, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 
-import { useContextKey } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Kbd } from "@kilo-desktop/ui/components/kbd";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useContextKey } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { Kbd } from "@semafour/ui/components/kbd";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { usePlanHiddenCallIds } from "../plan/use-plan-thread-projection";
 import { SavedLayer } from "../saved/saved-layer";

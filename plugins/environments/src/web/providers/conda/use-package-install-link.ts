@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-import { useDomainObject, useDomainObjectState, useKernel, useSdk } from "@kilo-desktop/kernel/web";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { useDomainObject, useDomainObjectState, useKernel, useSdk } from "@semafour/kernel/web";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { useTrack } from "../../app";
 import { packageInstallLinkTelemetry, readPackageInstallLink } from "./package-install-link";

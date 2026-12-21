@@ -8,7 +8,7 @@ import {
 
 /**
  * A web page's package install link
- * (`kilo-desktop://packages/install?package=…`), as kilo.shell hands it to
+ * (`semafour://packages/install?package=…`), as kilo.shell hands it to
  * the settings page: the action as `packageAction`, the rest as search
  * parameters. `package` is one name or a comma-separated list
  * (`matplotlib,pandas=2.2.3,scipy`); `version` pins a single package. The

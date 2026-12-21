@@ -1,10 +1,10 @@
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import type { ComponentType } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import type { PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { workSessionFolders, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import type { PaneProps } from "@semafour/plugin-work-sessions/contracts";
+import { workSessionFolders, Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import { OpenDocumentsContext, type OpenDocuments } from "./open-documents.js";
 import { FilesView } from "./FilesView.js";

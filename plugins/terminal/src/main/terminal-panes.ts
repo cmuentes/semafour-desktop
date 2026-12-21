@@ -1,5 +1,5 @@
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import type { Pane, Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import type { Pane, Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import { TERMINAL_PANE_KIND, TERMINAL_SESSION_METADATA_KEY } from "../contracts";
 import type { TerminalIdentity } from "../contracts/session";

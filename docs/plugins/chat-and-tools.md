@@ -1,10 +1,10 @@
 # Chat and agent tools
 
 **kilo.core** (data, main process) owns the Kilo server, its chats, models
-and desktop tools; contracts: `@kilo-desktop/plugin-core/contracts`.
+and desktop tools; contracts: `@semafour/plugin-core/contracts`.
 **kilo.chat** draws them: the chat pane (transcript, composer, tool calls,
 permission and question cards); contracts:
-`@kilo-desktop/plugin-chat/contracts`. Both may be absent — declare their
+`@semafour/plugin-chat/contracts`. Both may be absent — declare their
 points `optional` in `requires`. Every point with its contributors is listed
 in the [schema](./schema.md#extension-points).
 
@@ -25,7 +25,7 @@ can call it; with `external: true`, paired external AI apps can too.
 
 ```ts
 // src/main/index.ts
-import { defineTool, Tool } from "@kilo-desktop/plugin-core/contracts";
+import { defineTool, Tool } from "@semafour/plugin-core/contracts";
 
 sdk.extensions.implement(
 	Tool,
@@ -84,7 +84,7 @@ By default a call shows as one line with its title. To draw a card instead:
 ```
 
 ```tsx
-import { ToolRenderer, type ToolRendererProps } from "@kilo-desktop/plugin-chat/contracts";
+import { ToolRenderer, type ToolRendererProps } from "@semafour/plugin-chat/contracts";
 
 sdk.extensions.implement(ToolRenderer, "greet", { component: GreetCard });
 

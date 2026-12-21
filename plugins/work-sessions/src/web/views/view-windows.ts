@@ -1,4 +1,4 @@
-import type { DomainObjectHandle, DomainObjectState, KernelWindows } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle, DomainObjectState, KernelWindows } from "@semafour/kernel";
 
 /** The window view a popped-out work sessions view opens in. */
 export const WORK_SESSIONS_VIEW_WINDOW = "kilo.work-sessions/work-sessions-view";

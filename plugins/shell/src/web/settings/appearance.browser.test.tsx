@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { themeCss } from "@kilo-desktop/ui/themes/app-themes";
+import { themeCss } from "@semafour/ui/themes/app-themes";
 
 import { Appearance } from "../../contracts";
 import { renderShell } from "../../testing";

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type DragEvent, type FormEvent } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
@@ -8,7 +8,7 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	Empty,
 	EmptyContent,
@@ -16,19 +16,13 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import {
-	Item,
-	ItemActions,
-	ItemContent,
-	ItemMedia,
-	ItemTitle,
-} from "@kilo-desktop/ui/components/item";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/empty";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { Item, ItemActions, ItemContent, ItemMedia, ItemTitle } from "@semafour/ui/components/item";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 import { FileUpIcon, XIcon } from "lucide-react";
 
 import type {

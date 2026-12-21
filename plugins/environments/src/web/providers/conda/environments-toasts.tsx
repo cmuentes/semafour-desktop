@@ -1,14 +1,14 @@
 import { useState } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/ui/components/dialog";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	errorCardTitle,

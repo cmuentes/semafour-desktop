@@ -1,15 +1,10 @@
 import { useEffect, useState } from "react";
 
-import { KernelWindows } from "@kilo-desktop/kernel";
-import { useContextKey, useDomainObject, useExtensions } from "@kilo-desktop/kernel/web";
-import { findPaneGroup, serializeLayout, type PaneLayout } from "@kilo-desktop/pane-layout";
-import { SHELL_CANVAS_ATTRIBUTE } from "@kilo-desktop/plugin-shell/contracts";
-import {
-	Empty,
-	EmptyDescription,
-	EmptyHeader,
-	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+import { KernelWindows } from "@semafour/kernel";
+import { useContextKey, useDomainObject, useExtensions } from "@semafour/kernel/web";
+import { findPaneGroup, serializeLayout, type PaneLayout } from "@semafour/pane-layout";
+import { SHELL_CANVAS_ATTRIBUTE } from "@semafour/plugin-shell/contracts";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@semafour/ui/components/empty";
 
 import {
 	arrangementIdOf,

@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
 import { ChevronDownIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { CollapsibleTrigger } from "@kilo-desktop/ui/components/collapsible";
+import { Button } from "@semafour/ui/components/button";
+import { CollapsibleTrigger } from "@semafour/ui/components/collapsible";
 import {
 	Item,
 	ItemActions,
@@ -10,8 +10,8 @@ import {
 	ItemDescription,
 	ItemMedia,
 	ItemTitle,
-} from "@kilo-desktop/ui/components/item";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/item";
+import { cn } from "@semafour/ui/lib/utils";
 
 /** Shared soft fill for settings cards and panels. */
 const SUMMARY_CARD_FILL = "bg-foreground/[0.045] dark:bg-foreground/[0.055]";

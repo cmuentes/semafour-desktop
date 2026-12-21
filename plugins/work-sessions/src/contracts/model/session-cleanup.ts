@@ -1,11 +1,6 @@
 import { z } from "zod";
 
-import {
-	defineDomainObject,
-	defineExtensionPoint,
-	implementation,
-	method,
-} from "@kilo-desktop/kernel";
+import { defineDomainObject, defineExtensionPoint, implementation, method } from "@semafour/kernel";
 
 import type { WorkSession } from "./work-sessions";
 

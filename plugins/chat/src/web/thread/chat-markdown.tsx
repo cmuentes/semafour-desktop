@@ -1,8 +1,8 @@
 import { createContext, useContext, type ReactNode } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { useExtensions } from "@kilo-desktop/kernel/web";
-import type { MarkdownRendererExtension } from "@kilo-desktop/ui/components/markdown-extension";
+import type { Contribution } from "@semafour/kernel";
+import { useExtensions } from "@semafour/kernel/web";
+import type { MarkdownRendererExtension } from "@semafour/ui/components/markdown-extension";
 
 import { MarkdownExtension, type ChatMarkdownContext, type ComposerFolder } from "../../contracts";
 

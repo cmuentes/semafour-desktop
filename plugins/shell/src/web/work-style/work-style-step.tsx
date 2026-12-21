@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-import { KernelTelemetry, type DomainObjectHandle, type PluginSdk } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { KiloWorkStyle, type WorkStyle } from "@kilo-desktop/plugin-core/contracts";
+import { KernelTelemetry, type DomainObjectHandle, type PluginSdk } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { KiloWorkStyle, type WorkStyle } from "@semafour/plugin-core/contracts";
 
 import type { OnboardingStepImplementation, OnboardingStepProps } from "../../contracts";
 import { WorkStyleShowcase, WorkStyleStep } from "./WorkStyleStep";

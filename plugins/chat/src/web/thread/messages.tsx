@@ -31,25 +31,19 @@ import {
 	type PropsWithChildren,
 } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats, KiloAccount } from "@kilo-desktop/plugin-core/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Chats, KiloAccount } from "@semafour/plugin-core/contracts";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import {
-	MENU_SIDE_OFFSET,
-	menuRow,
-	menuSurface,
-	menuWidth,
-} from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { toast } from "@semafour/ui/components/sonner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { MENU_SIDE_OFFSET, menuRow, menuSurface, menuWidth } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useIsAfterPendingBoundary } from "../checkpoints/checkpoint-revert";
 import { retryFailedPrompt } from "../checkpoints/retry-failed-prompt";
@@ -76,8 +70,7 @@ import {
 	isChatOnlyModel,
 	useOptionalChatModelSelection,
 } from "../selection/ChatModelSelectionContext";
-import { isKiloGatewayProvider, isKiloModelRef } from "../selection/model-catalog";
-import { useKiloSignIn } from "../selection/use-kilo-sign-in";
+import { isKiloModelRef } from "../selection/model-catalog";
 import { useDelegationRevealNonce } from "../subagents/delegation-reveal-store";
 import { useSubagentActivity } from "../subagents/SubagentActivityContext";
 import {
@@ -161,14 +154,10 @@ const MessageError: FC = () => (
 );
 
 const selectAuthenticated = (state: DomainObjectState<typeof KiloAccount>) => state.signedIn;
-const selectConnectionUnavailable = (state: DomainObjectState<typeof KiloAccount>) =>
-	state.connection === "unavailable";
-const selectSigningIn = (state: DomainObjectState<typeof KiloAccount>) =>
-	state.deviceSignIn.status === "initiating" || state.deviceSignIn.status === "waiting";
 
 /**
- * A turn's error. A Kilo Gateway model refused while signed out offers
- * Connect; once signed in, the refused prompt can be retried in place.
+ * A turn's error. Once a Kilo account is already signed in, a refused prompt
+ * can be retried in place.
  */
 const KiloMessageErrorBanner: FC = () => {
 	const aui = useAui();
@@ -242,39 +231,16 @@ const KiloMessageErrorBanner: FC = () => {
 const CHAT_ERROR_CARD =
 	"aui-message-error-root border-border bg-background mt-2 flex items-center justify-between gap-3 rounded-md border p-3 text-sm";
 
-/** A turn's error, tidied, with Connect when a Kilo model needs a sign-in. */
+/** A turn's error, tidied. */
 const ChatErrorContent: FC<{ errorText: string | undefined }> = ({ errorText }) => {
-	const model = useOptionalChatModelSelection()?.model;
-	const authenticated = useDomainObjectState(KiloAccount, selectAuthenticated) ?? null;
-	const connectionUnavailable =
-		useDomainObjectState(KiloAccount, selectConnectionUnavailable) ?? true;
-	const signingIn = useDomainObjectState(KiloAccount, selectSigningIn) ?? false;
-	const { signIn } = useKiloSignIn();
 	const hint = chatErrorHint(errorText);
-	const isKiloModel = model !== undefined && isKiloGatewayProvider({ id: model.providerID });
-	const offerSignIn = isKiloModel && !connectionUnavailable && authenticated === false;
 	return (
-		<>
-			<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-				<span className="aui-message-error-message text-destructive line-clamp-2">
-					{displayChatError(errorText)}
-				</span>
-				{hint ? <span className="text-muted-foreground">{hint}</span> : null}
+		<span className="flex min-w-0 flex-1 flex-col gap-0.5">
+			<span className="aui-message-error-message text-destructive line-clamp-2">
+				{displayChatError(errorText)}
 			</span>
-			{offerSignIn ? (
-				<Button
-					type="button"
-					size="sm"
-					variant="outline"
-					onClick={signIn}
-					disabled={signingIn}
-					data-qa-id="kilo-message-error-signin"
-				>
-					{signingIn ? <Spinner data-icon="inline-start" aria-hidden="true" /> : null}
-					{signingIn ? "Connecting…" : "Connect"}
-				</Button>
-			) : null}
-		</>
+			{hint ? <span className="text-muted-foreground">{hint}</span> : null}
+		</span>
 	);
 };
 

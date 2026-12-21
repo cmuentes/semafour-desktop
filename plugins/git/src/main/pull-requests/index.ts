@@ -6,7 +6,7 @@ import {
 	type DomainObjectHandle,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	INACTIVE_SESSION_CLEANUP_RULE,
 	isSessionCleanupRuleEnabled,
@@ -16,7 +16,7 @@ import {
 	sessionCleanupRuleAction,
 	WorkSessions,
 	Workspaces,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	MAX_BATCHED_DIRECTORIES,

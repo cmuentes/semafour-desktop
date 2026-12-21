@@ -1,4 +1,4 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 import { DEFAULT_WORK_SESSION_TITLE, type WorkSession } from "../../contracts/model";
 import {

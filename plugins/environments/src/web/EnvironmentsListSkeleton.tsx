@@ -1,5 +1,5 @@
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
 
 const PLACEHOLDER_ROWS = ["first", "second", "third", "fourth"];
 

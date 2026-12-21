@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { KernelAppMenu, KernelCommand, KernelOs, type AppMenuNode } from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
+import { KernelAppMenu, KernelCommand, KernelOs, type AppMenuNode } from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
 
 import { contributor, renderShell } from "../../testing";
 

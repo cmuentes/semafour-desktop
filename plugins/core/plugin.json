@@ -136,7 +136,7 @@
 			"kernel/flag": [
 				{
 					"id": "external-api-apps-settings",
-					"description": "External AI apps: let apps like Cursor and Claude Code use Kilo Desktop's tools.",
+					"description": "External AI apps: let apps like Cursor and Claude Code use Semafour's tools.",
 					"default": false
 				}
 			],

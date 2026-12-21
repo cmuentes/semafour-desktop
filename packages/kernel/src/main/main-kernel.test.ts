@@ -89,11 +89,11 @@ describe("main kernel — application lifecycle", () => {
 	});
 
 	it("publishes the origins the app's windows load from", async () => {
-		const kernel = boot([], fakeHost({ rendererOrigins: ["kilo-desktop://app"] }));
+		const kernel = boot([], fakeHost({ rendererOrigins: ["semafour://app"] }));
 		const noOrigins = boot([]);
 
 		expect(kernel.kernelSdk.domainObjects.get(KernelApp)!.getState().rendererOrigins).toEqual([
-			"kilo-desktop://app",
+			"semafour://app",
 		]);
 		expect(noOrigins.kernelSdk.domainObjects.get(KernelApp)!.getState().rendererOrigins).toEqual(
 			[],
@@ -886,10 +886,10 @@ describe("main kernel — opened URLs", () => {
 		const announced: string[] = [];
 		app.on("url-opened", ({ url }) => void announced.push(url));
 
-		kernel.openUrl("kilo-desktop://model-catalog?model=x");
+		kernel.openUrl("semafour://model-catalog?model=x");
 
 		await expect(app.methods.takeLaunchUrl(undefined)).resolves.toBe(
-			"kilo-desktop://model-catalog?model=x",
+			"semafour://model-catalog?model=x",
 		);
 		await expect(app.methods.takeLaunchUrl(undefined)).resolves.toBeNull();
 		expect(announced).toEqual([]);
@@ -904,9 +904,9 @@ describe("main kernel — opened URLs", () => {
 			.get(KernelApp)!
 			.on("url-opened", ({ url }) => void announced.push(url));
 
-		kernel.openUrl("kilo-desktop://settings");
+		kernel.openUrl("semafour://settings");
 
-		expect(announced).toEqual(["kilo-desktop://settings"]);
+		expect(announced).toEqual(["semafour://settings"]);
 	});
 });
 

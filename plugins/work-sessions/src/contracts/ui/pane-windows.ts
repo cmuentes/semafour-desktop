@@ -1,5 +1,5 @@
-import type { DomainObjectState, KernelWindows } from "@kilo-desktop/kernel";
-import { parseLayoutJson, setActivePane } from "@kilo-desktop/pane-layout";
+import type { DomainObjectState, KernelWindows } from "@semafour/kernel";
+import { parseLayoutJson, setActivePane } from "@semafour/pane-layout";
 
 import type { WorkSessionPanes } from "../model/panes";
 

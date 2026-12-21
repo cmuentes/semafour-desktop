@@ -14,8 +14,8 @@
 	"rtl": false,
 	"aliases": {
 		"components": "@/components",
-		"utils": "@kilo-desktop/ui/lib/utils",
-		"ui": "@kilo-desktop/ui/components",
+		"utils": "@semafour/ui/lib/utils",
+		"ui": "@semafour/ui/components",
 		"lib": "@/lib",
 		"hooks": "@/hooks"
 	},

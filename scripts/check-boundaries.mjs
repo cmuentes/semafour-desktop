@@ -65,8 +65,8 @@ const report = (file, message) => problems.push(`${path.relative(root, file)}: $
 // 1. Kernel independence.
 const KERNEL_FORBIDDEN = [
 	/^electron(?:\/|$)/,
-	/^@kilo-desktop\/(?:bundled-plugins|git-client|pane-layout)(?:\/|$)/,
-	/^@kilo-desktop\/plugin-/,
+	/^@semafour\/(?:bundled-plugins|git-client|pane-layout)(?:\/|$)/,
+	/^@semafour\/plugin-/,
 ];
 for (const file of walk(path.join(root, "packages/kernel/src"))) {
 	for (const specifier of importsOf(readFileSync(file, "utf8"))) {
@@ -129,11 +129,11 @@ for (const pluginRoot of pluginDirs) {
 				}
 				continue;
 			}
-			const foreign = /^(@kilo-desktop\/plugin-[^/]+)(\/.*)?$/.exec(specifier);
+			const foreign = /^(@semafour\/plugin-[^/]+)(\/.*)?$/.exec(specifier);
 			if (foreign && foreign[1] !== own && !allowed.includes(foreign[2] ?? "")) {
 				report(file, `imports "${specifier}"; plugins may only use another plugin's ./contracts`);
 			}
-			if (/^@kilo-desktop\/(?:web|desktop)(?:\/|$)/.test(specifier)) {
+			if (/^@semafour\/(?:web|desktop)(?:\/|$)/.test(specifier)) {
 				report(file, `imports the app ("${specifier}")`);
 			}
 		}

@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { ChevronDownIcon } from "lucide-react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 /*
  * Composer glass surfaces (see composer.css). The transparent `border` keeps

@@ -10,12 +10,8 @@ import {
 	type LucideIcon,
 } from "lucide-react";
 
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -24,11 +20,11 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { TableCell, TableRow } from "@kilo-desktop/ui/components/table";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { TableCell, TableRow } from "@semafour/ui/components/table";
+import { toast } from "@semafour/ui/components/sonner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type {
 	LocalInferenceHardwareProfile,

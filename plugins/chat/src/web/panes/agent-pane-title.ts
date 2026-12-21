@@ -1,6 +1,6 @@
-import type { DomainObjectState, PluginSdk } from "@kilo-desktop/kernel";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import type { Pane, PaneTitleSource } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectState, PluginSdk } from "@semafour/kernel";
+import { Chats } from "@semafour/plugin-core/contracts";
+import type { Pane, PaneTitleSource } from "@semafour/plugin-work-sessions/contracts";
 
 import { paneChatId } from "../../contracts";
 

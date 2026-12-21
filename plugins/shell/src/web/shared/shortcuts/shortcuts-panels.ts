@@ -1,5 +1,5 @@
-import type { Contribution } from "@kilo-desktop/kernel";
-import { useExtensions, useKernel } from "@kilo-desktop/kernel/web";
+import type { Contribution } from "@semafour/kernel";
+import { useExtensions, useKernel } from "@semafour/kernel/web";
 
 import { ShortcutsPanel, type ShortcutsListRow } from "../../../contracts";
 

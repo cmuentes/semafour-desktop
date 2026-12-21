@@ -1,18 +1,18 @@
 import { useRef, useState } from "react";
 import { ArrowRightIcon, CircleCheckIcon, InfoIcon } from "lucide-react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Input } from "@kilo-desktop/ui/components/input";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { Input } from "@semafour/ui/components/input";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { SUMMARY_CARD_FILL } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/select";
+import { SUMMARY_CARD_FILL } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { evaluatePermissionTrace, type ConfigExplorerModel } from "../model/precedence";
 import {

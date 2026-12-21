@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { ComposerShelf, ComposerShelfToggle } from "../thread/composer-shelf";
 import { TaskList } from "./task-list";

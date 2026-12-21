@@ -37,7 +37,7 @@ describe("track object publication", () => {
 		const workingDirectory = await mkdtemp(path.join(tmpdir(), "track-publication-test-"));
 		const artifactDirectory = path.join(workingDirectory, "make", "deb", "linux", "x64");
 		await mkdir(artifactDirectory, { recursive: true });
-		const artifact = path.join(artifactDirectory, "kilo-desktop_1.2.3_amd64.deb");
+		const artifact = path.join(artifactDirectory, "semafour_1.2.3_amd64.deb");
 		const notesFile = path.join(workingDirectory, "1.2.3.json");
 		await writeFile(artifact, "artifact");
 		await writeFile(notesFile, '{"schemaVersion":1}\n');
@@ -74,10 +74,10 @@ describe("track object publication", () => {
 		);
 
 		expect(copies.map(({ key }) => key)).toEqual([
-			"kilo-desktop/latest/release-notes/1.2.3.json",
-			"kilo-desktop/latest/latest/linux/x64/kilo-desktop.deb",
-			"kilo-desktop/latest/release-notes/latest.json",
-			"kilo-desktop/latest/latest.json",
+			"semafour/latest/release-notes/1.2.3.json",
+			"semafour/latest/latest/linux/x64/semafour.deb",
+			"semafour/latest/release-notes/latest.json",
+			"semafour/latest/latest.json",
 		]);
 		expect(copies[0]).toMatchObject({
 			cacheControl: "public,max-age=31536000,immutable",
@@ -90,17 +90,16 @@ describe("track object publication", () => {
 			schemaVersion: 1,
 			track: "stable",
 			version: "1.2.3",
-			releaseNotesUrl:
-				"https://downloads.example.test/kilo-desktop/latest/release-notes/1.2.3.json",
+			releaseNotesUrl: "https://downloads.example.test/semafour/latest/release-notes/1.2.3.json",
 			downloads: [
 				{
 					arch: "x64",
-					fileName: "kilo-desktop.deb",
+					fileName: "semafour.deb",
 					platform: "linux",
 					sha256: "c7c5c1d70c5dec4416ab6158afd0b223ef40c29b1dc1f97ed9428b94d4cadb1c",
 					size: 8,
 					type: "deb",
-					url: "https://downloads.example.test/kilo-desktop/latest/linux/x64/kilo-desktop_1.2.3_amd64.deb",
+					url: "https://downloads.example.test/semafour/latest/linux/x64/semafour_1.2.3_amd64.deb",
 				},
 			],
 		});
@@ -114,8 +113,8 @@ describe("track object publication", () => {
 		const debDirectory = path.join(workingDirectory, "make", "deb", "x64");
 		await mkdir(rpmDirectory, { recursive: true });
 		await mkdir(debDirectory, { recursive: true });
-		const artifact = path.join(rpmDirectory, "kilo-desktop-1.2.3-1.x86_64.rpm");
-		const deb = path.join(debDirectory, "kilo-desktop_1.2.3_amd64.deb");
+		const artifact = path.join(rpmDirectory, "semafour-1.2.3-1.x86_64.rpm");
+		const deb = path.join(debDirectory, "semafour_1.2.3_amd64.deb");
 		const notesFile = path.join(workingDirectory, "1.2.3.json");
 		await writeFile(artifact, "artifact");
 		await writeFile(deb, "artifact");
@@ -139,7 +138,7 @@ describe("track object publication", () => {
 		expect(copy).toHaveBeenCalledWith(
 			artifact,
 			"desktop-releases",
-			"kilo-desktop/latest/latest/linux/x64/kilo-desktop.rpm",
+			"semafour/latest/latest/linux/x64/semafour.rpm",
 			"public,max-age=60,must-revalidate",
 			"application/x-rpm",
 		);
@@ -149,8 +148,8 @@ describe("track object publication", () => {
 				platform: "linux",
 				arch: "x64",
 				type: "rpm",
-				fileName: "kilo-desktop.rpm",
-				url: "https://downloads.example.test/kilo-desktop/latest/linux/x64/kilo-desktop-1.2.3-1.x86_64.rpm",
+				fileName: "semafour.rpm",
+				url: "https://downloads.example.test/semafour/latest/linux/x64/semafour-1.2.3-1.x86_64.rpm",
 			}),
 		]);
 		expect(preRpmManifestSchema.safeParse(manifest).success).toBe(true);
@@ -158,7 +157,7 @@ describe("track object publication", () => {
 
 	it("publishes a release that has only additional downloads", async () => {
 		const workingDirectory = await mkdtemp(path.join(tmpdir(), "track-publication-test-"));
-		const artifact = path.join(workingDirectory, "rpm", "x64", "kilo-desktop-1.2.3-1.x86_64.rpm");
+		const artifact = path.join(workingDirectory, "rpm", "x64", "semafour-1.2.3-1.x86_64.rpm");
 		await mkdir(path.dirname(artifact), { recursive: true });
 		await writeFile(artifact, "artifact");
 		const notesFile = path.join(workingDirectory, "1.2.3.json");
@@ -210,13 +209,13 @@ describe("track object publication", () => {
 it("removes only stale managed SBOMs after a narrower release, without any new scan results", async () => {
 	const version = "1.2.3-preview-261202-12000";
 	const firstPage = [
-		{ id: 1, name: `kilo-desktop_${version}_win32-arm64.sbom.spdx.json` },
-		{ id: 2, name: `kilo-desktop_${version}_win32-x64.sbom.cyclonedx.json` },
-		{ id: 3, name: "kilo-desktop_1.2.2_linux-x64.sbom.spdx.json" },
-		{ id: 4, name: `kilo-desktop_${version}_linux-x64.sbom.txt` },
+		{ id: 1, name: `semafour_${version}_win32-arm64.sbom.spdx.json` },
+		{ id: 2, name: `semafour_${version}_win32-x64.sbom.cyclonedx.json` },
+		{ id: 3, name: "semafour_1.2.2_linux-x64.sbom.spdx.json" },
+		{ id: 4, name: `semafour_${version}_linux-x64.sbom.txt` },
 		...Array.from({ length: 96 }, (_, i) => ({ id: 1000 + i, name: `other-asset-${i}` })),
 	];
-	const secondPage = [{ id: 5, name: `kilo-desktop_${version}_linux-arm64.sbom.spdx.json` }];
+	const secondPage = [{ id: 5, name: `semafour_${version}_linux-arm64.sbom.spdx.json` }];
 	const calls: string[] = [];
 	vi.stubGlobal("fetch", async (url: string, options: RequestInit) => {
 		const { pathname, search } = new URL(url);
@@ -291,7 +290,7 @@ describe("draft release upsert", () => {
 
 	const draft = {
 		tag: "v1.2.3",
-		name: "Kilo Desktop v1.2.3",
+		name: "Semafour v1.2.3",
 		body: "notes",
 		sha: "abc123",
 		prerelease: false,
@@ -316,7 +315,7 @@ describe("draft release upsert", () => {
 				body: {
 					tag_name: "v1.2.3",
 					target_commitish: "abc123",
-					name: "Kilo Desktop v1.2.3",
+					name: "Semafour v1.2.3",
 					body: "notes",
 					draft: true,
 					prerelease: false,

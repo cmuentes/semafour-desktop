@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ShieldAlertIcon } from "lucide-react";
 
 import type { McpConfigPreview } from "./mcp-config-preview";
-import { Alert, AlertTitle } from "@kilo-desktop/ui/components/alert";
+import { Alert, AlertTitle } from "@semafour/ui/components/alert";
 
 const CODE_CLASS =
 	"bg-muted/50 text-foreground block min-w-0 rounded-md border px-2 py-1.5 font-mono text-xs whitespace-pre-wrap [overflow-wrap:anywhere]";

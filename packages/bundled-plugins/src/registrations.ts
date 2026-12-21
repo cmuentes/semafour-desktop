@@ -3,7 +3,7 @@ import {
 	type PluginDefinitions,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 /** A bundled plugin's process-agnostic parts: its manifest and contracts definitions. */
 export interface BundledPlugin {

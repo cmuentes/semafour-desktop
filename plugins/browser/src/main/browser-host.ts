@@ -1,4 +1,4 @@
-import type { HostBrowser, HostBrowserController, HostBrowserState } from "@kilo-desktop/kernel";
+import type { HostBrowser, HostBrowserController, HostBrowserState } from "@semafour/kernel";
 
 /**
  * The desktop host's embedded browser (`mainHost(sdk).browser`, granted by

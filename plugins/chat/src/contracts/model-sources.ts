@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
 
 /** Where a model source's server is, as the model picker shows it. */
 export type ModelSourceStatus =

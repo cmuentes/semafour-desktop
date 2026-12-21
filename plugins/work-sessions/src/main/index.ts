@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 
 import parcelWatcher from "@parcel/watcher";
 
-import { mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type PluginSdk } from "@semafour/kernel";
 
 import { createWorkSessionsMainEntry } from "./entry";
 

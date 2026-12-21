@@ -4,7 +4,7 @@ import {
 	type AppMenuNode,
 	type DomainObjectAccess,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { MenuItem, type AppMenuName } from "../../contracts";
 

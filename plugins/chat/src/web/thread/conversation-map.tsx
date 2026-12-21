@@ -9,9 +9,9 @@ import {
 	type PointerEvent,
 } from "react";
 
-import { TOOLTIP_DELAY_MS, Tooltip, TooltipContent } from "@kilo-desktop/ui/components/tooltip";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { TOOLTIP_DELAY_MS, Tooltip, TooltipContent } from "@semafour/ui/components/tooltip";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { clamp } from "../usage/range";
 

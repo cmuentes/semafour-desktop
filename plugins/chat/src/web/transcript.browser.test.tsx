@@ -2,9 +2,9 @@ import { act } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelKeybindings, type PluginEntry } from "@kilo-desktop/kernel";
-import type { ModelsState } from "@kilo-desktop/plugin-core/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelKeybindings, type PluginEntry } from "@semafour/kernel";
+import type { ModelsState } from "@semafour/plugin-core/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	chatPaneObject,
@@ -609,7 +609,7 @@ const KILO_AUTO_ONLY: Partial<ModelsState> = {
 };
 
 describe("a Kilo Gateway model refused while signed out", () => {
-	it("offers to connect", async () => {
+	it("does not offer to connect a Kilo account", async () => {
 		const server = new FakeKiloServer();
 		const prompt = userMessage("ses_a", "msg_1", QUESTION);
 		const failed = assistantMessage("ses_a", "msg_2", "msg_1", []);
@@ -631,7 +631,7 @@ describe("a Kilo Gateway model refused while signed out", () => {
 				},
 			],
 		});
-		const host = await renderChat({
+		await renderChat({
 			server,
 			pane: agentPane({ object: chatPaneObject("ses_a") }),
 			chats: [chatSummary("ses_a")],
@@ -639,12 +639,10 @@ describe("a Kilo Gateway model refused while signed out", () => {
 			models: KILO_AUTO_ONLY,
 		});
 
-		await page.getByTestId("kilo-message-error-signin").click();
-
-		await vi.waitFor(() => expect(host.signIn).toHaveBeenCalled());
+		await expect.element(page.getByTestId("kilo-message-error-signin")).not.toBeInTheDocument();
 	});
 
-	it("says so, and offers to connect, when the turn failed before any reply", async () => {
+	it("says the account was signed out when the turn failed before any reply", async () => {
 		// Started with a refused sign-in, Kilo can't list its models, so it refuses the turn
 		// before replying: the chat's error is all there is.
 		const server = new FakeKiloServer();
@@ -673,8 +671,7 @@ describe("a Kilo Gateway model refused while signed out", () => {
 
 		const card = page.getByTestId("chat-message-error");
 		await expect.element(card.getByText("You've been signed out of Kilo")).toBeVisible();
-		await card.getByTestId("kilo-message-error-signin").click();
-
-		await vi.waitFor(() => expect(host.signIn).toHaveBeenCalled());
+		await expect.element(card.getByTestId("kilo-message-error-signin")).not.toBeInTheDocument();
+		expect(host.signIn).not.toHaveBeenCalled();
 	});
 });

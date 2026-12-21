@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { Contribution, KernelLogger } from "@kilo-desktop/kernel";
+import type { Contribution, KernelLogger } from "@semafour/kernel";
 
 import { toolWireName, type Tool, type ToolImplementation } from "../../../contracts";
 

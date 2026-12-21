@@ -10,13 +10,13 @@ import {
 	presetNameTaken,
 	type ReadingPreset,
 	type ReadingPresetsState,
-} from "@kilo-desktop/ui/lib/reading/presets";
+} from "@semafour/ui/lib/reading/presets";
 import {
 	DEFAULT_READING_SETTINGS,
 	normalizeReadingSettings,
 	type ReadingSettings,
 	type ReadingSettingsPatch,
-} from "@kilo-desktop/ui/lib/reading/settings";
+} from "@semafour/ui/lib/reading/settings";
 
 import { ReadingControl } from "./reading-control";
 import type { ReadingPresetsControl } from "./reading-presets";

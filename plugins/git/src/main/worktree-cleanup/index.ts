@@ -9,14 +9,14 @@ import {
 	type DomainObjectHandle,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Chats, KiloServer } from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel";
+import { Chats, KiloServer } from "@semafour/plugin-core/contracts";
 import {
 	SESSION_CLEANUP_FLAG,
 	WorkSessions,
 	Workspaces,
 	type VcsImplementation,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	DEFAULT_WORKTREE_CLEANUP_STATE,

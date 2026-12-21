@@ -1,10 +1,10 @@
-import { KernelTelemetry, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelTelemetry, type PluginSdk } from "@semafour/kernel";
 import type {
 	AgeBucket,
 	CountBucket,
 	DurationBucket,
 	LengthBucket,
-} from "@kilo-desktop/ui/lib/reading/buckets";
+} from "@semafour/ui/lib/reading/buckets";
 
 import type { FocusEntrySource, FocusExitReason } from "./chat-focus";
 

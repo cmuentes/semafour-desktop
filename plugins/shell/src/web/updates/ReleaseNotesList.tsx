@@ -1,6 +1,6 @@
-import type { ReleaseNotes } from "@kilo-desktop/kernel";
-import { MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import type { ReleaseNotes } from "@semafour/kernel";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	extractHighlightItems,

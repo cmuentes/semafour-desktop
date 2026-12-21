@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method, type PluginDefinitions } from "@kilo-desktop/kernel";
+import { defineDomainObject, method, type PluginDefinitions } from "@semafour/kernel";
 
 import { cancelInputSchema, cancelResultSchema, jobProgressEventSchema } from "./common";
 import {
@@ -147,9 +147,9 @@ export const ENVIRONMENTS_TELEMETRY_EVENTS = {
  * Its `kilo.shell/deep-link` contribution: a web page's package install link,
  * opened on the settings page with the action as `packageAction`. Either one
  * package, optionally pinned by `version`:
- * `kilo-desktop://packages/install?package=<name>[&version=<version>][&channel=…]`
+ * `semafour://packages/install?package=<name>[&version=<version>][&channel=…]`
  * or a list whose entries each may be pinned, with no `version` parameter:
- * `kilo-desktop://packages/install?package=<name>[=<version>][,<name>[=<version>]…][&channel=…]`
+ * `semafour://packages/install?package=<name>[=<version>][,<name>[=<version>]…][&channel=…]`
  */
 export const PACKAGE_INSTALL_DEEP_LINK = {
 	id: "package-install",
@@ -250,7 +250,7 @@ export type EnsureEnvironmentResult = z.output<typeof ensureEnvironmentResultSch
 
 /**
  * Plugin-owned conda environments (outside the person's own, in
- * `~/.kilo-desktop/conda`), e.g. the local model server's runtime.
+ * `~/.semafour/conda`), e.g. the local model server's runtime.
  * `ensureEnvironment` creates or reuses one by name and package pin; it
  * works whatever the `environments-feature` flag says and starts the bridge
  * only when an environment must be created.

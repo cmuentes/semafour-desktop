@@ -225,7 +225,7 @@ describe("KiloToolEndpoint", () => {
 		expect(response.headers.get("www-authenticate")).toBe("Bearer");
 	});
 
-	it.each(["https://evil.example", "kilo-desktop://app"])(
+	it.each(["https://evil.example", "semafour://app"])(
 		"rejects browser requests from %s even with the right token",
 		async (origin) => {
 			const connection = await startEndpoint(createCatalog().catalog);

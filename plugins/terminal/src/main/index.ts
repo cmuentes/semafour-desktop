@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { mainHost } from "@kilo-desktop/kernel";
+import { mainHost } from "@semafour/kernel";
 
 import { createTerminalMainEntry } from "./entry";
 import { NodePtyAdapter } from "./sessions/NodePtyAdapter";

@@ -6,8 +6,8 @@ import path, { basename, isAbsolute, relative, resolve, sep } from "node:path";
 import { execa, type ExecaError } from "execa";
 import pLimit from "p-limit";
 
-import { KernelError, type KernelLogger } from "@kilo-desktop/kernel";
-import type { GitPatchFile } from "@kilo-desktop/git-client";
+import { KernelError, type KernelLogger } from "@semafour/kernel";
+import type { GitPatchFile } from "@semafour/git-client";
 import {
 	GitErrorCode,
 	GitFileTooLargeError,
@@ -16,7 +16,7 @@ import {
 	UnsupportedGitVersionError,
 	isGitError,
 	isMaxBufferExceededError,
-} from "@kilo-desktop/git-client";
+} from "@semafour/git-client";
 import type { DiffMode } from "../../contracts/changes";
 import { githubRepositoryUrl } from "../../contracts/github-remote";
 import type {
@@ -27,7 +27,7 @@ import type {
 	GitWorktreeEntry,
 	GitWorktreeResult,
 } from "../../contracts/models";
-import type { IBranch, RepositoryType, WorktreeEntry } from "@kilo-desktop/git-client";
+import type { IBranch, RepositoryType, WorktreeEntry } from "@semafour/git-client";
 import {
 	findDefaultBranch,
 	resolveCommittedDiffBase,
@@ -1256,7 +1256,7 @@ export class GitService {
 		body: string;
 	}): Promise<GitPullRequest> {
 		await this.#assertWithinWorkspaceFolders(input.workingDirectory);
-		const bodyFile = path.join(tmpdir(), `kilo-desktop-pr-${randomUUID()}.md`);
+		const bodyFile = path.join(tmpdir(), `semafour-pr-${randomUUID()}.md`);
 		try {
 			const identity = await this.#githubRepositoryIdentity(input.workingDirectory);
 			// From a fork, gh needs `owner:branch` to find the pushed head.

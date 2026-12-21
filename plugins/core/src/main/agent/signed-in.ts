@@ -1,4 +1,4 @@
-import type { DomainObjectAccess } from "@kilo-desktop/kernel";
+import type { DomainObjectAccess } from "@semafour/kernel";
 
 import { KiloAccount } from "../../contracts";
 

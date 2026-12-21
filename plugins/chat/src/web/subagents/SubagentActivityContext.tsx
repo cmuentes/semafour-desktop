@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { useStableCallback, useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
+import { toast } from "@semafour/ui/components/sonner";
+import { useStableCallback, useStableValue } from "@semafour/ui/hooks/use-stable";
 
 import { usePendingInteractions } from "../interactions/PendingInteractionsContext";
 import { useChatConnection } from "../runtime/chat-connection";

@@ -10,24 +10,24 @@ import {
 	serializeChord,
 	type KeybindingCommand,
 	type KeyboardPlatform,
-} from "@kilo-desktop/kernel";
-import { useKernel } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/kernel";
+import { useKernel } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	SettingsPageHeader,
 	SettingsSection,
 	useSettingsTarget,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { SHORTCUT_CHIP, ShortcutLabels } from "@kilo-desktop/ui/components/shortcut-chip";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/settings-page-header";
+import { SHORTCUT_CHIP, ShortcutLabels } from "@semafour/ui/components/shortcut-chip";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { groupShortcutCommands } from "../shared/shortcuts/shortcut-groups";
 import { shortcutSettingKey } from "./shortcut-settings";

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { locateQuote } from "@kilo-desktop/ui/lib/reading/text-anchor";
+import { locateQuote } from "@semafour/ui/lib/reading/text-anchor";
 
 import type { RevealRequests } from "./reveal-requests";
 import { parseTextAnchor, replySurfaces } from "./saved-anchor";

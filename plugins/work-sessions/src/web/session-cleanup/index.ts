@@ -1,7 +1,7 @@
 import { BrushCleaningIcon } from "lucide-react";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 
 import { CleanupSection } from "../../contracts";
 import { CleanupSettings } from "./CleanupSettings";

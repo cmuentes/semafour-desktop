@@ -7,8 +7,8 @@ import { parse } from "jsonc-parser";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import type { PluginSdk } from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
 
 import { Chats, defineTool, ExternalApps, Tool, type ToolCallContext } from "../../../contracts";
 import {
@@ -126,7 +126,7 @@ describe("the agent tool gateway", () => {
 		const chats = new FakeKiloChats();
 		chats.chats = [
 			desktopChat("ses_a", {
-				metadata: { "kilo-desktop": { workspaceId: "w1", workSessionId: "wses_1" } },
+				metadata: { semafour: { workspaceId: "w1", workSessionId: "wses_1" } },
 			}),
 		];
 		const { server, kernel } = await boot([tools.registration], { chats });
@@ -164,7 +164,7 @@ describe("the agent tool gateway", () => {
 		const chats = new FakeKiloChats();
 		chats.chats = [
 			desktopChat("ses_a", {
-				metadata: { "kilo-desktop": { workspaceId: "w1", workSessionId: "wses_1" } },
+				metadata: { semafour: { workspaceId: "w1", workSessionId: "wses_1" } },
 			}),
 		];
 		const { server, kernel } = await boot([tools.registration], { chats });

@@ -16,7 +16,7 @@ describe("withPromptOptions", () => {
 			session: { promptAsync, prompt: vi.fn() },
 		} as unknown as KiloClient;
 		const wrapped = withPromptOptions(client, {
-			getModel: () => ({ providerID: "kilo-desktop-model-server", modelID: "qwen-3" }),
+			getModel: () => ({ providerID: "semafour-model-server", modelID: "qwen-3" }),
 			prepareModel,
 		});
 
@@ -27,7 +27,7 @@ describe("withPromptOptions", () => {
 		await Promise.resolve();
 
 		expect(prepareModel).toHaveBeenCalledWith({
-			providerID: "kilo-desktop-model-server",
+			providerID: "semafour-model-server",
 			modelID: "qwen-3",
 		});
 		expect(promptAsync).not.toHaveBeenCalled();

@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import { useExtensions } from "@kilo-desktop/kernel/web";
-import { ComposerAction, type ComposerContext } from "@kilo-desktop/plugin-chat/contracts";
+import { KernelError } from "@semafour/kernel";
+import { useExtensions } from "@semafour/kernel/web";
+import { ComposerAction, type ComposerContext } from "@semafour/plugin-chat/contracts";
 
 import type { GitRepositoryType } from "../../contracts";
 import { bootGitHost, type GitHost } from "../../test/git-host";

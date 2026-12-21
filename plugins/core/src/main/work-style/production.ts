@@ -1,6 +1,6 @@
 import { createKiloClient, type KiloClientConfig } from "@kilocode/sdk/v2/client";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 import type { ServerConnection } from "../../contracts";
 import type { KiloWorkStyleClient, WorkStyleOptions } from "./index";

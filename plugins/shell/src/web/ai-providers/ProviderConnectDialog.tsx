@@ -16,17 +16,17 @@ import type {
 	AiProviderAuthMethod,
 	AiProviderAuthPrompt,
 	AiProviderOAuthAuthorization,
-} from "@kilo-desktop/plugin-core/contracts";
-import { Alert, AlertAction, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/plugin-core/contracts";
+import { Alert, AlertAction, AlertTitle } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { Field, FieldError, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
+} from "@semafour/ui/components/dialog";
+import { Field, FieldError, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
 import {
 	Item,
 	ItemActions,
@@ -34,17 +34,17 @@ import {
 	ItemGroup,
 	ItemMedia,
 	ItemTitle,
-} from "@kilo-desktop/ui/components/item";
-import { ProviderIcon } from "@kilo-desktop/ui/components/provider-icon";
+} from "@semafour/ui/components/item";
+import { ProviderIcon } from "@semafour/ui/components/provider-icon";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Textarea } from "@kilo-desktop/ui/components/textarea";
+} from "@semafour/ui/components/select";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Textarea } from "@semafour/ui/components/textarea";
 
 import { ApiKeyField } from "./ApiKeyField";
 import {

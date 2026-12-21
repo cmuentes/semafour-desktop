@@ -12,7 +12,7 @@ import {
 	type DaemonContext,
 	type DomainObjectContext,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	CORE_PLUGIN_ID,

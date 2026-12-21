@@ -1,4 +1,4 @@
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import {
 	modelCatalogSchema,

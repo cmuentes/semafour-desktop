@@ -1,4 +1,4 @@
-import type { WorkSession, Workspace } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { WorkSession, Workspace } from "@semafour/plugin-work-sessions/contracts";
 
 import type { PullRequestSnapshot } from "../../contracts";
 

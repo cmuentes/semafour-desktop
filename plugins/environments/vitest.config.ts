@@ -78,7 +78,7 @@ export default defineConfig({
 						"@tanstack/react-query",
 						"@testing-library/react",
 						// Base UI primitives + icons reached through
-						// @kilo-desktop/ui. Pre-bundle them so Vite does not
+						// @semafour/ui. Pre-bundle them so Vite does not
 						// discover them mid-run, re-optimize, and reload the page — that
 						// reload serves `use-sync-external-store` un-prebundled and every
 						// browser test in this project dies on its CJS named exports.

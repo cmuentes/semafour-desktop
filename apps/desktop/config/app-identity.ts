@@ -1,8 +1,8 @@
 import type { ReleaseTrack } from "./release.js";
 
-const BASE_BUNDLE_ID = "ai.kilo.desktop";
-const BASE_EXECUTABLE_NAME = "kilo-desktop";
-const BASE_SQUIRREL_NAME = "KiloDesktop";
+const BASE_BUNDLE_ID = "app.semafour";
+const BASE_EXECUTABLE_NAME = "semafour";
+const BASE_SQUIRREL_NAME = "Semafour";
 
 export type AppEnvironment = "development" | ReleaseTrack;
 
@@ -28,25 +28,25 @@ export function getAppCopyright(buildTime: Date): string {
 }
 
 export function getDmgVolumeTitle(track: ReleaseTrack): string {
-	return track === "preview" ? "Kilo Preview" : "Kilo";
+	return track === "preview" ? "Semafour Preview" : "Semafour";
 }
 
 // Preview is the same app as Stable on another update track, so it shares the
 // product name: an update or a downloaded Preview replaces the one macOS bundle
 // instead of adding a second with the same bundle ID.
 const PRODUCT_NAMES = {
-	development: "Kilo Dev",
-	preview: "Kilo",
-	stable: "Kilo",
+	development: "Semafour Dev",
+	preview: "Semafour",
+	stable: "Semafour",
 } as const satisfies Readonly<Record<AppEnvironment, string>>;
 
 // Preview and Stable share a profile so workspaces and preferences follow a
 // track switch. Data in an earlier Preview-only profile is adopted on first
 // launch when it was used last, never merged (PreviewProfileAdoption).
 const USER_DATA_NAMES = {
-	development: "Kilo Desktop Dev",
-	preview: "Kilo Desktop",
-	stable: "Kilo Desktop",
+	development: "Semafour Dev",
+	preview: "Semafour",
+	stable: "Semafour",
 } as const satisfies Readonly<Record<AppEnvironment, string>>;
 
 // The built installer carries version and arch like the DMG does; the

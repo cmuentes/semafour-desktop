@@ -7,9 +7,9 @@ import {
 } from "@tanstack/react-query";
 import type { ComponentType } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { Repository } from "../../contracts";
 

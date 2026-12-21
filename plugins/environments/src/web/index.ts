@@ -1,6 +1,6 @@
-import { definePlugin } from "@kilo-desktop/kernel";
-import { PermissionRenderer, ToolRenderer } from "@kilo-desktop/plugin-chat/contracts";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { PermissionRenderer, ToolRenderer } from "@semafour/plugin-chat/contracts";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 
 import {
 	ENVIRONMENTS_SETTINGS_SECTION,

@@ -1,6 +1,6 @@
 import { createContext, useContext, useLayoutEffect } from "react";
 
-import type { Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { Pane } from "@semafour/plugin-work-sessions/contracts";
 
 /** Asks the person whether a pane may close; true closes it. */
 export type CloseGuard = () => Promise<boolean>;

@@ -1,4 +1,4 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 import { SettingsSection } from "../../contracts";
 import { ExternalAiAppsNavIcon } from "./ExternalAiAppsNavIcon";

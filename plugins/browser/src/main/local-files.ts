@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import type { LocalFileAuthorizer } from "./browser-host.js";
 

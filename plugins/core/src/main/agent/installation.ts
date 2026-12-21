@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import type { KiloInstallation } from "./KiloServerManager.js";
 import { getKiloCliArtifact } from "./cli-distribution/artifacts.js";
@@ -39,7 +39,7 @@ export function resolveKiloInstallation(
 	if (!binDirectory) {
 		throw new KernelError(
 			"UNAVAILABLE",
-			`Bundled Kilo CLI is missing from the configured resource roots. Run pnpm --filter @kilo-desktop/plugin-core run fetch-cli.`,
+			`Bundled Semafour CLI is missing from the configured resource roots. Run pnpm --filter @semafour/plugin-core run fetch-cli.`,
 		);
 	}
 	return {

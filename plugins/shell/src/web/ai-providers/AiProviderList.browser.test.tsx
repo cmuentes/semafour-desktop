@@ -9,9 +9,9 @@ import {
 	KernelOs,
 	type DomainObjectProvider,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+} from "@semafour/kernel";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	CORE_DEFINITIONS,
 	Models,
@@ -19,7 +19,7 @@ import {
 	type AiProviderOAuthAuthorization,
 	type CustomAiProvider,
 	type ModelsState,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import shellManifest from "../../../plugin.json";
 import { SettingsSection, SHELL_DEFINITIONS } from "../../contracts";

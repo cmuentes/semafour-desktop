@@ -1,7 +1,7 @@
 import { CircleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
 
 export function gitUnavailable(): never {
 	throw new Error("Git isn't available.");

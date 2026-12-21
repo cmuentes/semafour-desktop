@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { toast } from "@semafour/ui/components/sonner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	HTML_RENDER_DOCUMENT_PATH,
@@ -52,7 +52,7 @@ function rememberHeight(key: string, height: number) {
  * origin, so the frame falls back to a sandboxed blob: URL.
  */
 function htmlRenderShellSrc(location: Pick<Location, "protocol">): string | undefined {
-	if (!location.protocol.startsWith("kilo-desktop")) return undefined;
+	if (!location.protocol.startsWith("semafour")) return undefined;
 	return `${location.protocol}//${MCP_APP_HOST}${HTML_RENDER_DOCUMENT_PATH}`;
 }
 
@@ -126,7 +126,7 @@ export interface HtmlRenderFrameProps {
 	readonly className?: string | undefined;
 	/**
 	 * Overrides the isolated shell URL normally derived from `window.location`
-	 * on the `kilo-desktop*` custom scheme. Exposed for tests that exercise the
+	 * on the `semafour*` custom scheme. Exposed for tests that exercise the
 	 * shell handshake outside Electron.
 	 */
 	readonly shellSrc?: string | undefined;

@@ -3,12 +3,12 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 import {
 	GitNoCommonAncestorError,
 	GitPatchTooLargeError,
 	type GitPatchFile,
-} from "@kilo-desktop/git-client";
+} from "@semafour/git-client";
 
 import { DIFF_BASE_REF_HEADER, type DiffMode } from "../../contracts";
 import { createGitProtocolHandler, type GitProtocolService } from "./git-protocol";
@@ -56,8 +56,8 @@ function requestFor(url: string, origin?: string): Request {
 	return new Request(url, origin ? { headers: { Origin: origin } } : undefined);
 }
 
-const DESKTOP_ORIGIN = "kilo-desktop://app";
-const allowedOrigins = () => [DESKTOP_ORIGIN, "kilo-desktop-dev://app"];
+const DESKTOP_ORIGIN = "semafour://app";
+const allowedOrigins = () => [DESKTOP_ORIGIN, "semafour-dev://app"];
 
 describe("createGitProtocolHandler", () => {
 	it("rejects a non-endpoint URL with 404", async () => {
@@ -296,9 +296,9 @@ describe("createGitProtocolHandler", () => {
 			allowedOrigins,
 		});
 		const response = await handler(
-			requestFor("kilo-git://diff/patch?cwd=/repo", "kilo-desktop-dev://app"),
+			requestFor("kilo-git://diff/patch?cwd=/repo", "semafour-dev://app"),
 		);
-		expect(response.headers.get("Access-Control-Allow-Origin")).toBe("kilo-desktop-dev://app");
+		expect(response.headers.get("Access-Control-Allow-Origin")).toBe("semafour-dev://app");
 	});
 
 	it("reads the allowlist per request and echoes only what it holds", async () => {
@@ -310,7 +310,7 @@ describe("createGitProtocolHandler", () => {
 		});
 
 		const devResponse = await handler(
-			requestFor("kilo-git://diff/patch?cwd=/repo", "kilo-desktop-dev://app"),
+			requestFor("kilo-git://diff/patch?cwd=/repo", "semafour-dev://app"),
 		);
 		expect(devResponse.headers.get("Access-Control-Allow-Origin")).toBeNull();
 

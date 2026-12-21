@@ -1,6 +1,6 @@
 import { Unzip, UnzipInflate, UnzipPassThrough } from "fflate";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { pluginRelativePath } from "./plugin-relative-path.js";
 

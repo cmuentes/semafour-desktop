@@ -1,11 +1,11 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 
-import { Switch } from "@kilo-desktop/ui/components/switch";
+import { Switch } from "@semafour/ui/components/switch";
 import {
 	READING_BACKGROUND_OPTIONS,
 	resolveReadingBackground,
-} from "@kilo-desktop/ui/lib/reading/reading-theme";
+} from "@semafour/ui/lib/reading/reading-theme";
 import {
 	COLUMN_WIDTHS,
 	COLUMN_WIDTH_LABELS,
@@ -16,10 +16,10 @@ import {
 	type LineSpacing,
 	type ReadingSettings,
 	type ReadingSettingsPatch,
-} from "@kilo-desktop/ui/lib/reading/settings";
-import { FOCUS_BASE_SIZE, READING_SERIF_FONT } from "@kilo-desktop/ui/lib/reading/typography";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import type { ResolvedColorScheme } from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/lib/reading/settings";
+import { FOCUS_BASE_SIZE, READING_SERIF_FONT } from "@semafour/ui/lib/reading/typography";
+import { cn } from "@semafour/ui/lib/utils";
+import type { ResolvedColorScheme } from "@semafour/ui/themes/theme-tokens";
 
 import "./reading.css";
 import { useFocusLayer, useFocusPortalContainer } from "./focus-context";

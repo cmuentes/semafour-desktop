@@ -1,7 +1,7 @@
 import { ChevronDownIcon, CloudIcon, GitBranchIcon } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Command,
 	CommandEmpty,
@@ -9,10 +9,10 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@kilo-desktop/ui/components/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { pickerMenuWidth } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
+import { pickerMenuWidth } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	branchDisplayName,

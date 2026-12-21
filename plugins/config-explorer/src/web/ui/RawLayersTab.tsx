@@ -1,11 +1,11 @@
 import { FolderOpenIcon, InfoIcon, TriangleAlertIcon } from "lucide-react";
 
-import type { LiveConfigLayer } from "@kilo-desktop/plugin-core/contracts";
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { CopyButton } from "@kilo-desktop/ui/components/copy-button";
-import { SUMMARY_CARD_FILL } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import type { LiveConfigLayer } from "@semafour/plugin-core/contracts";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { CopyButton } from "@semafour/ui/components/copy-button";
+import { SUMMARY_CARD_FILL } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { LayerId, LayerSummary } from "../model/precedence";
 import { LAYER_BADGE_CLASS, LAYER_STATUS_LABEL } from "./layer-styles";

@@ -6,14 +6,9 @@ import {
 	type DomainObjectContext,
 	type DomainObjectHandle,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import {
-	Chats,
-	Tool,
-	ToolApproval,
-	type PermissionRequest,
-} from "@kilo-desktop/plugin-core/contracts";
-import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { Chats, Tool, ToolApproval, type PermissionRequest } from "@semafour/plugin-core/contracts";
+import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	AUTO_APPROVE_TOOL_APPROVAL_ID,

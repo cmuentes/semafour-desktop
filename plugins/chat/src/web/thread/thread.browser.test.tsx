@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import type { AccountState } from "@kilo-desktop/plugin-core/contracts";
+import type { AccountState } from "@semafour/plugin-core/contracts";
 
 import { chatPaneObject, MEDIA_PANE_KIND, mediaPaneId } from "../../contracts";
 import { agentPane, chatSummary } from "../../test/chat-host";
@@ -534,7 +534,9 @@ describe("a turn Kilo couldn't run", () => {
 
 		await expect
 			.element(page.getByTestId("chat-message-error"))
-			.toHaveTextContent("No model is available. Connect a provider in Settings to send messages.");
+			.toHaveTextContent(
+				"No model is available. Start the Local Model Server or add a provider in Settings.",
+			);
 		await expect.element(page.getByTestId("kilo-turn-working")).not.toBeInTheDocument();
 		await expect.element(page.getByTestId("kilo-composer-send")).toBeVisible();
 		await expect.element(page.getByText("Fix the login form")).toBeVisible();
@@ -548,7 +550,9 @@ describe("a turn Kilo couldn't run", () => {
 
 		await expect
 			.element(page.getByTestId("chat-message-error"))
-			.toHaveTextContent("No model is available. Connect a provider in Settings to send messages.");
+			.toHaveTextContent(
+				"No model is available. Start the Local Model Server or add a provider in Settings.",
+			);
 	});
 
 	it("doesn't show an earlier turn's error on a chat reverted to its first message", async () => {

@@ -12,7 +12,7 @@ import { createElement, useMemo, useSyncExternalStore, type ComponentProps } fro
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import type { PluginEntry, PluginRegistration } from "@kilo-desktop/kernel";
+import type { PluginEntry, PluginRegistration } from "@semafour/kernel";
 
 import { renderInKernel } from "../../test/kernel-harness";
 import { MarkdownExtension, type MarkdownExtensionImplementation } from "../../contracts";

@@ -2,12 +2,12 @@ import { CircleAlertIcon, ListTodoIcon } from "lucide-react";
 import { useState, type FC } from "react";
 import { createPortal } from "react-dom";
 
-import type { PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Alert, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@kilo-desktop/ui/components/empty";
-import { FindScope } from "@kilo-desktop/ui/components/find-bar";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { blockIndexAt, readingBlocks } from "@kilo-desktop/ui/lib/reading/blocks";
+import type { PaneProps } from "@semafour/plugin-work-sessions/contracts";
+import { Alert, AlertTitle } from "@semafour/ui/components/alert";
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@semafour/ui/components/empty";
+import { FindScope } from "@semafour/ui/components/find-bar";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { blockIndexAt, readingBlocks } from "@semafour/ui/lib/reading/blocks";
 
 import {
 	paneChatId,

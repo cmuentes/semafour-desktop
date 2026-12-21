@@ -13,26 +13,26 @@ import {
 	type MotionValue,
 } from "motion/react";
 
-import { SHELL_LAYOUT_SNAP, SHELL_LAYOUT_SPRING } from "@kilo-desktop/ui/lib/shell-motion";
+import { SHELL_LAYOUT_SNAP, SHELL_LAYOUT_SPRING } from "@semafour/ui/lib/shell-motion";
 import {
 	clampSidebarWidth,
 	readStoredSidebarWidth,
 	SIDEBAR_WIDTH_MIN,
 	writeStoredSidebarWidth,
-} from "@kilo-desktop/ui/lib/sidebar-width";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Separator } from "@kilo-desktop/ui/components/separator";
+} from "@semafour/ui/lib/sidebar-width";
+import { cn } from "@semafour/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Input } from "@semafour/ui/components/input";
+import { Separator } from "@semafour/ui/components/separator";
 import {
 	Sheet,
 	SheetContent,
 	SheetDescription,
 	SheetHeader,
 	SheetTitle,
-} from "@kilo-desktop/ui/components/sheet";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/sheet";
+import { Skeleton } from "@semafour/ui/components/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 import { PanelLeftIcon, SearchIcon } from "lucide-react";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";

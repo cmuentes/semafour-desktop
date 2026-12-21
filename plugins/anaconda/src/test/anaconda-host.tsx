@@ -7,10 +7,10 @@
 import { expect, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { DomainObjectProvider, PluginEntry } from "@kilo-desktop/kernel";
-import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.json";
-import { LOCAL_INFERENCE_DEFINITIONS } from "@kilo-desktop/plugin-local-inference/contracts";
-import { renderShell, type ShellHost } from "@kilo-desktop/plugin-shell/testing";
+import type { DomainObjectProvider, PluginEntry } from "@semafour/kernel";
+import localInferenceManifest from "@semafour/plugin-local-inference/plugin.json";
+import { LOCAL_INFERENCE_DEFINITIONS } from "@semafour/plugin-local-inference/contracts";
+import { renderShell, type ShellHost } from "@semafour/plugin-shell/testing";
 
 import manifest from "../../plugin.json";
 import {

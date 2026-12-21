@@ -1,6 +1,6 @@
 # Releases, signing, and CI reference
 
-Reference material for packaging, publishing, and signing Kilo Desktop. See
+Reference material for packaging, publishing, and signing Semafour. See
 [CONTRIBUTING.md](../CONTRIBUTING.md) for the development workflow and
 [architecture.md](architecture.md) for the repository architecture.
 
@@ -26,9 +26,9 @@ move the installed app between them:
 
 | Environment       | Product name | Identity suffix |
 | ----------------- | ------------ | --------------- |
-| Local development | Kilo Dev     | `dev`           |
-| `preview`         | Kilo         | none            |
-| `stable`          | Kilo         | none            |
+| Local development | Semafour Dev | `dev`           |
+| `preview`         | Semafour     | none            |
+| `stable`          | Semafour     | none            |
 
 The development suffix is applied consistently to macOS bundle IDs, Windows Squirrel identities,
 Linux package and executable names, and Electron's application name. Preview and Stable share the
@@ -36,20 +36,20 @@ same product name, bundle ID, Squirrel identity, executable, and protocol regist
 installing one replaces the other on every platform. Release files are named the same on both
 tracks and are kept apart by the track's prefix; the version (`X.Y.Z-preview-…`), the DMG volume
 title and the macOS icon show which track a build belongs to. Preview builds released before the
-shared name installed as `Kilo Preview.app`, which an update may leave in place next to `Kilo.app`;
+shared name installed as `Semafour Preview.app`, which an update may leave in place next to `Semafour.app`;
 remove the old bundle once you have confirmed which copy you are running.
 
-They also share one user-data directory, `Kilo Desktop`, so workspaces, work sessions and
+They also share one user-data directory, `Semafour`, so workspaces, work sessions and
 preferences, including the selected update track, follow a track switch. Electron's single-instance
 lock is scoped to that directory, so Preview and Stable cannot run at the same time; launch with
 `--user-data-dir=<path>` for a separate copy. Chats and Kilo credentials live in the Kilo CLI's own
 data directory and were always shared. Saved data must stay readable by an older build: changes are
 additive, fields are never renamed or repurposed.
 
-Builds before the shared directory kept Preview's data in `Kilo Desktop Preview`. On first start, a
-Preview build adopts that folder as `Kilo Desktop` when it was used more recently (judged by the
-newest of `Local State`, `Preferences` and `preferences.json`): a `Kilo Desktop` it replaces is renamed to
-`Kilo Desktop (backup <timestamp>)`, and the old path becomes a link to the shared folder, because
+Builds before the shared directory kept Preview's data in `Semafour Preview`. On first start, a
+Preview build adopts that folder as `Semafour` when it was used more recently (judged by the
+newest of `Local State`, `Preferences` and `preferences.json`): a `Semafour` it replaces is renamed to
+`Semafour (backup <timestamp>)`, and the old path becomes a link to the shared folder, because
 chats started without a workspace keep absolute folders inside it. Nothing is merged or deleted.
 The adoption is skipped while a running build holds either folder's lock, and a failed step
 is rolled back and retried on the next launch; until then, a launch where the step failed or the
@@ -65,9 +65,9 @@ Stable only when the Stable channel publishes a version that sorts newer than th
 Preview.
 
 Profiles from before the Kilo rename (`Anaconda Agentic Desktop…`) are no longer moved into the
-`Kilo Desktop` directories; they are left in place. Chat reads still recognize the pre-rename
+`Semafour` directories; they are left in place. Chat reads still recognize the pre-rename
 ownership key so existing sessions remain visible; newly created sessions write only
-`kilo-desktop` metadata.
+`semafour` metadata.
 
 ## Distribution matrix
 
@@ -138,7 +138,7 @@ Maker artifacts are written to `apps/desktop/out/make/`.
 Artifacts are published under updater namespaces:
 
 ```text
-kilo-desktop/<update-channel>/<platform>/<arch>/<artifact>
+semafour/<update-channel>/<platform>/<arch>/<artifact>
 ```
 
 Preview uses update channel `preview`; Stable uses `latest`. The runtime update feed URL uses the same `update-channel/platform/arch` path,
@@ -166,7 +166,7 @@ published. Generated notes are grouped by pull-request title prefix into Feature
 (everything else, including `e2e`/`test`/`ci` scopes), then sanitized to remove
 pull-request numbers, links, and tracker ids such as `[ABC-123]` before the same body is used by GitHub and the public
 in-app release-note document. Preview the result for any tag without publishing with
-`pnpm --filter @kilo-desktop/desktop release:notes <tag>`. SBOMs stay non-blocking: a
+`pnpm --filter @semafour/desktop release:notes <tag>`. SBOMs stay non-blocking: a
 run whose SBOM attachment fails still publishes, and the log warns that the release
 went out without them.
 
@@ -191,10 +191,10 @@ Each update channel exposes stable public download pointers in addition to its i
 artifacts:
 
 ```text
-kilo-desktop/<update-channel>/latest.json
-kilo-desktop/<update-channel>/latest/<platform>/<arch>/<installer>
-kilo-desktop/<update-channel>/release-notes/<version>.json
-kilo-desktop/<update-channel>/release-notes/latest.json
+semafour/<update-channel>/latest.json
+semafour/<update-channel>/latest/<platform>/<arch>/<installer>
+semafour/<update-channel>/release-notes/<version>.json
+semafour/<update-channel>/release-notes/latest.json
 ```
 
 `latest.json` contains the version, publication time, immutable release-note URL, and
@@ -301,7 +301,7 @@ Stable releases publish the version committed in `apps/desktop/package.json`
 1. Open a pull request that bumps the release-coupled manifests and lockfile:
 
    ```sh
-   pnpm --filter @kilo-desktop/desktop exec tsx config/desktop-version.ts 1.2.3
+   pnpm --filter @semafour/desktop exec tsx config/desktop-version.ts 1.2.3
    pnpm install --lockfile-only --ignore-scripts
    ```
 

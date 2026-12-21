@@ -1,5 +1,5 @@
-import { KernelClipboard } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { KernelClipboard } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
 
 /**
  * Copies through the host clipboard (`kernel/clipboard`): Electron denies

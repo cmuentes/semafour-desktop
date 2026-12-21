@@ -5,7 +5,7 @@
 import { hookupIpc as exposeSentryIpc } from "@sentry/electron/preload-namespaced";
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 
-import type { KernelBridge, KeyboardPlatform } from "@kilo-desktop/kernel";
+import type { KernelBridge, KeyboardPlatform } from "@semafour/kernel";
 
 import { removeWebRtcGlobals } from "./subframe-webrtc";
 import { readUserPluginsArgument, readWindowArguments } from "./window-arguments";

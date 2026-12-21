@@ -15,7 +15,7 @@ workspace package but never bundled into the app.
 | `src/web/right-panel.browser.test.tsx` | A browser test that boots the real shell with `renderShell` and opens the panels         |
 
 ```bash
-pnpm --filter @kilo-desktop/example-right-panel test
+pnpm --filter @semafour/example-right-panel test
 node scripts/check-plugin-isolation.mjs --build right-panel-plugin   # builds it outside the monorepo
 ```
 
@@ -30,7 +30,7 @@ load. Build it first, then copy (or symlink) the output into the app's user
 plugins folder ([user-plugins.md](../../docs/plugins/user-plugins.md)):
 
 ```bash
-pnpm --filter @kilo-desktop/example-right-panel build:user-plugin
+pnpm --filter @semafour/example-right-panel build:user-plugin
 # → examples/right-panel-plugin/dist/user-plugin/{plugin.json,web.js}
 ```
 

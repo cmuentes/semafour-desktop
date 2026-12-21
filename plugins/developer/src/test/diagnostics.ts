@@ -13,14 +13,14 @@ import {
 	type AccountSource,
 	type FlagSource,
 	type FlagValue,
-} from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
 import {
 	contributor,
 	renderShell,
 	type GuestPlugin,
 	type ShellHostOptions,
-} from "@kilo-desktop/plugin-shell/testing";
+} from "@semafour/plugin-shell/testing";
 
 import { DEVELOPER_FLAG } from "../contracts";
 import { DIAGNOSTICS_VISIBLE_STORAGE_KEY, diagnosticsVisibility } from "../web/visibility";

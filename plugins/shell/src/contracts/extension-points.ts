@@ -6,7 +6,7 @@ import {
 	implementation,
 	whenSchema,
 	type KeyboardPlatform,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 /**
  * The frame's regions are named by where they are (`main`, `left-sidebar`,
@@ -277,7 +277,7 @@ export const SettingsSection = defineExtensionPoint({
  * and jump to its row. `section` names the page: a `kilo.shell/settings-section`
  * contribution key, or a bare id for one of the contributing plugin's own
  * sections. Its row marks itself with `useSettingsTarget(<contribution key>)`
- * from `@kilo-desktop/ui/components/settings-page-header`. Settings that exist
+ * from `@semafour/ui/components/settings-page-header`. Settings that exist
  * only at runtime (one per command, per provider) are added with
  * `sdk.extensions.add`.
  */

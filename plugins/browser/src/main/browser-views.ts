@@ -1,4 +1,4 @@
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { pageKey, type BrowserPage, type PageCommand } from "../contracts/index.js";
 import type { BrowserHost, GuestController } from "./browser-host.js";

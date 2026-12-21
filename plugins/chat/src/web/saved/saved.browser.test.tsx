@@ -4,8 +4,8 @@ import { page } from "vitest/browser";
 import {
 	SavedSource,
 	type SavedSourceImplementation,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { paintedSavedRanges } from "@kilo-desktop/ui/lib/reading/saved-highlights";
+} from "@semafour/plugin-work-sessions/contracts";
+import { paintedSavedRanges } from "@semafour/ui/lib/reading/saved-highlights";
 
 import { chatPaneObject } from "../../contracts";
 import { agentPane, chatSummary } from "../../test/chat-host";

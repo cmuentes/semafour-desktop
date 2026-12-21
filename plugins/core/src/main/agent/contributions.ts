@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import type { AnyExtensionPoint, Contribution, PluginSdk } from "@kilo-desktop/kernel";
+import type { AnyExtensionPoint, Contribution, PluginSdk } from "@semafour/kernel";
 
 import {
 	AgentExtension,

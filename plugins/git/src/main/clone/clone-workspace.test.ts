@@ -4,8 +4,8 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import type { CreateWorkspaceInput, Workspace } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelError } from "@semafour/kernel";
+import type { CreateWorkspaceInput, Workspace } from "@semafour/plugin-work-sessions/contracts";
 
 import type { CloneSource } from "../../contracts/models";
 import { cloneWorkspace, type CloneWorkspaceTarget } from "./clone-workspace";

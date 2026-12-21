@@ -2,29 +2,25 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from
 
 import { SearchIcon, SearchXIcon, XIcon } from "lucide-react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Checkbox } from "@kilo-desktop/ui/components/checkbox";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { Checkbox } from "@semafour/ui/components/checkbox";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
+} from "@semafour/ui/components/select";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
 import {
 	Table,
 	TableBody,
@@ -32,8 +28,8 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@kilo-desktop/ui/components/table";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/table";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { CondaRepodataPackage } from "../../../contracts/providers/conda";
 import { friendlyEnvironmentsError } from "./environments-error-message";

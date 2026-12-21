@@ -1,4 +1,4 @@
-import type { PaneDirection } from "@kilo-desktop/pane-layout";
+import type { PaneDirection } from "@semafour/pane-layout";
 
 /** A tab command's request to move a pane one step, for the canvas showing its work session. */
 export interface PaneMoveRequest {

@@ -2,8 +2,8 @@ import { useLayoutEffect } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
 
 import {
 	PaneKind,

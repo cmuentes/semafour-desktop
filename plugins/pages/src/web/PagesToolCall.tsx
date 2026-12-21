@@ -11,14 +11,14 @@ import {
 	XIcon,
 } from "lucide-react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
 import type {
 	ToolCallStatus,
 	ToolRendererImplementation,
 	ToolRendererProps,
-} from "@kilo-desktop/plugin-chat/contracts";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/plugin-chat/contracts";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { parsePagesToolCall } from "./page-call";
 import { pickPreferredUrl, rememberCallPages, useKnownPage } from "./page-title-cache";

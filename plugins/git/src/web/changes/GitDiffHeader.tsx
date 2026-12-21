@@ -6,8 +6,8 @@ import {
 	TriangleAlertIcon,
 } from "lucide-react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Select,
 	SelectContent,
@@ -15,8 +15,8 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/select";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import type { DiffMode } from "../../contracts";
 import { DiffSettingsMenu } from "./DiffSettingsMenu";

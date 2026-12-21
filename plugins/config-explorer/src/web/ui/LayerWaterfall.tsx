@@ -1,13 +1,13 @@
 import { ArrowDownIcon, FolderOpenIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { LayerId, LayerSummary } from "../model/precedence";
 import { LAYER_BADGE_CLASS, LAYER_STATUS_LABEL } from "./layer-styles";

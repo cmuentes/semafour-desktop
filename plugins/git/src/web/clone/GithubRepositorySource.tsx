@@ -9,14 +9,14 @@ import {
 	type RefObject,
 } from "react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
 import type {
 	WorkspaceSourceImplementation,
 	WorkspaceSourceProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Command, CommandEmpty } from "@kilo-desktop/ui/components/command";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Command, CommandEmpty } from "@semafour/ui/components/command";
 import {
 	Empty,
 	EmptyContent,
@@ -24,15 +24,11 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
+import { Skeleton } from "@semafour/ui/components/skeleton";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	Clone,
@@ -42,7 +38,7 @@ import {
 	type GithubRepository,
 } from "../../contracts";
 import { CloneErrorAlert, errorMessage, gitUnavailable } from "./clone-errors";
-import { FILLED_INPUT_GROUP_CLASS, FILLED_PANEL_CLASS } from "@kilo-desktop/ui/lib/filled-styles";
+import { FILLED_INPUT_GROUP_CLASS, FILLED_PANEL_CLASS } from "@semafour/ui/lib/filled-styles";
 import { GithubMark } from "./github-mark";
 import { listEntries, RepositoryList, TYPED_REPOSITORY_VALUE } from "./RepositoryList";
 import {

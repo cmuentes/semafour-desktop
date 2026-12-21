@@ -13,11 +13,11 @@ import {
 import { Reorder, useDragControls, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type FC, type KeyboardEvent, type PointerEvent } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Item, ItemActions, ItemContent } from "@kilo-desktop/ui/components/item";
-import { Textarea } from "@kilo-desktop/ui/components/textarea";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Item, ItemActions, ItemContent } from "@semafour/ui/components/item";
+import { Textarea } from "@semafour/ui/components/textarea";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useSendModifierLabel, useSendMode } from "../composer/send-key";
 import { useMessageQueueControls } from "../runtime/use-message-queue-controls";

@@ -3,8 +3,8 @@ import { stat } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 import { Readable } from "node:stream";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import { GitNoCommonAncestorError, GitPatchTooLargeError } from "@kilo-desktop/git-client";
+import { KernelError } from "@semafour/kernel";
+import { GitNoCommonAncestorError, GitPatchTooLargeError } from "@semafour/git-client";
 
 import {
 	DIFF_BASE_REF_HEADER,

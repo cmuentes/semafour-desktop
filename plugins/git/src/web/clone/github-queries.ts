@@ -1,7 +1,7 @@
 import { queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 
 import type { GithubRepositories } from "../../contracts";
 import type { RepositoryHandle } from "../shared/repository-queries";

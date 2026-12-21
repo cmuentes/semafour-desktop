@@ -1,12 +1,12 @@
 import { SquareKanbanIcon } from "lucide-react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	WorkSessionsWindow,
 	type WorkSessionsWindowState,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import { BOARD_TITLE, BOARD_VIEW } from "../contracts";
 import { toggleBoard } from "./board-actions";

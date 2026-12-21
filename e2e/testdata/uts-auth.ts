@@ -109,18 +109,6 @@ export const utsAuthCopy = {
 	reconnectHeading: "Reconnect your Kilo account",
 	signInWithKilo: "Sign in with Kilo",
 	reconnectKilo: "Reconnect Kilo",
-	gateSignIn: "Sign in",
-	gateContinueInSettings: "Continue in Account settings",
-	gateRetrySignOut: "Retry sign out",
-	gateSignOut: "Sign out",
-	gateReconnect: "Reconnect Kilo",
-	notebooksGate: "Notebooks requires a Kilo account. Sign in to continue.",
-	notebooksGateReconnect: "Notebooks requires reconnecting your previous Kilo sign-in.",
-	notebooksGateActive: "Notebooks needs you to finish connecting Kilo in Account settings.",
-	notebooksGateSignOutFence: "Notebooks needs you to finish signing out of Kilo.",
-	environmentsGate: "Conda Environments requires a Kilo account. Sign in to continue.",
-	environmentsGateExpired:
-		"Conda Environments needs a fresh Kilo sign-in. Sign out, then connect again.",
 } as const;
 
 /** Where the signed-in account's links lead, as `openExternal` sees them. */

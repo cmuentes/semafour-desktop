@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { RenderContribution } from "@kilo-desktop/kernel/web";
+import { RenderContribution } from "@semafour/kernel/web";
 import {
 	PermissionRenderer,
 	type PermissionDetailProps,
 	type PermissionInteraction,
 	type PermissionRendererImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
-import type { Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-chat/contracts";
+import type { Pane } from "@semafour/plugin-work-sessions/contracts";
 
 import { bootNotebookHost, NOTEBOOK_ID, type NotebookTestHost } from "../test/notebook-host";
 import { notebookPane } from "../test/sessions-host";

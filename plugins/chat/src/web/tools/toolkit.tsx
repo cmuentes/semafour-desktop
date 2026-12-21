@@ -6,9 +6,9 @@ import type {
 } from "@assistant-ui/react";
 import { memo, type ComponentType, type FC } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
-import { toolWireName } from "@kilo-desktop/plugin-core/contracts";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
+import { toolWireName } from "@semafour/plugin-core/contracts";
 
 import {
 	McpApp,

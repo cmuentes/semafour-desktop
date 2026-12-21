@@ -1,12 +1,12 @@
-import type { Contribution } from "@kilo-desktop/kernel";
+import type { Contribution } from "@semafour/kernel";
 import {
 	shownResourceActions,
 	type ResourceAction,
 	type ResourceActionGroup,
 	type ResourceActionTarget,
 	type ShownResourceAction,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import type { ActionMenuItem } from "@kilo-desktop/ui/components/action-menu-groups";
+} from "@semafour/plugin-work-sessions/contracts";
+import type { ActionMenuItem } from "@semafour/ui/components/action-menu-groups";
 
 import { absoluteFilePath, FILE_ENTITY } from "../../contracts/panes.js";
 import type { MarkdownFileLinkTarget } from "./markdown-file-links.js";

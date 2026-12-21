@@ -1,7 +1,7 @@
 import path from "node:path";
 
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
-import type { WorkSession } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
+import type { WorkSession } from "@semafour/plugin-work-sessions/contracts";
 
 import type { PullRequest, WorktreeCleanupState } from "../../contracts";
 

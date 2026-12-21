@@ -7,7 +7,7 @@ import {
 	type Kernel,
 	type MetadataOf,
 	type QualifiedId,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	conditionsOf,

@@ -64,7 +64,7 @@ describe("NotebookTelemetryPermission", () => {
 		await controller.setNotebookActive("one", true);
 		expect(openRegistration).toHaveBeenCalledExactlyOnceWith({
 			socketPath: "/tmp/notebook.sock",
-			hostId: "kilo-desktop",
+			hostId: "semafour",
 			source: "app",
 			allowed: false,
 		});

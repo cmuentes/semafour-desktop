@@ -2,8 +2,8 @@ import { TriangleAlertIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -13,16 +13,16 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/ui/components/alert-dialog";
+import { Button } from "@semafour/ui/components/button";
 import {
 	FieldContent,
 	FieldDescription,
 	FieldError,
 	FieldLegend,
 	FieldSet,
-} from "@kilo-desktop/ui/components/field";
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
+} from "@semafour/ui/components/field";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
 
 import {
 	CleanupSection,

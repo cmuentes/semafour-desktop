@@ -1,6 +1,6 @@
-import type { Contribution } from "@kilo-desktop/kernel";
-import { useExtensions } from "@kilo-desktop/kernel/web";
-import { Tool, toolWireName } from "@kilo-desktop/plugin-core/contracts";
+import type { Contribution } from "@semafour/kernel";
+import { useExtensions } from "@semafour/kernel/web";
+import { Tool, toolWireName } from "@semafour/plugin-core/contracts";
 
 import {
 	PermissionRenderer,

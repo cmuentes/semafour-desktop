@@ -1,4 +1,4 @@
-import type { UpdaterState as DesktopUpdateState } from "@kilo-desktop/kernel";
+import type { UpdaterState as DesktopUpdateState } from "@semafour/kernel";
 
 export interface InstallConfirmation {
 	title: string;
@@ -13,7 +13,7 @@ export function getInstallConfirmation(
 ): InstallConfirmation {
 	const version = state.downloadedVersion ?? state.availableVersion;
 	return {
-		title: `Install update${version ? ` ${version}` : ""} and restart Kilo Desktop?`,
+		title: `Install update${version ? ` ${version}` : ""} and restart Semafour?`,
 		description:
 			"Any running sessions will be interrupted. Make sure you're ready before continuing.",
 		windowsNote: /Win/i.test(platform)

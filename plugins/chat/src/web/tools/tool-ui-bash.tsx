@@ -1,7 +1,7 @@
 import { useAuiState } from "@assistant-ui/react";
 import { CheckIcon, CircleXIcon } from "lucide-react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { SoloAwareExpandableRow } from "./tool-ui-activity-row";
 import {

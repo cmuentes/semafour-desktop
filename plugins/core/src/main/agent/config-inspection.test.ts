@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { testPlugin } from "@semafour/kernel/testing";
 
 import { KiloConfigInspection, Tool, defineTool } from "../../contracts";
 import { bootAgent, cleanUpAgents, tempDir } from "../../test/agent/boot";

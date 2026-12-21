@@ -1,17 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createTestHost, createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
+import { createTestHost, createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
 import {
 	CORE_DEFINITIONS,
 	KiloConfigInspection,
 	type ConfigInspectionSnapshot,
-} from "@kilo-desktop/plugin-core/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import {
-	WORK_SESSIONS_DEFINITIONS,
-	Workspaces,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-core/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { WORK_SESSIONS_DEFINITIONS, Workspaces } from "@semafour/plugin-work-sessions/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 
 import manifest from "../../plugin.json";
 import { CONFIG_EXPLORER_DEFINITIONS, ConfigExplorerInspector } from "../contracts";

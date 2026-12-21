@@ -54,6 +54,6 @@ jobs:
       - uses: ./.github/actions/publish-with-sts
         id: packages
         with:
-          workload: ${{ inputs.release_track == 'stable' && 'ci-kilo-desktop-release-production' || 'ci-kilo-desktop-release-preview' }}
+          workload: ${{ inputs.release_track == 'stable' && 'ci-semafour-release-production' || 'ci-semafour-release-preview' }}
           target: mac
           generate-sbom: ${{ inputs.generate_sbom }}

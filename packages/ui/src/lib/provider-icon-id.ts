@@ -4,7 +4,7 @@
  */
 const PROVIDER_ICON_ALIASES: Record<string, string> = {
 	kilo: "kilocode",
-	"kilo-desktop-model-server": "local",
+	"semafour-model-server": "local",
 	"302ai": "ai302",
 	"amazon-bedrock": "bedrock",
 	"google-vertex": "vertexai",

@@ -11,14 +11,14 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { BUNDLED_PLUGINS, withEntries, type BundledPlugin } from "@kilo-desktop/bundled-plugins";
-import { entriesWithout, pluginRemovals } from "@kilo-desktop/bundled-plugins/testing";
-import { KernelError, type KernelLogger } from "@kilo-desktop/kernel";
+import { BUNDLED_PLUGINS, withEntries, type BundledPlugin } from "@semafour/bundled-plugins";
+import { entriesWithout, pluginRemovals } from "@semafour/bundled-plugins/testing";
+import { KernelError, type KernelLogger } from "@semafour/kernel";
 import {
 	createMemoryStorage,
 	createTestKernelPair,
 	type TestKernelPair,
-} from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel/testing";
 
 import { createHostServices, type HostServiceDeps } from "./host-services.js";
 import { bundledPluginRoot, MAIN_ENTRIES } from "./plugins.js";

@@ -1,4 +1,4 @@
-import type { KernelLogger, KernelPort, PortHandler } from "@kilo-desktop/kernel";
+import type { KernelLogger, KernelPort, PortHandler } from "@semafour/kernel";
 
 import {
 	terminalConnectionArgsSchema,

@@ -13,7 +13,7 @@ import { constants as fsConstants } from "node:fs";
 import { mkdir, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 const STAGING_DIR_NAME = "import-staging";
 /** conda selects its parser by extension, so a staged copy keeps a YAML suffix. */

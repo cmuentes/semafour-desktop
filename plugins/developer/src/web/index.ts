@@ -1,7 +1,7 @@
 import { ActivityIcon, WrenchIcon } from "lucide-react";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { RightSidebarPanel, SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { RightSidebarPanel, SettingsSection } from "@semafour/plugin-shell/contracts";
 
 import { DeveloperToolRow } from "../contracts";
 import { DeveloperToolsSettings } from "./DeveloperToolsSettings";

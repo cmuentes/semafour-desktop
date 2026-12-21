@@ -1,4 +1,4 @@
-import { KernelFlagSource, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelFlagSource, type PluginSdk } from "@semafour/kernel";
 
 import { LaunchDarklyFlagSource } from "./flag-source";
 import type { FeatureFlagProvider } from "./types";

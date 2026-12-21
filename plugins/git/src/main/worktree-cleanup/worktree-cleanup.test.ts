@@ -10,14 +10,14 @@ import {
 	KernelFlagSource,
 	type FlagValue,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
-import { AppFileStatusKind, type IStatusResult } from "@kilo-desktop/git-client";
+} from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
+import { AppFileStatusKind, type IStatusResult } from "@semafour/git-client";
 import {
 	SESSION_CLEANUP_FLAG,
 	WorkSessions,
 	type VcsImplementation,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	DEFAULT_WORKTREE_CLEANUP_STATE,

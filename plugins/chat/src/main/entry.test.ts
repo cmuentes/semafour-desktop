@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { Tool, ToolApproval } from "@kilo-desktop/plugin-core/contracts";
+import { Tool, ToolApproval } from "@semafour/plugin-core/contracts";
 
 import { AutoApprove, Drafts, HtmlPages, MediaViewers, PromptQueues } from "../contracts";
 import { chat, bootChatMain, recordingLogger, settle } from "./test-boot";

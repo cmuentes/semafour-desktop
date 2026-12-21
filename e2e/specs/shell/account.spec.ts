@@ -13,14 +13,12 @@ test.describe("Account settings @smoke", () => {
 		await accountPage.verifyAccountsRegion();
 	});
 
-	test("verifies kilo row when signed in", async ({ accountPage }) => {
-		await accountPage.verifyKiloRowTitle();
-		await accountPage.verifyKiloSignedInEmail();
-		await accountPage.verifySignOutButtonVisible();
+	test("does not show a Kilo account, credits, or Kilo Pass", async ({ accountPage }) => {
+		await accountPage.verifyKiloAccountAbsent();
 	});
 
-	test("shows the signed-in account at the foot of the sidebar", async ({ appShellPage }) => {
+	test("does not show a Kilo account in the sidebar", async ({ appShellPage }) => {
 		await appShellPage.leaveSettings();
-		await appShellPage.verifySidebarAccountSignedIn();
+		await appShellPage.verifySidebarAccountAbsent();
 	});
 });

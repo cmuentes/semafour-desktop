@@ -1,12 +1,7 @@
 export type SettingsSection = {
 	id: string;
 	title: string;
-	/** Behind the Kilo sign-in gate: signed-out profiles see the sign-in card instead of the page header. */
-	signInGated?: boolean;
-	/**
-	 * Root rendered only once the gate lets the user in. Gated pages show their heading in the
-	 * gate's loading fallback too, so the heading alone does not prove the page opened.
-	 */
+	/** Root rendered once the section is open. The heading alone does not prove the page opened. */
 	contentTestId?: string;
 };
 
@@ -24,7 +19,6 @@ export const SETTINGS_GROUPS = [
 export const CONDA_ENVIRONMENTS_SECTION: SettingsSection = {
 	id: "environments",
 	title: "Conda Environments",
-	signInGated: true,
 	contentTestId: "environments-page",
 };
 
@@ -33,7 +27,7 @@ export const CONDA_ENVIRONMENTS_SECTION: SettingsSection = {
  * listed them, except `CONDA_ENVIRONMENTS_SECTION`. Developer → Tools
  * (kilo.developer), Cleanup (kilo.work-sessions' `session-cleanup`), and
  * External AI apps (kilo.core's `external-api-apps-settings`) are flag-gated;
- * `package:e2e` forces all of them on. Notebooks is sign-in gated.
+ * `package:e2e` forces all of them on.
  */
 export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
 	{ id: "about", title: "About" },
@@ -44,7 +38,6 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
 	{
 		id: "notebooks",
 		title: "Notebooks",
-		signInGated: true,
 		contentTestId: "notebook-settings",
 	},
 	{ id: "notifications", title: "Notifications" },

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { GroupByContext, PartState } from "@assistant-ui/react";
 
-import { SIGN_IN_REQUIRED_TOOL_ERROR_CODE } from "@kilo-desktop/plugin-core/contracts";
+import { SIGN_IN_REQUIRED_TOOL_ERROR_CODE } from "@semafour/plugin-core/contracts";
 
 const signInRequiredToolMessage = (audience: "kilo" | "external") =>
 	`${SIGN_IN_REQUIRED_TOOL_ERROR_CODE} The ${audience} caller is not signed in to Kilo.`;

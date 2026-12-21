@@ -929,7 +929,7 @@ describe("usePersistedModelSelection", () => {
 				}),
 			);
 
-			expect(result.current.validatedModel).toEqual(autoFree);
+			expect(result.current.validatedModel).toEqual(defaultModel);
 		});
 
 		it("keeps a draft's selection for the chat its first send creates before it is promoted", () => {

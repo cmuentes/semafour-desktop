@@ -24,7 +24,7 @@ export const manifestSchema = z.strictObject({
 	displayName: z.string().min(1),
 	version: semver,
 	description: z.string().optional(),
-	engines: z.strictObject({ "kilo-desktop": z.string().min(1) }).optional(),
+	engines: z.strictObject({ semafour: z.string().min(1) }).optional(),
 	/**
 	 * Entry paths, relative to the manifest. Bundled entries are wired by the
 	 * plugin list, so for them these are informational; a user plugin is

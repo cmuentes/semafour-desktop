@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/plugin-work-sessions",
+	"name": "@semafour/plugin-work-sessions",
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
@@ -22,11 +22,11 @@
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
-		"@kilo-desktop/kernel": "workspace:*",
-		"@kilo-desktop/pane-layout": "workspace:*",
-		"@kilo-desktop/plugin-core": "workspace:*",
-		"@kilo-desktop/plugin-shell": "workspace:*",
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/kernel": "workspace:*",
+		"@semafour/pane-layout": "workspace:*",
+		"@semafour/plugin-core": "workspace:*",
+		"@semafour/plugin-shell": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"@parcel/watcher": "^2.6.0",
 		"@tanstack/react-virtual": "^3.15.3",
 		"@types/picomatch": "^4.0.3",

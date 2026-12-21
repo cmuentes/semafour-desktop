@@ -2,8 +2,8 @@
 
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
 
-import { menuSurface } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { menuSurface } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 // local: export createPreviewCardHandle and align surface/transitions with TooltipContent
 const createPreviewCardHandle = PreviewCardPrimitive.createHandle;

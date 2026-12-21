@@ -11,10 +11,10 @@ import {
 	type PluginEntry,
 	type PluginRegistration,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testPlugin } from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+} from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testPlugin } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	Chats,
 	CORE_DEFINITIONS,
@@ -23,9 +23,9 @@ import {
 	type ChatSummary,
 	type PermissionRequest,
 	type PromptChatInput,
-} from "@kilo-desktop/plugin-core/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
-import { WORK_SESSIONS_DEFINITIONS } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-core/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
+import { WORK_SESSIONS_DEFINITIONS } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { CHAT_DEFINITIONS, CHAT_PLUGIN_ID } from "../contracts";

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { definePlugin, type PluginSdk } from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
+import { definePlugin, type PluginSdk } from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
 
 import {
 	Onboarding,

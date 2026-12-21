@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-import { useKernel, useSdk } from "@kilo-desktop/kernel/web";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { useStableCallback } from "@kilo-desktop/ui/hooks/use-stable";
+import { useKernel, useSdk } from "@semafour/kernel/web";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { useStableCallback } from "@semafour/ui/hooks/use-stable";
 
 import type { Activity } from "./activity";
 import { ActivityLog, type ActivityEntry } from "./activity-log";

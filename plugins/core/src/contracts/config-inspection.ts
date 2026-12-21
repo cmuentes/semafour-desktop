@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 import { permissionRuleSchema } from "./chats";
 import { serverStatusSchema } from "./server";
@@ -31,7 +31,7 @@ export type ConfigFileLayer = z.output<typeof configFileLayerSchema>;
 
 export const configDirLayerSchema = configFileLayerSchema.extend({
 	directory: z.string(),
-	/** Ownership map from `.kilo-desktop-ownership.json`, keyed by `<section>:<entryId>`. */
+	/** Ownership map from `.semafour-ownership.json`, keyed by `<section>:<entryId>`. */
 	owners: z.record(z.string(), z.string()),
 });
 export type ConfigDirLayer = z.output<typeof configDirLayerSchema>;

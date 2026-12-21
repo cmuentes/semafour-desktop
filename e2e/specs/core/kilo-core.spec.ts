@@ -13,8 +13,7 @@ test.describe("kilo.core @smoke @packaged", () => {
 		test.setTimeout(240_000);
 		await onboardingPage.verifyWelcomeShown();
 		await onboardingPage.acceptTerms();
-		await onboardingPage.verifySignedInAsE2eIdentity();
-		await onboardingPage.continueToNextStep();
+		await onboardingPage.verifySignInStepAbsent();
 		await onboardingPage.chooseWorkStyle();
 		await onboardingPage.skipWorkspace();
 		await onboardingPage.verifyClosed();
@@ -26,7 +25,7 @@ test.describe("kilo.core @smoke @packaged", () => {
 		await aiProvidersPage.verifyProvidersListed(coreData.serverReadyTimeoutMs);
 		await appShellPage.openAccountSettings();
 		await accountPage.waitForAccountSettled();
-		await accountPage.verifyKiloSignedInEmail();
+		await accountPage.verifyKiloAccountAbsent();
 
 		await diagnosticsPage.setEnabledInSettings(true);
 		await appShellPage.leaveSettings();

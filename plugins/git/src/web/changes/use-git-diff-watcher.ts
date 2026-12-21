@@ -4,14 +4,14 @@ import useLatest from "react-use/esm/useLatest.js";
 
 import { useQuery } from "@tanstack/react-query";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { useDomainObject } from "@semafour/kernel/web";
 import {
 	createWorkspaceChangeFilter,
 	escapeGlob,
 	FileWatcher,
 	toPosixPath,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+} from "@semafour/plugin-work-sessions/contracts";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
 
 import { Repository, type DiffMode } from "../../contracts";
 import { repositoryTypeQuery } from "../shared/repository-queries";

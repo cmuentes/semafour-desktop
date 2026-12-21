@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import type { AgentServerManager, ServerInput } from "../../main/agent";
 import { kiloInlineConfigContent } from "../../main/agent/kilo-inline-config";
@@ -48,7 +48,7 @@ export class FakeServer implements AgentServerManager {
 	}
 	async previewInlineConfigContent() {
 		const files = await listManagedKiloPluginFiles(this.input.directories.managedPluginDirectory);
-		return kiloInlineConfigContent(files, CONNECTION.gatewayOrigin);
+		return kiloInlineConfigContent(files);
 	}
 	async ensureRunning() {
 		if (!this.isRunning) {

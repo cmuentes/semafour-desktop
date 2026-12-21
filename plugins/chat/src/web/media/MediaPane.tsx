@@ -1,17 +1,17 @@
 import { AppWindowIcon, ImageIcon, WorkflowIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState, type FC } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Panes, type PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Panes, type PaneProps } from "@semafour/plugin-work-sessions/contracts";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { MediaViewer } from "@kilo-desktop/ui/components/media-lightbox";
+} from "@semafour/ui/components/empty";
+import { MediaViewer } from "@semafour/ui/components/media-lightbox";
 
 import {
 	MEDIA_ITEM_METADATA_KEY,

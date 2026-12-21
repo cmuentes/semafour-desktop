@@ -1,9 +1,9 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { useModalLayerRef } from "@kilo-desktop/ui/lib/modal-stack";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
+import { useModalLayerRef } from "@semafour/ui/lib/modal-stack";
+import { Button } from "@semafour/ui/components/button";
 import { XIcon } from "lucide-react";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {

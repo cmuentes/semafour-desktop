@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 
 import type BetterSqlite3 from "better-sqlite3";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { Notifications } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { Notifications } from "@semafour/plugin-shell/contracts";
 
 type DatabaseConstructor = typeof BetterSqlite3;
 

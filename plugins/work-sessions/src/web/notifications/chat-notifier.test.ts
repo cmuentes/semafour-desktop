@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ChatActivity, ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { ChatActivity, ChatSummary } from "@semafour/plugin-core/contracts";
 
 import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS } from "../../contracts";
 

@@ -1,4 +1,4 @@
-import { definePlugin, KernelTelemetry, mainHost } from "@kilo-desktop/kernel";
+import { definePlugin, KernelTelemetry, mainHost } from "@semafour/kernel";
 
 import { Greetings, type GreetingsState } from "../contracts";
 

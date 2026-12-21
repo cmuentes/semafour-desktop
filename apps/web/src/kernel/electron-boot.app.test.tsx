@@ -8,9 +8,9 @@ import {
 	type KernelBridge,
 	type TransportResult,
 	type WindowUserPlugin,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createTestHost, testManifest } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createTestHost, testManifest } from "@semafour/kernel/testing";
 
 import { bootKernel } from "./boot";
 

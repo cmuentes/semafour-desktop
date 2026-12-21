@@ -19,21 +19,21 @@ import {
 	type DomainObjectMethods,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
-import { KernelProvider } from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import { CHAT_DEFINITIONS, Composer } from "@kilo-desktop/plugin-chat/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/kernel";
+import { createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
+import { KernelProvider } from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import { CHAT_DEFINITIONS, Composer } from "@semafour/plugin-chat/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	WORK_SESSIONS_DEFINITIONS,
 	WorkSessions,
 	WorkSessionsWindow,
 	Workspaces,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/plugin-work-sessions/contracts";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import { Marketplace, MARKETPLACE_DEFINITIONS } from "../contracts/index";

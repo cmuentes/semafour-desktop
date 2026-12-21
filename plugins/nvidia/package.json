@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/plugin-nvidia",
+	"name": "@semafour/plugin-nvidia",
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
@@ -17,8 +17,8 @@
 		"coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@kilo-desktop/kernel": "workspace:*",
-		"@kilo-desktop/plugin-local-inference": "workspace:*",
+		"@semafour/kernel": "workspace:*",
+		"@semafour/plugin-local-inference": "workspace:*",
 		"zod": "catalog:"
 	},
 	"devDependencies": {

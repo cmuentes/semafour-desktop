@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import { PermissionAutoAnswer } from "../../contracts";
 import { chat, NOW, paneKindPlugin, renderWorkSessions, workSession } from "../../testing";

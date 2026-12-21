@@ -1,4 +1,4 @@
-import { DEFAULT_APP_THEME_PREFERENCES, themeCss } from "@kilo-desktop/ui/themes";
+import { DEFAULT_APP_THEME_PREFERENCES, themeCss } from "@semafour/ui/themes";
 
 import "../globals.css";
 

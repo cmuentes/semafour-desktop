@@ -6,8 +6,8 @@ import {
 	useDomainObject,
 	useExtensions,
 	useKernel,
-} from "@kilo-desktop/kernel/web";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/kernel/web";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	isOrphanedCopySession,

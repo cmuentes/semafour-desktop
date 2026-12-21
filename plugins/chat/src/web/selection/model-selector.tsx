@@ -23,8 +23,8 @@ import {
 	CommandItem,
 	CommandList,
 	CommandSeparator,
-} from "@kilo-desktop/ui/components/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
+} from "@semafour/ui/components/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
 import {
 	Select,
 	SelectContent,
@@ -32,9 +32,9 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { MENU_SIDE_OFFSET } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/select";
+import { MENU_SIDE_OFFSET } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 export type ModelSelectorEffortOption = {
 	id: string;

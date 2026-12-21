@@ -48,7 +48,7 @@ const execFileAsync = promisify(execFile);
  *   another Kilo installation's daemon no longer matches the unsigned digest.
  * - nteract: the notarized, hardened-runtime `runtimed` inside an installed
  *   nteract app. Its launchd agent starts at login and owns the shared channel
- *   singleton before Kilo Desktop launches, so without this a co-installed
+ *   singleton before Semafour launches, so without this a co-installed
  *   nteract makes notebooks unavailable after every reboot. Releases moved
  *   from Kyle Kelley's team (`8E54RDNN6Z`) to NumFOCUS (`2YJ64GUAVW`) in
  *   nteract#4228 (2026-09-10); both stay trusted because installs predating

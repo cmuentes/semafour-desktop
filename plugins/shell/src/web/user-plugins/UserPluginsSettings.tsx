@@ -15,18 +15,18 @@ import {
 	type DomainObjectState,
 	type UserPluginRecord,
 	type UserPluginsState,
-} from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { FieldError, FieldLegend, FieldSet } from "@kilo-desktop/ui/components/field";
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
+import { FieldError, FieldLegend, FieldSet } from "@semafour/ui/components/field";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { toast } from "@semafour/ui/components/sonner";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	userPluginStatus,
@@ -84,7 +84,7 @@ function useReveal() {
  * waiting for a restart, or a plugin that isn't running despite being on.
  */
 const STATUS_DOT_CLASS: Partial<Record<PluginStatusKind, string>> = {
-	// Blue like the restart banner: it changes when Kilo Desktop restarts.
+	// Blue like the restart banner: it changes when Semafour restarts.
 	pending: "bg-info",
 	idle: "bg-muted-foreground/35",
 	problem: "bg-destructive",
@@ -219,8 +219,8 @@ export function UserPluginsSettings() {
 					<TriangleAlertIcon aria-hidden="true" />
 					<AlertTitle>Only use plugins you wrote or trust!</AlertTitle>
 					<AlertDescription>
-						Plugins you add here have the same access to this computer as Kilo Desktop: your files,
-						the network, and the accounts you're signed in to here.
+						Plugins you add here have the same access to this computer as Semafour: your files, the
+						network, and the accounts you're signed in to here.
 					</AlertDescription>
 				</Alert>
 				<Alert
@@ -231,7 +231,7 @@ export function UserPluginsSettings() {
 				>
 					<InfoIcon aria-hidden="true" />
 					<AlertTitle>Restart to apply your changes</AlertTitle>
-					<AlertDescription>Plugins start and stop when Kilo Desktop opens.</AlertDescription>
+					<AlertDescription>Plugins start and stop when Semafour opens.</AlertDescription>
 					<div className="col-start-2 mt-2">
 						<Button
 							size="sm"
@@ -252,7 +252,7 @@ export function UserPluginsSettings() {
 								<label htmlFor="user-plugins-enabled">Allow plugins</label>
 							</SummaryCard.Title>
 							<SummaryCard.Description className="line-clamp-none">
-								Load the plugins when Kilo Desktop opens.
+								Load the plugins when Semafour opens.
 							</SummaryCard.Description>
 						</SummaryCard.Content>
 						<SummaryCard.Actions>

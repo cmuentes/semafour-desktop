@@ -1,5 +1,5 @@
 /** Name a pasted config gives Desktop's MCP server inside the client. */
-const SERVER_NAME = "kilo-desktop";
+const SERVER_NAME = "semafour";
 
 export type ExternalClientKind =
 	| "generic"

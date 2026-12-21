@@ -1,4 +1,4 @@
-import type { FlagSource, FlagValue, IdentityState, KernelLogger } from "@kilo-desktop/kernel";
+import type { FlagSource, FlagValue, IdentityState, KernelLogger } from "@semafour/kernel";
 
 import { contextFor } from "./context";
 import type { FeatureFlagProvider } from "./types";

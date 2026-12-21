@@ -58,7 +58,7 @@ describe("TerminalFrameController", () => {
 		const controller = new TerminalFrameController({
 			hostWindow,
 			documentElement: createFakeElement(),
-			trustedParentOrigin: "kilo-desktop://app",
+			trustedParentOrigin: "semafour://app",
 			elements: createElements(),
 			platform: "mac",
 		});
@@ -67,7 +67,7 @@ describe("TerminalFrameController", () => {
 		expect(postMessage).toHaveBeenCalledTimes(1);
 		expect(postMessage).toHaveBeenLastCalledWith(
 			{ type: "terminal:ready", protocolVersion: TERMINAL_PROTOCOL_VERSION },
-			"kilo-desktop://app",
+			"semafour://app",
 		);
 
 		// Untrusted origin or source is ignored.
@@ -78,7 +78,7 @@ describe("TerminalFrameController", () => {
 		});
 		dispatchMessage({
 			source: {},
-			origin: "kilo-desktop://app",
+			origin: "semafour://app",
 			data: { type: "terminal:ping", protocolVersion: TERMINAL_PROTOCOL_VERSION },
 		});
 		expect(postMessage).toHaveBeenCalledTimes(1);
@@ -86,13 +86,13 @@ describe("TerminalFrameController", () => {
 		// Trusted ping causes the unconnected frame to re-announce terminal:ready.
 		dispatchMessage({
 			source: parent,
-			origin: "kilo-desktop://app",
+			origin: "semafour://app",
 			data: { type: "terminal:ping", protocolVersion: TERMINAL_PROTOCOL_VERSION },
 		});
 		expect(postMessage).toHaveBeenCalledTimes(2);
 		expect(postMessage).toHaveBeenLastCalledWith(
 			{ type: "terminal:ready", protocolVersion: TERMINAL_PROTOCOL_VERSION },
-			"kilo-desktop://app",
+			"semafour://app",
 		);
 
 		controller.dispose();

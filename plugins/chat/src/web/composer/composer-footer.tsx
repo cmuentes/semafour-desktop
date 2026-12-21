@@ -1,9 +1,9 @@
 import type { FC, ReactNode } from "react";
 import { ArrowDownToLineIcon, ArrowUpIcon, FolderIcon, GitForkIcon } from "lucide-react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import type { ComposerUsageView } from "../usage/session-model-usage";
 import { useComposerUsageView } from "../usage/use-session-model-usage";

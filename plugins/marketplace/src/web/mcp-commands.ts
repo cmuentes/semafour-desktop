@@ -40,7 +40,7 @@ export function missingCommand(error: string): string | undefined {
 }
 
 export function installAdvice(command: string): string {
-	return `Install ${mcpRuntime(command)?.name ?? "it"}, then restart Kilo Desktop.`;
+	return `Install ${mcpRuntime(command)?.name ?? "it"}, then restart Semafour.`;
 }
 
 export function missingCommandMessage(command: string): string {
@@ -50,14 +50,14 @@ export function missingCommandMessage(command: string): string {
 export function fixMissingCommandPrompt(command: string): string {
 	const runtime = mcpRuntime(command)?.name;
 	return [
-		`Kilo Desktop can't find the \`${command}\` command, so MCP servers that need ${runtime ?? "it"} can't start.`,
+		`Semafour can't find the \`${command}\` command, so MCP servers that need ${runtime ?? "it"} can't start.`,
 		"",
 		runtime
 			? `Help me install ${runtime} on this computer:`
 			: `Help me find and install the program that provides \`${command}\` on this computer:`,
 		`1. Check my operating system and whether ${runtime ? `${runtime} or ` : ""}a package manager (such as Homebrew or winget) is already installed.`,
 		"2. Recommend the official way to install it here, and explain each command before running it.",
-		`3. Confirm \`${command}\` works in a new terminal, then remind me to restart Kilo Desktop so it picks up the new PATH.`,
+		`3. Confirm \`${command}\` works in a new terminal, then remind me to restart Semafour so it picks up the new PATH.`,
 	].join("\n");
 }
 

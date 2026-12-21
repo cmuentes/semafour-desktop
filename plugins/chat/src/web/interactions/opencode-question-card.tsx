@@ -2,10 +2,10 @@ import { type FormEvent, useState } from "react";
 import type { OpenCodeQuestionRequest, QuestionAnswer } from "@assistant-ui/react-opencode";
 import { CircleAlertIcon, ShieldAlertIcon } from "lucide-react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Questionnaire,
 	QuestionnaireChoice,
@@ -19,7 +19,7 @@ import {
 	QuestionnaireProgress,
 	QuestionnaireSubmit,
 	QuestionnaireTitle,
-} from "@kilo-desktop/ui/components/questionnaire";
+} from "@semafour/ui/components/questionnaire";
 
 import { ComposerShell } from "../thread/composer-shelf";
 import { questionOptionWarnings, usePermissionRenderers } from "./permission-renderers";

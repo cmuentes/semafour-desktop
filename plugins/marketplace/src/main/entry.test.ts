@@ -5,16 +5,16 @@ import {
 	KernelError,
 	type KernelLogger,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS, KiloServer, McpServer } from "@kilo-desktop/plugin-core/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/kernel";
+import { createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS, KiloServer, McpServer } from "@semafour/plugin-core/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	WORK_SESSIONS_DEFINITIONS,
 	Workspaces,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { Marketplace, MARKETPLACE_DEFINITIONS } from "../contracts/index";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 
-import { KernelError, type DomainObjectProvider, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectProvider, type PluginSdk } from "@semafour/kernel";
 
 import {
 	createWorkspaceInputSchema,

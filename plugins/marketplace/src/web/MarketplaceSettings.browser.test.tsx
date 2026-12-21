@@ -2,7 +2,7 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import type {
 	MarketplaceItem,
@@ -1565,7 +1565,7 @@ describe("MarketplaceSettings", () => {
 		await page.getByTestId("marketplace-install-mcp-playwright").click();
 		const help = page.getByTestId("marketplace-install-missing-command");
 		await expect
-			.element(help.getByText("npx was not found. Install Node.js, then restart Kilo Desktop."))
+			.element(help.getByText("npx was not found. Install Node.js, then restart Semafour."))
 			.toBeVisible();
 		await expect.element(help.getByText("brew install node")).toBeVisible();
 		await help.getByRole("button", { name: "Copy brew install node" }).click();
@@ -1609,7 +1609,7 @@ describe("MarketplaceSettings", () => {
 		await expect
 			.poll(() => startNewChat)
 			.toHaveBeenCalledWith({
-				text: expect.stringContaining("Kilo Desktop can't find the `npx` command"),
+				text: expect.stringContaining("Semafour can't find the `npx` command"),
 			});
 		await expect.element(page.getByTestId("marketplace-install-dialog")).not.toBeInTheDocument();
 		expect(install).not.toHaveBeenCalled();
@@ -2197,14 +2197,14 @@ describe("MarketplaceSettings", () => {
 		await page.getByRole("button", { name: "Fix", exact: true }).click();
 		const help = page.getByRole("dialog", { name: "npx was not found" });
 		await expect
-			.element(help.getByText("Install Node.js, then restart Kilo Desktop.", { exact: false }))
+			.element(help.getByText("Install Node.js, then restart Semafour.", { exact: false }))
 			.toBeVisible();
 		await expect.element(help.getByText("brew install node")).toBeVisible();
 		await help.getByRole("button", { name: "Fix in chat" }).click();
 		await expect
 			.poll(() => startNewChat)
 			.toHaveBeenCalledWith({
-				text: expect.stringContaining("Kilo Desktop can't find the `npx` command"),
+				text: expect.stringContaining("Semafour can't find the `npx` command"),
 			});
 		await expect.element(help).not.toBeInTheDocument();
 	});

@@ -1,10 +1,10 @@
-# Kilo Desktop
+# Semafour
 
-Kilo Desktop is the desktop app for [Kilo](https://kilo.ai), the AI coding agent. It runs
+Semafour is the desktop app for [Kilo](https://kilo.ai), the AI coding agent. It runs
 the Kilo agent locally and brings work sessions, chat, file and git changes, terminals,
 notebooks, Python environments, and local models together in one window.
 
-Kilo Desktop is built with Electron and React, as plugins on a small kernel: every
+Semafour is built with Electron and React, as plugins on a small kernel: every
 feature, the shell included, is a plugin. It runs on macOS, Windows, and Linux.
 
 This repository is public. You can read the code, build it, and report issues.
@@ -13,7 +13,7 @@ This repository is public. You can read the code, build it, and report issues.
 
 - [kilo.ai](https://kilo.ai): Kilo's home page, with [documentation](https://kilo.ai/docs).
 - [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode): the Kilo CLI, VS Code
-  extension, and JetBrains plugin. Kilo Desktop bundles the Kilo CLI and runs it as its
+  extension, and JetBrains plugin. Semafour bundles the Kilo CLI and runs it as its
   agent server.
 - [Kilo Discord](https://kilo.ai/discord): support, questions, and discussion.
 
@@ -25,7 +25,7 @@ download link, and you install the newer DEB over the existing one.
 
 ## Feedback and contributions
 
-- **Found a bug or have an idea?** [Open an issue](https://github.com/Kilo-Org/kilo-desktop/issues/new/choose).
+- **Found a bug or have an idea?** [Open an issue](https://github.com/Kilo-Org/semafour/issues/new/choose).
   The team reviews every issue.
 - **Want to send a pull request?** Pull requests are welcome, but they might not be
   merged: community contributions are not our focus right now. Open an issue first to

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { KiloServer, type ServerConnection } from "@kilo-desktop/plugin-core/contracts";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { KiloServer, type ServerConnection } from "@semafour/plugin-core/contracts";
 
 import type { ChatSelections } from "../selection/chat-selections";
 import type { ChatServices } from "./chat-services";

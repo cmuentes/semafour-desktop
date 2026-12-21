@@ -47,10 +47,7 @@ import { McpConfigReview } from "./McpConfigReview";
 import { mcpConfigPreview } from "./mcp-config-preview";
 import { mcpLaunchCommand, missingCommand } from "./mcp-commands";
 import { MissingCommandAlert, MissingCommandFix, useMissingCommand } from "./MissingCommandHelp";
-import {
-	SettingsPageHeader,
-	SettingsSection,
-} from "@kilo-desktop/ui/components/settings-page-header";
+import { SettingsPageHeader, SettingsSection } from "@semafour/ui/components/settings-page-header";
 import {
 	marketplaceQueryKey,
 	marketplaceQueryOptions,
@@ -71,13 +68,13 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button, buttonVariants } from "@kilo-desktop/ui/components/button";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
-import { Collapsible, CollapsibleContent } from "@kilo-desktop/ui/components/collapsible";
+} from "@semafour/ui/components/alert-dialog";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button, buttonVariants } from "@semafour/ui/components/button";
+import { ExternalLink } from "@semafour/ui/components/external-link";
+import { Collapsible, CollapsibleContent } from "@semafour/ui/components/collapsible";
 import {
 	Command,
 	CommandEmpty,
@@ -85,7 +82,7 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@kilo-desktop/ui/components/command";
+} from "@semafour/ui/components/command";
 import {
 	Dialog,
 	DialogContent,
@@ -93,7 +90,7 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -103,7 +100,7 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	Empty,
 	EmptyContent,
@@ -111,7 +108,7 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 import {
 	Field,
 	FieldContent,
@@ -121,14 +118,10 @@ import {
 	FieldLabel,
 	FieldLegend,
 	FieldSet,
-} from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
+} from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
 import {
 	Select,
 	SelectContent,
@@ -136,18 +129,18 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
+} from "@semafour/ui/components/select";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
 import {
 	SUMMARY_CARD_DETAIL,
 	SUMMARY_CARD_EMPTY,
 	SUMMARY_CARD_FILL,
 	SUMMARY_CARD_SURFACE,
 	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
-import { Toggle } from "@kilo-desktop/ui/components/toggle";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/summary-card";
+import { Toggle } from "@semafour/ui/components/toggle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 const TYPE_OPTIONS: Array<{ value: MarketplaceType; label: string; noun: string }> = [
 	{ value: "agent", label: "Agents", noun: "agents" },

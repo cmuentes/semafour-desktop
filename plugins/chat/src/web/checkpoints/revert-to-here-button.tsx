@@ -1,5 +1,5 @@
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { toast } from "@semafour/ui/components/sonner";
 import { useAui, useAuiState } from "@assistant-ui/react";
 import { Undo2Icon } from "lucide-react";
 import type { FC } from "react";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DESKTOP_CONTEXT_END, DESKTOP_CONTEXT_START } from "@kilo-desktop/plugin-chat/contracts";
+import { DESKTOP_CONTEXT_END, DESKTOP_CONTEXT_START } from "@semafour/plugin-chat/contracts";
 
 import {
 	extractInstructionBlocks,
@@ -42,7 +42,7 @@ describe("extractInstructionBlocks", () => {
 		expect(blocks).toEqual(["Instructions from: /app/AGENTS.md\nUse tabs."]);
 	});
 
-	it("ends a block at Kilo Desktop's context lines, whichever order Kilo joins the prompts in", () => {
+	it("ends a block at Semafour's context lines, whichever order Kilo joins the prompts in", () => {
 		const desktop = [
 			DESKTOP_CONTEXT_START,
 			"Workspace context for this session:",

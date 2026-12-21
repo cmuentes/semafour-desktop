@@ -5,7 +5,7 @@ import {
 	DropdownMenuSub,
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 
 export interface ActionMenuChoice {
 	readonly id: string;

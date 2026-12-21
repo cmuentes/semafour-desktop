@@ -1,5 +1,5 @@
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { LeftSidebar } from "@kilo-desktop/plugin-shell/contracts";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { LeftSidebar } from "@semafour/plugin-shell/contracts";
 
 import { WorkSessions, WorkSessionsWindow } from "../../contracts";
 import { sessionsNeedingAttention } from "../attention/live-activity";

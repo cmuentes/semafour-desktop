@@ -1,5 +1,5 @@
 // Runs in Electron's main process with the app's privileges.
-import { definePlugin, mainHost } from "@kilo-desktop/kernel";
+import { definePlugin, mainHost } from "@semafour/kernel";
 
 import { Counter } from "./contracts.js";
 

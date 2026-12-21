@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, defineEntity, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, defineEntity, method } from "@semafour/kernel";
 
 import { workspaceIdentityColorSchema } from "./identity-color";
 

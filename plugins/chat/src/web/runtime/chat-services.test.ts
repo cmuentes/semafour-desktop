@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { KiloServer, ServerConnection } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { KiloServer, ServerConnection } from "@semafour/plugin-core/contracts";
 
 import { ChatServices, resyncOnceConnected } from "./chat-services";
 import { connectionKey, KiloClients } from "./kilo-client";

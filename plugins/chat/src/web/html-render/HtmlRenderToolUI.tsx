@@ -1,7 +1,7 @@
 import { DownloadIcon, Maximize2Icon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
+import { Button } from "@semafour/ui/components/button";
+import { Skeleton } from "@semafour/ui/components/skeleton";
 
 import { HTML_RENDER_MAX_HEIGHT, readHtmlRenderArgs, type HtmlRenderInput } from "../../contracts";
 import { useLightboxItem, type LightboxItemInput } from "../thread/lightbox/chat-lightbox";

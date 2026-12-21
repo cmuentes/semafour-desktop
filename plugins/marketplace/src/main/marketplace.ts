@@ -1,4 +1,4 @@
-import { KernelError, type DomainObjectMethods, type KernelLogger } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectMethods, type KernelLogger } from "@semafour/kernel";
 
 import {
 	type MarketplaceIncludedItem,

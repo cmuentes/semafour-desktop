@@ -1,5 +1,5 @@
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 export type WizardStep<T extends string> = {
 	id: T;

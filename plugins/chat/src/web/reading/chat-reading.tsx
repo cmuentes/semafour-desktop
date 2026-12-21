@@ -1,7 +1,7 @@
 import { createContext, use, useSyncExternalStore, type ReactNode } from "react";
 
-import { KernelCommand, type DomainObjectAccess, type PluginSdk } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelCommand, type DomainObjectAccess, type PluginSdk } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	Appearance,
 	Navigation,
@@ -11,29 +11,29 @@ import {
 	ReadingUsage,
 	Theme,
 	type ReadingPatch,
-} from "@kilo-desktop/plugin-shell/contracts";
-import { Panes, WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-shell/contracts";
+import { Panes, WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
 import {
 	countBucket,
 	daysSince,
 	durationBucket,
 	roundToTen,
-} from "@kilo-desktop/ui/lib/reading/buckets";
-import { resolveReadingBackground } from "@kilo-desktop/ui/lib/reading/reading-theme";
+} from "@semafour/ui/lib/reading/buckets";
+import { resolveReadingBackground } from "@semafour/ui/lib/reading/reading-theme";
 import {
 	DEFAULT_READING_SETTINGS,
 	type ReadingSettings,
 	type ReadingSettingsPatch,
-} from "@kilo-desktop/ui/lib/reading/settings";
-import type { FocusVisitSummary } from "@kilo-desktop/ui/components/reading/focus-reader";
-import type { ReadingSettingName } from "@kilo-desktop/ui/components/reading/reading-control";
+} from "@semafour/ui/lib/reading/settings";
+import type { FocusVisitSummary } from "@semafour/ui/components/reading/focus-reader";
+import type { ReadingSettingName } from "@semafour/ui/components/reading/reading-control";
 import {
 	readingPresetSavedTitle,
 	readingPresetsControl,
 	type ReadingPresetsControl,
-} from "@kilo-desktop/ui/components/reading/reading-presets";
-import type { ReadingPresetsState } from "@kilo-desktop/ui/lib/reading/presets";
-import { DEFAULT_TEXT_SIZES, type ResolvedColorScheme } from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/components/reading/reading-presets";
+import type { ReadingPresetsState } from "@semafour/ui/lib/reading/presets";
+import { DEFAULT_TEXT_SIZES, type ResolvedColorScheme } from "@semafour/ui/themes/theme-tokens";
 
 import { ChatFocus, type ChatFocusSession, type FocusEntrySource } from "./chat-focus";
 import type { ChatSaved } from "../saved/chat-saved";

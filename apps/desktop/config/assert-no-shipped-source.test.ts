@@ -31,21 +31,21 @@ const cleanBuild = [
 	".vite/build/preload.cjs",
 	".vite/renderer/main_window/index.html",
 	".vite/renderer/main_window/assets/index.js",
-	"node_modules/@kilo-desktop/plugin-workspaces/package.json",
-	"node_modules/@kilo-desktop/plugin-workspaces/plugin.json",
-	"node_modules/@kilo-desktop/plugin-workspaces/drizzle/0000_init.sql",
-	"node_modules/@kilo-desktop/plugin-terminal/plugin.json",
-	"node_modules/@kilo-desktop/plugin-notebook/build/notebook/index.js",
+	"node_modules/@semafour/plugin-workspaces/package.json",
+	"node_modules/@semafour/plugin-workspaces/plugin.json",
+	"node_modules/@semafour/plugin-workspaces/drizzle/0000_init.sql",
+	"node_modules/@semafour/plugin-terminal/plugin.json",
+	"node_modules/@semafour/plugin-notebook/build/notebook/index.js",
 ];
 
 const workspacePackageNames = [
-	"@kilo-desktop/e2e",
-	"@kilo-desktop/kernel",
-	"@kilo-desktop/plugin-agent",
-	"@kilo-desktop/plugin-notebook",
-	"@kilo-desktop/plugin-terminal",
-	"@kilo-desktop/plugin-workspaces",
-	"@kilo-desktop/ui",
+	"@semafour/e2e",
+	"@semafour/kernel",
+	"@semafour/plugin-agent",
+	"@semafour/plugin-notebook",
+	"@semafour/plugin-terminal",
+	"@semafour/plugin-workspaces",
+	"@semafour/ui",
 	"@opencode-ai/sdk",
 ];
 
@@ -81,19 +81,19 @@ describe("assertNoShippedSource", () => {
 	it("rejects TypeScript source and sourcemaps in workspace packages", async () => {
 		const buildPath = makeBuildPath([
 			...cleanBuild,
-			"node_modules/@kilo-desktop/plugin-agent/src/main/KiloServerManager.ts",
-			"node_modules/@kilo-desktop/ui/src/button.tsx",
-			"node_modules/@kilo-desktop/plugin-notebook/build/notebook/index.js.map",
+			"node_modules/@semafour/plugin-agent/src/main/KiloServerManager.ts",
+			"node_modules/@semafour/ui/src/button.tsx",
+			"node_modules/@semafour/plugin-notebook/build/notebook/index.js.map",
 		]);
 
 		const failure = check(buildPath);
 
 		await expect(failure).rejects.toThrow(
-			path.join("@kilo-desktop", "plugin-agent", "src", "main", "KiloServerManager.ts"),
+			path.join("@semafour", "plugin-agent", "src", "main", "KiloServerManager.ts"),
 		);
-		await expect(failure).rejects.toThrow(path.join("@kilo-desktop", "ui", "src", "button.tsx"));
+		await expect(failure).rejects.toThrow(path.join("@semafour", "ui", "src", "button.tsx"));
 		await expect(failure).rejects.toThrow(
-			path.join("@kilo-desktop", "plugin-notebook", "build", "notebook", "index.js.map"),
+			path.join("@semafour", "plugin-notebook", "build", "notebook", "index.js.map"),
 		);
 	});
 
@@ -114,8 +114,8 @@ describe("assertNoShippedSource", () => {
 			...cleanBuild,
 			"node_modules/zod/src/index.ts",
 			"node_modules/@sentry/core/build/esm/index.js.map",
-			"node_modules/@kilo-desktop/kernel/node_modules/picomatch/index.d.ts",
-			"node_modules/@kilo-desktop/kernel/node_modules/picomatch/index.js.map",
+			"node_modules/@semafour/kernel/node_modules/picomatch/index.d.ts",
+			"node_modules/@semafour/kernel/node_modules/picomatch/index.js.map",
 		]);
 
 		await expect(check(buildPath)).resolves.toBeUndefined();
@@ -124,7 +124,7 @@ describe("assertNoShippedSource", () => {
 	it("summarises long offender lists instead of listing every file", async () => {
 		const offenders = Array.from(
 			{ length: 25 },
-			(_, index) => `node_modules/@kilo-desktop/ui/src/file-${String(index).padStart(2, "0")}.ts`,
+			(_, index) => `node_modules/@semafour/ui/src/file-${String(index).padStart(2, "0")}.ts`,
 		);
 		const buildPath = makeBuildPath([...cleanBuild, ...offenders]);
 

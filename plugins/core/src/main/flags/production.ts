@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { KernelApp, mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelApp, mainHost, type PluginSdk } from "@semafour/kernel";
 
 import { ANONYMOUS_CONTEXT } from "./context";
 import { DefaultsOnlyProvider } from "./defaults-provider";

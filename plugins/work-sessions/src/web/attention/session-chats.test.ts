@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ChatActivity, ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { ChatActivity, ChatSummary } from "@semafour/plugin-core/contracts";
 import type { WorkSession } from "../../contracts";
 
 import {

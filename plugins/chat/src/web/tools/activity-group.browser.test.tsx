@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { KernelProvider } from "@kilo-desktop/kernel/web";
+import { KernelProvider } from "@semafour/kernel/web";
 
 import { renderInKernel } from "../../test/kernel-harness";
 

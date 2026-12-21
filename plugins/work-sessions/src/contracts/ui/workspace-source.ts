@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
 
 import type { Workspace } from "../model/workspaces";
 

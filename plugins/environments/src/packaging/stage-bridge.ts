@@ -11,7 +11,7 @@
  *   resources/bridge/python/...
  *   resources/bridge/...
  *
- * Staging also adds one file of its own, `python/condarc.d/kilo-desktop-ssl-verify.yml`
+ * Staging also adds one file of its own, `python/condarc.d/semafour-ssl-verify.yml`
  * (see {@link applySslVerifyDefault}).
  */
 
@@ -61,8 +61,8 @@ function stateFilePath(resourceRoot: string): string {
  * already ships its own rule there (`anaconda-desktop-bridge.yml`).
  */
 const PAYLOAD_CONDARC_D = path.join("python", "condarc.d");
-const SSL_VERIFY_DEFAULT_FILE = "kilo-desktop-ssl-verify.yml";
-const SSL_VERIFY_DEFAULT = `# Written by kilo-desktop's stage-bridge.ts. Remove once the bridge payload ships this default.
+const SSL_VERIFY_DEFAULT_FILE = "semafour-ssl-verify.yml";
+const SSL_VERIFY_DEFAULT = `# Written by semafour's stage-bridge.ts. Remove once the bridge payload ships this default.
 # Validates TLS against the operating-system certificate store instead of the bundled
 # certifi list, so HTTPS-inspecting corporate proxies with an OS-trusted CA work.
 ssl_verify: truststore

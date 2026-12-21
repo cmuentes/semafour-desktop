@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import type { PluginEntry } from "@kilo-desktop/kernel";
-import { modelKey, type ModelInfo, type ModelsState } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginEntry } from "@semafour/kernel";
+import { modelKey, type ModelInfo, type ModelsState } from "@semafour/plugin-core/contracts";
 
 import { ModelSource, type ModelSourceImplementation, type ModelSourceState } from "../contracts";
 import { TEST_MODELS } from "../test/fake-core";
@@ -12,7 +12,7 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-const LOCAL = "kilo-desktop-model-server";
+const LOCAL = "semafour-model-server";
 
 function deferred() {
 	let resolve!: () => void;

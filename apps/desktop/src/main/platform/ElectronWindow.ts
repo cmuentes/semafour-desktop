@@ -2,13 +2,13 @@ import path from "node:path";
 
 import { app, BrowserWindow, screen, type BrowserWindowConstructorOptions } from "electron";
 
-import { DEFAULT_APP_THEME_PREFERENCES, getThemeChrome } from "@kilo-desktop/ui/themes/app-themes";
+import { DEFAULT_APP_THEME_PREFERENCES, getThemeChrome } from "@semafour/ui/themes/app-themes";
 import {
 	chromeFor,
 	TRANSPARENT_WINDOW_BACKGROUND,
 	windowBackgroundFor,
 	type ThemeChromeColors,
-} from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/themes/theme-tokens";
 
 import type { EmbeddedWebHost } from "./embedded-web-host.js";
 import { BROWSER_PARTITION } from "./ElectronBrowserHost.js";
@@ -216,7 +216,7 @@ export class ElectronWindow {
 			},
 		});
 		// The renderer's static <title> would otherwise replace the per-track app
-		// name (e.g. "Kilo Preview"); titles change only through `setTitle`.
+		// name (e.g. "Semafour Preview"); titles change only through `setTitle`.
 		window.on("page-title-updated", (event) => event.preventDefault());
 		window.webContents.on("will-attach-webview", (event, webPreferences, params) => {
 			if (params.partition !== BROWSER_PARTITION || params.preload) {

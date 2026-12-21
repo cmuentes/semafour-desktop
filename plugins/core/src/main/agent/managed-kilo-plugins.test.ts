@@ -45,7 +45,7 @@ describe("managed Kilo plugins", () => {
 		await mkdir(legacyDirectory, { recursive: true });
 		await writeFile(
 			path.join(legacyDirectory, "anaconda-notebooks.ts"),
-			"// Kilo Desktop managed plugin: notebook/notebooks\nexport default {};\n",
+			"// Semafour managed plugin: notebook/notebooks\nexport default {};\n",
 		);
 		await writeFile(path.join(legacyDirectory, "anaconda-desktop-caller-context.js"), "");
 		await writeFile(path.join(legacyDirectory, "anaconda-mine.ts"), "export default {};\n");
@@ -62,7 +62,7 @@ describe("managed Kilo plugins", () => {
 		await mkdir(path.join(legacyDirectory, "anaconda-000-stray.ts"), { recursive: true });
 		await writeFile(
 			path.join(legacyDirectory, "anaconda-notebooks.ts"),
-			"// Kilo Desktop managed plugin: notebook/notebooks\nexport default {};\n",
+			"// Semafour managed plugin: notebook/notebooks\nexport default {};\n",
 		);
 		await writeFile(path.join(legacyDirectory, "anaconda-desktop-caller-context.js"), "");
 

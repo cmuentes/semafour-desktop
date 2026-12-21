@@ -1,4 +1,4 @@
-import { KernelKeybindings, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelKeybindings, type PluginSdk } from "@semafour/kernel";
 
 import { adoptionStore } from "../storage/stores";
 

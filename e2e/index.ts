@@ -1,7 +1,7 @@
 /**
  * Public entry for plugin e2e suites.
  *
- * Plugins import `test` / `expect` from `@kilo-desktop/e2e` and
+ * Plugins import `test` / `expect` from `@semafour/e2e` and
  * extend with their own page objects — see .agents/skills/write-e2e-test/SKILL.md.
  */
 export {

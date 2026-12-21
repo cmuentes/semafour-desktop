@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
 
 import type { Pane } from "../../contracts";
 import { closedChatsOf } from "./closed-chats";

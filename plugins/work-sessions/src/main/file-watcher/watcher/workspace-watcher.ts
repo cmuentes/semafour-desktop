@@ -1,4 +1,4 @@
-import type { KernelLogger as MainSdkLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger as MainSdkLogger } from "@semafour/kernel";
 
 import {
 	type FileChange,

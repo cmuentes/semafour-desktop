@@ -1,5 +1,5 @@
-import type { KernelLogger } from "@kilo-desktop/kernel";
-import { createGitClient, type GitClient } from "@kilo-desktop/git-client";
+import type { KernelLogger } from "@semafour/kernel";
+import { createGitClient, type GitClient } from "@semafour/git-client";
 
 /** `GitClient` minus what kilo.git does not use; new `GitClient` members join the slice automatically. */
 export type GitClientSlice = Omit<GitClient, "path" | "satisfies" | "symbolicRef">;

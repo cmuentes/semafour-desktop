@@ -9,16 +9,11 @@ import {
 } from "@tanstack/react-router";
 import { XIcon } from "lucide-react";
 
-import { RenderContribution } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Dialog, DialogClose, DialogContent } from "@kilo-desktop/ui/components/dialog";
-import {
-	Empty,
-	EmptyDescription,
-	EmptyHeader,
-	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+import { RenderContribution } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
+import { Dialog, DialogClose, DialogContent } from "@semafour/ui/components/dialog";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@semafour/ui/components/empty";
 import {
 	SettingsPageHeader,
 	SettingsSectionProvider,
@@ -27,7 +22,7 @@ import {
 	SettingsHeaderSlotsProvider,
 	createSettingsTrailStore,
 	type SettingsTargetState,
-} from "@kilo-desktop/ui/components/settings-page-header";
+} from "@semafour/ui/components/settings-page-header";
 
 import type { SettingsSectionImplementation } from "../../contracts";
 import {

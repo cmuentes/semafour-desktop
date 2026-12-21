@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelKeybindings } from "@kilo-desktop/kernel";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import { KernelKeybindings } from "@semafour/kernel";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import { renderWorkSessions } from "../../testing";
 

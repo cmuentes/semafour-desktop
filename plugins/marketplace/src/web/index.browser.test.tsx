@@ -3,11 +3,11 @@ import { cleanup, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { type KernelLogger } from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import { KernelProvider } from "@kilo-desktop/kernel/web";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+import { type KernelLogger } from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import { KernelProvider } from "@semafour/kernel/web";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import { MARKETPLACE_DEFINITIONS } from "../contracts/index";

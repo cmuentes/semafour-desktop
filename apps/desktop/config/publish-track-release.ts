@@ -289,7 +289,7 @@ export async function reconcileReleaseSboms(
 			`Release ${releaseId} is already published, and immutable releases cannot drop assets. Reconciling SBOMs has to happen before publication.`,
 		);
 	}
-	const prefix = `kilo-desktop_${version}_`;
+	const prefix = `semafour_${version}_`;
 	const managedSbom = /^((?:darwin|win32|linux)-(?:x64|arm64))\.sbom\.(?:cyclonedx|spdx)\.json$/;
 	const staleIds: number[] = [];
 	const published = new Set(publishedPlatforms);

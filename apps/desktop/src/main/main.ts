@@ -1,6 +1,6 @@
 import { app } from "electron";
 
-import { BUNDLED_PLUGINS, protocolSchemes } from "@kilo-desktop/bundled-plugins";
+import { BUNDLED_PLUGINS, protocolSchemes } from "@semafour/bundled-plugins";
 
 import { KernelApplication } from "./kernel/KernelApplication.js";
 import { hasForbiddenDebugArgs } from "./platform/debug-args.js";
@@ -48,7 +48,7 @@ if (electronSquirrelStartup) {
 	registerDesktopSchemes(protocolSchemes(BUNDLED_PLUGINS));
 
 	void new KernelApplication(preferences).start().catch((error: unknown) => {
-		createLogger("startup").error("Kilo Desktop failed to start.", error);
+		createLogger("startup").error("Semafour failed to start.", error);
 		process.exitCode = 1;
 	});
 }

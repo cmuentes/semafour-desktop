@@ -1,10 +1,10 @@
 import { FolderIcon, FolderPlusIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { DEFAULT_WORKSPACE_IDENTITY_COLOR } from "../../../contracts";
-import { KiloLogo } from "@kilo-desktop/ui/components/brand/kilo-logo";
+import { KiloLogo } from "@semafour/ui/components/brand/kilo-logo";
 import type { WorkspaceDraft } from "../new-folder-context";
 import { FLOW, workspaceFlow } from "./workspace-flow";
 

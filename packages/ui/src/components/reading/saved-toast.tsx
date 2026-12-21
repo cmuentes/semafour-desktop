@@ -1,8 +1,8 @@
 import { CheckIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState, type FC, type FocusEvent, type PointerEvent } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { cn } from "@semafour/ui/lib/utils";
 
 export interface SavedToastProps {
 	readonly message: string;

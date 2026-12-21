@@ -13,26 +13,22 @@ import {
 	type DomainObjectProvider,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import { CHAT_DEFINITIONS } from "@kilo-desktop/plugin-chat/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import {
-	CORE_DEFINITIONS,
-	KiloAccount,
-	type AccountState,
-} from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
+} from "@semafour/kernel";
+import { createTestKernelPair } from "@semafour/kernel/testing";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import { CHAT_DEFINITIONS } from "@semafour/plugin-chat/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS, KiloAccount, type AccountState } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
 import {
 	Navigation,
 	SettingsSection,
 	SHELL_DEFINITIONS,
 	Theme,
 	type SettingsSectionImplementation,
-} from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	PaneKind,
 	WORK_SESSIONS_DEFINITIONS,
@@ -40,9 +36,9 @@ import {
 	type Pane,
 	type PaneImplementation,
 	type PaneProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { SettingsSectionProvider } from "@kilo-desktop/ui/components/settings-page-header";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/plugin-work-sessions/contracts";
+import { SettingsSectionProvider } from "@semafour/ui/components/settings-page-header";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import {

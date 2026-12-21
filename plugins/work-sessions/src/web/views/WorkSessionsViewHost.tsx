@@ -1,7 +1,7 @@
 import { ExternalLinkIcon, Minimize2Icon, PanelLeftCloseIcon } from "lucide-react";
 import { useSyncExternalStore, type FC } from "react";
 
-import { KernelWindows, type Contribution, type WindowViewProps } from "@kilo-desktop/kernel";
+import { KernelWindows, type Contribution, type WindowViewProps } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useContextKey,
@@ -10,16 +10,16 @@ import {
 	useExtensions,
 	useKernel,
 	useSdk,
-} from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/empty";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import {
 	OPEN_WORK_SESSION_COMMAND,

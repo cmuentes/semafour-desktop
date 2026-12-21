@@ -5,11 +5,11 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
-import { createGitClient } from "@kilo-desktop/git-client";
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
-import type { VcsImplementation, WorkSession } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { createMemoryStorage } from "@semafour/kernel/testing";
+import { createGitClient } from "@semafour/git-client";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
+import type { VcsImplementation, WorkSession } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	bootGitMain,

@@ -21,11 +21,11 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { BUNDLED_PLUGINS, withEntries, type BundledPlugin } from "@kilo-desktop/bundled-plugins";
-import { entriesWithout, pluginRemovals } from "@kilo-desktop/bundled-plugins/testing";
-import type { KernelLogger } from "@kilo-desktop/kernel";
-import { createTestKernelPair, type TestKernelPair } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, KernelRoot } from "@kilo-desktop/kernel/web";
+import { BUNDLED_PLUGINS, withEntries, type BundledPlugin } from "@semafour/bundled-plugins";
+import { entriesWithout, pluginRemovals } from "@semafour/bundled-plugins/testing";
+import type { KernelLogger } from "@semafour/kernel";
+import { createTestKernelPair, type TestKernelPair } from "@semafour/kernel/testing";
+import { KernelProvider, KernelRoot } from "@semafour/kernel/web";
 
 import { WEB_ENTRIES } from "./plugins";
 

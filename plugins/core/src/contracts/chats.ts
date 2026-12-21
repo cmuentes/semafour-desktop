@@ -6,13 +6,13 @@ import {
 	defineEntity,
 	implementation,
 	method,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { modelRefSchema } from "./models";
 
 /**
  * Chats are Kilo sessions: the ones this app created on the Kilo server (and
- * their subagent chats). Each carries the app's `kilo-desktop` stamp
+ * their subagent chats). Each carries the app's `semafour` stamp
  * (`chat-stamp.ts`); kilo.core owns its format but treats the work session
  * and workspace ids in it as opaque.
  */

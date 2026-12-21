@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { modelDisplayName } from "./models/model-format";
 import { LOCAL_MODEL_LOADING_TITLE } from "./local-model-loading-copy";

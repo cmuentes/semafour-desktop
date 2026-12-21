@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 /** True in a window while a work session is open. */
 export const WORK_SESSION_ACTIVE_KEY = "kilo.work-sessions/workSessionActive";

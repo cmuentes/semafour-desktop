@@ -7,9 +7,9 @@ import {
 	KernelUpdater,
 	type DomainObjectProvider,
 	type UpdaterState,
-} from "@kilo-desktop/kernel";
-import { KiloServer, type ServerStatus } from "@kilo-desktop/plugin-core/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/kernel";
+import { KiloServer, type ServerStatus } from "@semafour/plugin-core/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { Main } from "../../contracts";
 import { contributor, renderShell } from "../../testing";
@@ -142,7 +142,7 @@ describe("MovedToV2Dialog", () => {
 			.element(dialog.getByText("You've already started migrating to Kilo V2"))
 			.toBeVisible();
 		await expect
-			.element(dialog.getByText(/Update Kilo Desktop to continue with Kilo V2\./))
+			.element(dialog.getByText(/Update Semafour to continue with Kilo V2\./))
 			.toBeVisible();
 		await expect.element(page.getByTestId("moved-to-v2-v1-notice")).toBeVisible();
 		await expect
@@ -251,8 +251,8 @@ describe("MovedToV2Dialog", () => {
 		await expect.element(confirmDialog).not.toBeInTheDocument();
 	});
 
-	it("offers Download Kilo Desktop V2 on platforms that download updates in the browser", async () => {
-		const downloadUrl = "https://updates.example.com/kilo-desktop_2.0.0_amd64.deb";
+	it("offers Download Semafour V2 on platforms that download updates in the browser", async () => {
+		const downloadUrl = "https://updates.example.com/semafour_2.0.0_amd64.deb";
 		const available: UpdaterState = {
 			...IDLE_UPDATER_STATE,
 			status: "available",
@@ -263,19 +263,19 @@ describe("MovedToV2Dialog", () => {
 
 		await expect
 			.element(page.getByTestId("moved-to-v2-update-download"))
-			.toHaveTextContent("Download Kilo Desktop V2");
+			.toHaveTextContent("Download Semafour V2");
 		await page.getByTestId("moved-to-v2-update-download").click();
 		await vi.waitFor(() => expect(openExternal).toHaveBeenCalledWith(downloadUrl));
 	});
 
-	it("offers Download Kilo Desktop V2 when the updater is unavailable", async () => {
+	it("offers Download Semafour V2 when the updater is unavailable", async () => {
 		const { openExternal } = await bootMovedToV2Shell({ updaterState: null });
 
 		await expect.element(page.getByTestId("moved-to-v2-dialog")).toBeVisible();
 		await expect.element(page.getByTestId("moved-to-v2-update-check")).not.toBeInTheDocument();
 		await expect
 			.element(page.getByTestId("moved-to-v2-update-download"))
-			.toHaveTextContent("Download Kilo Desktop V2");
+			.toHaveTextContent("Download Semafour V2");
 		await page.getByTestId("moved-to-v2-update-download").click();
 		await vi.waitFor(() => expect(openExternal).toHaveBeenCalledWith(STABLE_DOWNLOADS_URL));
 		await expect.element(page.getByTestId("moved-to-v2-restore-steps")).toBeVisible();

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { defineDomainObject, defineEntity, method } from "@kilo-desktop/kernel";
-import { chatModelSchema, chatSummarySchema } from "@kilo-desktop/plugin-core/contracts";
+import { defineDomainObject, defineEntity, method } from "@semafour/kernel";
+import { chatModelSchema, chatSummarySchema } from "@semafour/plugin-core/contracts";
 
 /** One work session, resolved by `kilo.work-sessions/work-sessions`; keyed by its id. */
 export const WorkSessionEntity = defineEntity({

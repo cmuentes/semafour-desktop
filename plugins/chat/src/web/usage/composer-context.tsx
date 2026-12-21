@@ -2,10 +2,10 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { Progress } from "@kilo-desktop/ui/components/progress";
-import { Separator } from "@kilo-desktop/ui/components/separator";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
+import { Progress } from "@semafour/ui/components/progress";
+import { Separator } from "@semafour/ui/components/separator";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	formatCompactCount,

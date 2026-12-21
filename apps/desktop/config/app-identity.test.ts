@@ -10,39 +10,39 @@ import {
 describe("app identity", () => {
 	it("isolates the development environment", () => {
 		expect(getAppIdentity("development")).toEqual({
-			appBundleId: "ai.kilo.desktop.dev",
+			appBundleId: "app.semafour.dev",
 			environment: "development",
-			executableName: "kilo-desktop-dev",
-			productName: "Kilo Dev",
-			setupExecutableName: "Kilo-Dev-Setup.exe",
-			squirrelName: "KiloDesktopDev",
-			userDataName: "Kilo Desktop Dev",
-			windowsAppUserModelId: "com.squirrel.KiloDesktopDev.kilo-desktop-dev",
+			executableName: "semafour-dev",
+			productName: "Semafour Dev",
+			setupExecutableName: "Semafour-Dev-Setup.exe",
+			squirrelName: "SemafourDev",
+			userDataName: "Semafour Dev",
+			windowsAppUserModelId: "com.squirrel.SemafourDev.semafour-dev",
 		});
 	});
 
-	it.each(["preview", "stable"] as const)("installs %s as the one Kilo app", (environment) => {
+	it.each(["preview", "stable"] as const)("installs %s as the one Semafour app", (environment) => {
 		expect(getAppIdentity(environment)).toEqual({
-			appBundleId: "ai.kilo.desktop",
+			appBundleId: "app.semafour",
 			environment,
-			executableName: "kilo-desktop",
-			productName: "Kilo",
-			setupExecutableName: "Kilo-Setup.exe",
-			squirrelName: "KiloDesktop",
-			userDataName: "Kilo Desktop",
-			windowsAppUserModelId: "com.squirrel.KiloDesktop.kilo-desktop",
+			executableName: "semafour",
+			productName: "Semafour",
+			setupExecutableName: "Semafour-Setup.exe",
+			squirrelName: "Semafour",
+			userDataName: "Semafour",
+			windowsAppUserModelId: "com.squirrel.Semafour.semafour",
 		});
 	});
 
 	it.each([
-		["stable", "1.2.3", "x64", "Kilo-1.2.3-x64-Setup.exe"],
+		["stable", "1.2.3", "x64", "Semafour-1.2.3-x64-Setup.exe"],
 		[
 			"preview",
 			"1.2.3-preview-260101-12345",
 			"arm64",
-			"Kilo-1.2.3-preview-260101-12345-arm64-Setup.exe",
+			"Semafour-1.2.3-preview-260101-12345-arm64-Setup.exe",
 		],
-		["development", "0.0.0", "x64", "Kilo-Dev-0.0.0-x64-Setup.exe"],
+		["development", "0.0.0", "x64", "Semafour-Dev-0.0.0-x64-Setup.exe"],
 	] as const)(
 		"versions the %s Windows installer file name",
 		(environment, version, arch, expected) => {
@@ -53,8 +53,8 @@ describe("app identity", () => {
 	);
 
 	it("uses track-specific DMG volume titles", () => {
-		expect(getDmgVolumeTitle("preview")).toBe("Kilo Preview");
-		expect(getDmgVolumeTitle("stable")).toBe("Kilo");
+		expect(getDmgVolumeTitle("preview")).toBe("Semafour Preview");
+		expect(getDmgVolumeTitle("stable")).toBe("Semafour");
 	});
 });
 

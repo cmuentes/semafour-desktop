@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Contribution, QualifiedId } from "@kilo-desktop/kernel";
+import type { Contribution, QualifiedId } from "@semafour/kernel";
 
 import {
 	McpApp,

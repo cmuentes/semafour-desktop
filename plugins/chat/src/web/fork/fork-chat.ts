@@ -1,6 +1,6 @@
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Panes, WorkSessions } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { Panes, WorkSessions } from "@semafour/plugin-work-sessions/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { AGENT_PANE_KIND, chatPaneObject } from "../../contracts";
 

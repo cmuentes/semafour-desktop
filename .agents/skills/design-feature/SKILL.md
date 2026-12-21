@@ -1,7 +1,7 @@
 ---
 name: design-feature
 description: >-
-  Design a Kilo Desktop feature in plugin building blocks — plugins, domain
+  Design a Semafour feature in plugin building blocks — plugins, domain
   objects, entities, extension points, contributions, commands, context
   keys, daemons, flags — before writing code. Use at the start of any new
   feature, change to a user-facing surface, or cross-plugin behaviour, when
@@ -11,7 +11,7 @@ description: >-
 
 # Design a feature in building blocks
 
-Every feature in Kilo Desktop is built from the same blocks the kernel offers.
+Every feature in Semafour is built from the same blocks the kernel offers.
 Decide which blocks a feature uses **before** writing code, write the result
 down, then build it (with the `write-plugin` skill for plugin work and the
 `tdd` skill for logic).

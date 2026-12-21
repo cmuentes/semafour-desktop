@@ -22,7 +22,7 @@ Declare it in `plugin.json` and define it in `src/contracts`:
 
 ```ts
 import { z } from "zod";
-import { defineDomainObject, method, type PluginDefinitions } from "@kilo-desktop/kernel";
+import { defineDomainObject, method, type PluginDefinitions } from "@semafour/kernel";
 
 export const Greetings = defineDomainObject({
 	id: "example.hello/greetings",
@@ -175,10 +175,10 @@ from the owner's `./contracts`.
 
 ## From React
 
-`@kilo-desktop/kernel/web` has hooks that follow providers and state:
+`@semafour/kernel/web` has hooks that follow providers and state:
 
 ```tsx
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 
 const selectCount = (state: GreetingsState) => state.count; // stable selector
 
@@ -214,7 +214,7 @@ declared by the plugin that owns it and resolved by that plugin's collection:
 ```
 
 ```ts
-import { defineEntity, ref, isRef } from "@kilo-desktop/kernel";
+import { defineEntity, ref, isRef } from "@semafour/kernel";
 
 export const Chat = defineEntity({ id: "kilo.core/chat" });
 export const Chats = defineDomainObject({
@@ -238,7 +238,7 @@ plugin never share an id.
 
 Drag and drop uses references directly: `dragSourceProps([chatRef])` on the
 source, `useDropTarget({ accepts: [Chat], onDrop: (refs) => … })` on the
-target (both from `@kilo-desktop/kernel/web`).
+target (both from `@semafour/kernel/web`).
 
 ## Kernel domain objects
 
@@ -250,7 +250,7 @@ The kernel provides `kernel/app` (phase, version, quit), `kernel/plugins`
 `kernel/keybindings`, `kernel/domain-objects` and `kernel/extensions`
 (introspection for developer tooling), the product vocabulary below, and the
 permissioned host primitives listed in the
-[README](./README.md#permissions). Import them from `@kilo-desktop/kernel`
+[README](./README.md#permissions). Import them from `@semafour/kernel`
 (`KernelApp`, `KernelWindows`, …).
 
 ### Identity, flags and telemetry

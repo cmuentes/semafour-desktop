@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { isPluginId } from "@kilo-desktop/kernel";
+import { isPluginId } from "@semafour/kernel";
 
 import { BusinessError } from "./BusinessError.js";
 

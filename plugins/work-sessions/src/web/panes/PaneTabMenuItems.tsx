@@ -1,5 +1,5 @@
-import { useExtensions, useKernel } from "@kilo-desktop/kernel/web";
-import { ActionMenuGroups } from "@kilo-desktop/ui/components/action-menu-groups";
+import { useExtensions, useKernel } from "@semafour/kernel/web";
+import { ActionMenuGroups } from "@semafour/ui/components/action-menu-groups";
 import {
 	DropdownMenuGroup,
 	DropdownMenuItem,
@@ -7,7 +7,7 @@ import {
 	DropdownMenuSub,
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 
 import {
 	CLOSE_ALL_PANES_COMMAND,

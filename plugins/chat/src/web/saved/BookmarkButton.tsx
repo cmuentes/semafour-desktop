@@ -2,10 +2,10 @@ import { useAuiState, type AssistantState } from "@assistant-ui/react";
 import { BookmarkIcon } from "lucide-react";
 import type { FC } from "react";
 
-import { useKernel } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useKernel } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { CHAT_BOOKMARK_SOURCE } from "./saved-anchor";
 import { useChatSavedItems, useSavedLayer } from "./saved-layer";

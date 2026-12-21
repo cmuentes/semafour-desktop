@@ -7,9 +7,9 @@ import {
 	useAuiState,
 	useAui,
 } from "@assistant-ui/react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useFileObjectUrl } from "./file-object-url";
 import { useLightboxItem, type LightboxItemInput } from "./lightbox/chat-lightbox";

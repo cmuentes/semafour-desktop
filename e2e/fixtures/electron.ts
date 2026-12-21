@@ -22,7 +22,7 @@ import { ConsoleLogCollector } from "../utils/console-log-collector.js";
 import { packagedExecutable } from "../utils/paths.js";
 
 // Must match DESKTOP_PRODUCTION_SCHEME in apps/desktop ElectronProtocol.ts.
-const DESKTOP_URL_PREFIX = "kilo-desktop://";
+const DESKTOP_URL_PREFIX = "semafour://";
 const MAIN_WINDOW_TIMEOUT_MS = 30_000;
 const WORKER_APP_TIMEOUT_MS = 360_000;
 const CLOSE_TIMEOUT_MS = 10_000;

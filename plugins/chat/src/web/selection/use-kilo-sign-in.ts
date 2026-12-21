@@ -1,6 +1,6 @@
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { KiloAccount, type AccountState } from "@kilo-desktop/plugin-core/contracts";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { KiloAccount, type AccountState } from "@semafour/plugin-core/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 /** kilo.shell's settings section for the Kilo account. */
 export const ACCOUNT_SETTINGS_SECTION = "kilo.shell/account";

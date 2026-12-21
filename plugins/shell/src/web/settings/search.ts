@@ -1,5 +1,5 @@
-import type { Contribution } from "@kilo-desktop/kernel";
-import { useExtensions } from "@kilo-desktop/kernel/web";
+import type { Contribution } from "@semafour/kernel";
+import { useExtensions } from "@semafour/kernel/web";
 
 import { Setting } from "../../contracts";
 import type { SettingsSectionContribution } from "./sections";

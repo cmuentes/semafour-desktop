@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { RenderContribution } from "@kilo-desktop/kernel/web";
+import { RenderContribution } from "@semafour/kernel/web";
 import {
 	WorkSessionDecoration,
 	WorkSessionFacet,
 	type WorkSession,
 	type WorkSessionDecorationProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import type { PullRequestEntry, PullRequestsState } from "../../contracts";
 import {

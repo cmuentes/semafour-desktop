@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 /**
  * The Thinking Machines brand mark (four corner brackets, matching

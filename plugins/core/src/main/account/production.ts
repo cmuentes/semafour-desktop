@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type PluginSdk } from "@semafour/kernel";
 
 import { KILO_TERMS_VERSION } from "../../contracts";
 import { isE2eSignedIn, withE2eIdentity } from "./e2e-identity";

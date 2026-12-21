@@ -46,8 +46,8 @@ A contribution has two halves:
 
 ```ts
 // src/web/index.ts
-import { definePlugin } from "@kilo-desktop/kernel";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 
 export const helloWebEntry = definePlugin({
 	register(sdk) {
@@ -141,11 +141,7 @@ sdk.extensions.implement(StatusBarItem, "server", {
    ```ts
    import type { ComponentType } from "react";
    import { z } from "zod";
-   import {
-   	defineExtensionPoint,
-   	implementation,
-   	type PluginDefinitions,
-   } from "@kilo-desktop/kernel";
+   import { defineExtensionPoint, implementation, type PluginDefinitions } from "@semafour/kernel";
 
    export const SupportRow = defineExtensionPoint({
    	id: "acme.about/support-row",

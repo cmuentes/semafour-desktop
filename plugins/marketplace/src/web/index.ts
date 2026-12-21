@@ -1,5 +1,5 @@
-import { definePlugin } from "@kilo-desktop/kernel";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 import { StoreIcon } from "lucide-react";
 
 import { MARKETPLACE_SETTINGS_SECTION } from "../contracts/index";

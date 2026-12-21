@@ -1,5 +1,5 @@
-import { KernelIdentity, type Account, type DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelIdentity, type Account, type DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
 
 import { item, type DetailItem } from "./diagnostics-summary";
 import { ownerRef } from "./domain-model";

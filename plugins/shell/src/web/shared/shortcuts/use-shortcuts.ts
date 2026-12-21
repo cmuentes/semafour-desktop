@@ -5,13 +5,13 @@ import {
 	KernelKeybindings,
 	type CommandContribution,
 	type KeybindingResolution,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	useDomainObject,
 	useDomainObjectState,
 	useKernel,
 	type RendererKernel,
-} from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel/web";
 
 const EMPTY_OVERRIDES: Readonly<Record<string, string | null>> = {};
 const selectOverrides = (state: { overrides: Readonly<Record<string, string | null>> }) =>

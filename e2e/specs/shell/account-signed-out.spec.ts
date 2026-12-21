@@ -13,22 +13,19 @@ test.beforeEach(async ({ appShellPage, accountPage }) => {
 });
 
 test.describe("Account settings signed out @smoke", () => {
-	test("verifies kilo row when not signed in", async ({ accountPage }) => {
-		await accountPage.verifyKiloRowTitle();
-		await accountPage.verifyKiloSignedOutStatus();
-		await accountPage.verifySignInButtonEnabled();
-		await accountPage.verifySignOutButtonHidden();
-		await accountPage.verifyKiloRowCollapsed();
+	test("does not offer Kilo sign-in", async ({ accountPage }) => {
+		await accountPage.verifyKiloAccountAbsent();
 	});
 
-	test("verifies account state after reopening settings", async ({ appShellPage, accountPage }) => {
+	test("stays without a Kilo account after reopening settings", async ({
+		appShellPage,
+		accountPage,
+	}) => {
 		await appShellPage.leaveSettings();
 		await appShellPage.verifyShellIsLoaded();
 		await appShellPage.openSettings();
 		await appShellPage.openAccountSettings();
 		await accountPage.waitForAccountSettled();
-		await accountPage.verifyKiloSignedOutStatus();
-		await accountPage.verifySignInButtonEnabled();
-		await accountPage.verifyKiloRowCollapsed();
+		await accountPage.verifyKiloAccountAbsent();
 	});
 });

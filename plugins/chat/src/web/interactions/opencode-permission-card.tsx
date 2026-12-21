@@ -6,13 +6,13 @@ import type {
 } from "@assistant-ui/react-opencode";
 import { CircleAlertIcon, ShieldAlertIcon } from "lucide-react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import { RenderContribution, useDomainObject } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import { RenderContribution, useDomainObject } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
 
 import type {
 	PermissionDetailProps,

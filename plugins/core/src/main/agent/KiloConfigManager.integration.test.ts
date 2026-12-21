@@ -276,32 +276,30 @@ describe("KiloConfigManager", () => {
 		const config = new KiloConfigManager(configDirectory);
 
 		await expect(
-			config.setProviderEntry(SOURCE_ONE, "kilo-desktop-model-server", {
+			config.setProviderEntry(SOURCE_ONE, "semafour-model-server", {
 				name: "Local",
 				npm: "@ai-sdk/openai-compatible",
 				options: { baseURL: "http://127.0.0.1:43123/v1" },
 			}),
 		).resolves.toEqual({ kind: "written", reason: "created" });
 		await expect(
-			config.setProviderEntry(SOURCE_ONE, "kilo-desktop-model-server", {
+			config.setProviderEntry(SOURCE_ONE, "semafour-model-server", {
 				name: "Local inference",
 				npm: "@ai-sdk/openai-compatible",
 				options: { baseURL: "http://127.0.0.1:43124/v1" },
 			}),
 		).resolves.toEqual({ kind: "written", reason: "updated" });
-		expect((await readConfig()).provider?.["kilo-desktop-model-server"]).toEqual({
+		expect((await readConfig()).provider?.["semafour-model-server"]).toEqual({
 			name: "Local inference",
 			npm: "@ai-sdk/openai-compatible",
 			options: { baseURL: "http://127.0.0.1:43124/v1" },
 		});
 
-		await expect(
-			config.removeProviderEntry(SOURCE_ONE, "kilo-desktop-model-server"),
-		).resolves.toEqual({
+		await expect(config.removeProviderEntry(SOURCE_ONE, "semafour-model-server")).resolves.toEqual({
 			kind: "removed",
 			reason: "explicit",
 		});
-		expect((await readConfig()).provider).not.toHaveProperty("kilo-desktop-model-server");
+		expect((await readConfig()).provider).not.toHaveProperty("semafour-model-server");
 	});
 
 	it("migrates legacy ownership and renames the Desktop-owned local provider", async () => {
@@ -320,20 +318,20 @@ describe("KiloConfigManager", () => {
 		const config = new KiloConfigManager(configDirectory);
 
 		await expect(
-			config.replaceProviderEntry("local-inference", "kilo-desktop-model-server", {
+			config.replaceProviderEntry("local-inference", "semafour-model-server", {
 				name: "Local model server",
 			}),
 		).resolves.toEqual({ kind: "written", reason: "updated" });
 
 		expect((await readConfig()).provider).toEqual({
-			"kilo-desktop-model-server": { name: "Local model server" },
+			"semafour-model-server": { name: "Local model server" },
 		});
 		const sidecar = JSON.parse(
 			await readFile(path.join(configDirectory, OWNERSHIP_SIDECAR_FILENAME), "utf8"),
 		) as { ownedEntryKeys: string[]; owners: Record<string, string> };
-		expect(sidecar.ownedEntryKeys).toEqual(["provider:kilo-desktop-model-server"]);
+		expect(sidecar.ownedEntryKeys).toEqual(["provider:semafour-model-server"]);
 		expect(sidecar.owners).toEqual({
-			"provider:kilo-desktop-model-server": "local-inference",
+			"provider:semafour-model-server": "local-inference",
 		});
 		await expect(
 			readFile(path.join(configDirectory, LEGACY_OWNERSHIP_SIDECAR_FILENAME), "utf8"),
@@ -397,12 +395,12 @@ describe("KiloConfigManager", () => {
 		const config = new KiloConfigManager(configDirectory);
 
 		await expect(
-			config.replaceProviderEntry("local-inference", "kilo-desktop-model-server", {
+			config.replaceProviderEntry("local-inference", "semafour-model-server", {
 				name: "Local model server",
 			}),
 		).resolves.toEqual({ kind: "written", reason: "updated" });
 		expect((await readConfig()).provider).toEqual({
-			"kilo-desktop-model-server": { name: "Local model server" },
+			"semafour-model-server": { name: "Local model server" },
 		});
 	});
 
@@ -410,18 +408,18 @@ describe("KiloConfigManager", () => {
 		await writeFile(
 			path.join(configDirectory, KILO_CONFIG_FILENAME),
 			`${JSON.stringify({
-				provider: { "kilo-desktop-model-server": { name: "User server" } },
+				provider: { "semafour-model-server": { name: "User server" } },
 			})}\n`,
 		);
 		const config = new KiloConfigManager(configDirectory);
 
 		await expect(
-			config.replaceProviderEntry("local-inference", "kilo-desktop-model-server", {
+			config.replaceProviderEntry("local-inference", "semafour-model-server", {
 				name: "Local model server",
 			}),
 		).resolves.toEqual({ kind: "skipped", reason: "entry-not-owned" });
 		expect((await readConfig()).provider).toEqual({
-			"kilo-desktop-model-server": { name: "User server" },
+			"semafour-model-server": { name: "User server" },
 		});
 	});
 
@@ -447,7 +445,7 @@ describe("KiloConfigManager", () => {
 			}),
 		).resolves.toEqual({ kind: "skipped", reason: "entry-not-owned" });
 		await expect(
-			config.setProviderEntry(SOURCE_ONE, "kilo-desktop-model-server", {
+			config.setProviderEntry(SOURCE_ONE, "semafour-model-server", {
 				name: "Local",
 			}),
 		).resolves.toMatchObject({ kind: "written" });
@@ -457,7 +455,7 @@ describe("KiloConfigManager", () => {
 		expect(text).toContain("// keep unrelated settings");
 		expect((await readConfig()).provider).toEqual({
 			"user-local": { name: "User local", npm: "@ai-sdk/openai-compatible" },
-			"kilo-desktop-model-server": { name: "Local" },
+			"semafour-model-server": { name: "Local" },
 		});
 	});
 
@@ -489,18 +487,16 @@ describe("KiloConfigManager", () => {
 
 	it("prevents one source from changing another source's provider", async () => {
 		const config = new KiloConfigManager(configDirectory);
-		await config.setProviderEntry(SOURCE_ONE, "kilo-desktop-model-server", { name: "Local" });
+		await config.setProviderEntry(SOURCE_ONE, "semafour-model-server", { name: "Local" });
 
 		await expect(
-			config.setProviderEntry(SOURCE_TWO, "kilo-desktop-model-server", { name: "Other" }),
+			config.setProviderEntry(SOURCE_TWO, "semafour-model-server", { name: "Other" }),
 		).resolves.toEqual({ kind: "skipped", reason: "owned-by-other-source" });
-		await expect(
-			config.removeProviderEntry(SOURCE_TWO, "kilo-desktop-model-server"),
-		).resolves.toEqual({
+		await expect(config.removeProviderEntry(SOURCE_TWO, "semafour-model-server")).resolves.toEqual({
 			kind: "skipped",
 			reason: "owned-by-other-source",
 		});
-		expect((await readConfig()).provider?.["kilo-desktop-model-server"]).toEqual({ name: "Local" });
+		expect((await readConfig()).provider?.["semafour-model-server"]).toEqual({ name: "Local" });
 	});
 
 	it("skips an idempotent provider write without changing the config", async () => {
@@ -509,11 +505,11 @@ describe("KiloConfigManager", () => {
 			name: "Local",
 			options: { baseURL: "http://127.0.0.1:43123/v1" },
 		};
-		await config.setProviderEntry(SOURCE_ONE, "kilo-desktop-model-server", entry);
+		await config.setProviderEntry(SOURCE_ONE, "semafour-model-server", entry);
 		const before = await readFile(path.join(configDirectory, KILO_CONFIG_FILENAME), "utf8");
 
 		await expect(
-			config.setProviderEntry(SOURCE_ONE, "kilo-desktop-model-server", entry),
+			config.setProviderEntry(SOURCE_ONE, "semafour-model-server", entry),
 		).resolves.toEqual({
 			kind: "skipped",
 			reason: "up-to-date",

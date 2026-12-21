@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 export const DEFAULT_WORKTREE_CLEANUP_DAYS = 7;
 export const MIN_INACTIVE_WORKTREE_DAYS = 1;

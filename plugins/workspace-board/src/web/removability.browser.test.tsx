@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
-} from "@kilo-desktop/kernel/testing";
-import { WorkSessionMenu, type WorkSession } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel/testing";
+import { WorkSessionMenu, type WorkSession } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { Board, BOARD_DEFINITIONS, BOARD_FEATURE_FLAG, BOARD_PLUGIN_ID } from "../contracts";

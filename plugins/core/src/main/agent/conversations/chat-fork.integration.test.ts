@@ -197,7 +197,7 @@ describe.skipIf(!kiloExecutable)("forking a chat in the bundled Kilo CLI", () =>
 			{ permission: "external_directory", pattern: "/projects/lib", action: "allow" },
 			{ permission: "bash", pattern: "*", action: "ask" },
 		];
-		const stamp = { "kilo-desktop": { workSessionId: "wses_1" } };
+		const stamp = { semafour: { workSessionId: "wses_1" } };
 		const source = await kilo.createChat(project, { metadata: stamp, permission: rules });
 		await sendWithoutReply(source.id, "Fix the login");
 		const second = await sendWithoutReply(source.id, "Now the signup");

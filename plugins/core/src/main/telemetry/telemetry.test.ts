@@ -8,9 +8,9 @@ import {
 	KernelTelemetry,
 	type AccountInput,
 	type DomainObjectProvider,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createTestHost, testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createTestHost, testPlugin } from "@semafour/kernel/testing";
 
 import manifest from "../../../plugin.json";
 import { CORE_DEFINITIONS } from "../../contracts";

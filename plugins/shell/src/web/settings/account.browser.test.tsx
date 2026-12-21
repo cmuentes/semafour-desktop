@@ -40,7 +40,6 @@ describe("Account settings", () => {
 			panel.getAttribute("data-qa-id"),
 		);
 		expect(keys).toEqual([
-			"account-panel-kilo.shell/kilo",
 			"account-panel-acme.accounts/first",
 			"account-panel-acme.accounts/empty",
 			"account-panel-acme.accounts/second",

@@ -18,16 +18,16 @@ import {
 import {
 	SettingsPageHeader,
 	useSettingsBreadcrumbs,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Checkbox } from "@kilo-desktop/ui/components/checkbox";
+} from "@semafour/ui/components/settings-page-header";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { Checkbox } from "@semafour/ui/components/checkbox";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	Empty,
 	EmptyContent,
@@ -35,15 +35,11 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { SUMMARY_CARD_EMPTY, SUMMARY_CARD_FILL } from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { SUMMARY_CARD_EMPTY, SUMMARY_CARD_FILL } from "@semafour/ui/components/summary-card";
 import {
 	Table,
 	TableBody,
@@ -51,9 +47,9 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@kilo-desktop/ui/components/table";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/table";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type {
 	CondaEnv,

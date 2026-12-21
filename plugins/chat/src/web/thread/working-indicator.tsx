@@ -1,8 +1,8 @@
 import { useAuiState } from "@assistant-ui/react";
 import { useEffect, useState, type FC } from "react";
 
-import { Avatar, AvatarFallback, AvatarGroup } from "@kilo-desktop/ui/components/avatar";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Avatar, AvatarFallback, AvatarGroup } from "@semafour/ui/components/avatar";
+import { cn } from "@semafour/ui/lib/utils";
 
 import "./assistant-working-indicator.css";
 

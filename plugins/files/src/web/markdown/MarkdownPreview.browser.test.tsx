@@ -2,12 +2,12 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { testPlugin } from "@semafour/kernel/testing";
 import {
 	ResourceAction,
 	singleResource,
 	type ResourceActionTarget,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { FILE_ENTITY } from "../../contracts/panes.js";
 import { bootFilesHost, WORK_SESSION_ID } from "../../test/files-host.js";

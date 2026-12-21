@@ -1,5 +1,5 @@
-import { KernelCommand, type DomainObjectContext, type PluginSdk } from "@kilo-desktop/kernel";
-import { KiloServer } from "@kilo-desktop/plugin-core/contracts";
+import { KernelCommand, type DomainObjectContext, type PluginSdk } from "@semafour/kernel";
+import { KiloServer } from "@semafour/plugin-core/contracts";
 
 import { SupportRow, type ShellWindow } from "../../contracts";
 import { KiloConfigRow } from "./KiloConfigRow";

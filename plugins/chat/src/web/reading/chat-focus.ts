@@ -1,18 +1,11 @@
-import {
-	readingBlocks,
-	blockIndexAt,
-	type ReadingBlock,
-} from "@kilo-desktop/ui/lib/reading/blocks";
+import { readingBlocks, blockIndexAt, type ReadingBlock } from "@semafour/ui/lib/reading/blocks";
 import {
 	ReadingFocusController,
 	type FocusSource as GenericFocusSource,
 	type ReadingFocusSession,
-} from "@kilo-desktop/ui/lib/reading/focus-controller";
+} from "@semafour/ui/lib/reading/focus-controller";
 
-export type {
-	FocusEntrySource,
-	FocusExitReason,
-} from "@kilo-desktop/ui/lib/reading/focus-controller";
+export type { FocusEntrySource, FocusExitReason } from "@semafour/ui/lib/reading/focus-controller";
 
 /**
  * Where Focus starts (and where reading stopped): a paragraph of a message in

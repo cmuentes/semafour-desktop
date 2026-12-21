@@ -1,9 +1,9 @@
 import { BotIcon, ExternalLinkIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { KernelWindows, type DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import { KernelWindows, type DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Chats, type ChatSummary } from "@semafour/plugin-core/contracts";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
@@ -11,8 +11,8 @@ import {
 	type Pane,
 	type WorkSession,
 	type WorkSessionActionProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -21,14 +21,14 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	PANE_TAB_STATUS_ICON_CLASS_NAME,
 	PaneTabStatusIcon,
-} from "@kilo-desktop/ui/components/pane-tabs";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/pane-tabs";
+import { toast } from "@semafour/ui/components/sonner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { AGENT_PANE_KIND, chatPaneObject, paneChatId } from "../../contracts";
 import { chatTitle, defaultAgentTitle } from "./agent-pane-title";

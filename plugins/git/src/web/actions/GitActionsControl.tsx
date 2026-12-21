@@ -10,15 +10,15 @@ import {
 } from "lucide-react";
 import { Fragment, useEffect, useState, type ComponentType } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Composer } from "@kilo-desktop/plugin-chat/contracts";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Composer } from "@semafour/plugin-chat/contracts";
 import {
 	WorkSessionsWindow,
 	type WorkSessionActionProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ButtonGroup, ButtonGroupSeparator } from "@kilo-desktop/ui/components/button-group";
+import { Button } from "@semafour/ui/components/button";
+import { ButtonGroup, ButtonGroupSeparator } from "@semafour/ui/components/button-group";
 import {
 	Dialog,
 	DialogClose,
@@ -27,18 +27,18 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { ScrollArea } from "@kilo-desktop/ui/components/scroll-area";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+} from "@semafour/ui/components/dialog";
+import { ScrollArea } from "@semafour/ui/components/scroll-area";
+import { toast } from "@semafour/ui/components/sonner";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import { CHANGES_PANE_KIND } from "../../contracts";
 import { useWorkSessionDirectory } from "../pull-requests/use-pull-request";

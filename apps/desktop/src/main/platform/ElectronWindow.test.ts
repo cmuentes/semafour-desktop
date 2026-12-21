@@ -2,8 +2,8 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { getThemeChrome } from "@kilo-desktop/ui/themes/app-themes";
-import { TRANSPARENT_WINDOW_BACKGROUND } from "@kilo-desktop/ui/themes/theme-tokens";
+import { getThemeChrome } from "@semafour/ui/themes/app-themes";
+import { TRANSPARENT_WINDOW_BACKGROUND } from "@semafour/ui/themes/theme-tokens";
 
 const { createdWindows, electronApp } = vi.hoisted(() => {
 	interface FakeWindow {
@@ -251,7 +251,7 @@ describe("ElectronWindow theme chrome", () => {
 			(call) => call[0] === "will-frame-navigate",
 		)?.[1];
 		const navigation = (frameUrl: string, isMainFrame = false) => ({
-			url: "kilo-desktop://mcp-app/widget-host.html",
+			url: "semafour://mcp-app/widget-host.html",
 			isMainFrame,
 			isSameDocument: false,
 			frame: { url: frameUrl },
@@ -261,11 +261,11 @@ describe("ElectronWindow theme chrome", () => {
 			(url) => url?.endsWith("html-render.html") === true,
 		);
 
-		const fromPage = navigation("kilo-desktop://mcp-app/html-render.html");
+		const fromPage = navigation("semafour://mcp-app/html-render.html");
 		willFrameNavigate?.(fromPage);
 		expect(fromPage.preventDefault).toHaveBeenCalledOnce();
 		expect(isPinnedEmbeddedFrame).toHaveBeenCalledWith(
-			"kilo-desktop://mcp-app/html-render.html",
+			"semafour://mcp-app/html-render.html",
 			embeddedHosts,
 		);
 
@@ -367,7 +367,7 @@ describe("ElectronWindow theme chrome", () => {
 		expect(denied.preventDefault).toHaveBeenCalledOnce();
 		const accepted = { preventDefault: vi.fn() };
 		const guestPreferences: Record<string, unknown> = { preload: "/evil.js" };
-		willAttach?.(accepted, guestPreferences, { partition: "persist:kilo-desktop-browser" });
+		willAttach?.(accepted, guestPreferences, { partition: "persist:semafour-browser" });
 		expect(accepted.preventDefault).not.toHaveBeenCalled();
 		expect(guestPreferences).toMatchObject({
 			sandbox: true,
@@ -414,11 +414,11 @@ describe("ElectronWindow theme chrome", () => {
 			(call) => call[0] === "will-navigate",
 		)?.[1];
 		const event = { preventDefault: vi.fn() };
-		willNavigate?.(event, "kilo-desktop://app/Users/me/notes.md");
+		willNavigate?.(event, "semafour://app/Users/me/notes.md");
 		const openHandler = webContents?.setWindowOpenHandler.mock.calls[0]?.[0];
 
 		expect(event.preventDefault).toHaveBeenCalled();
-		expect(openHandler?.({ url: "kilo-desktop://app/Users/me/notes.md" })).toEqual({
+		expect(openHandler?.({ url: "semafour://app/Users/me/notes.md" })).toEqual({
 			action: "deny",
 		});
 		expect(shell.openExternal).not.toHaveBeenCalled();

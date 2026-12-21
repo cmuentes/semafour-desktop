@@ -20,16 +20,16 @@ export type WebMcpChannel = "development" | "preview" | "stable";
 
 /** Stdio relay ids that earlier builds wrote into `mcp.desktop`, one per channel. */
 const LEGACY_STDIO_RELAY_IDS = new Set([
-	"kilo-desktop",
-	"kilo-desktop-preview",
-	"kilo-desktop-dev",
+	"semafour",
+	"semafour-preview",
+	"semafour-dev",
 	"anaconda-agentic-desktop",
 ]);
 
 export function webMcpChannelFromStorageDir(storageDir: string): WebMcpChannel {
 	const profile = path.basename(path.dirname(path.dirname(storageDir)));
-	if (profile === "Kilo Desktop Dev") return "development";
-	if (profile === "Kilo Desktop Preview") return "preview";
+	if (profile === "Semafour Dev") return "development";
+	if (profile === "Semafour Preview") return "preview";
 	return "stable";
 }
 
@@ -102,6 +102,16 @@ export type WebMcpRelayConfigOutcome =
 	  }
 	| { readonly kind: "skipped-error"; readonly reason: string };
 
+async function removeStaleWebMcpRelayEntries(
+	kiloConfig: Pick<KiloConfigManager, "removeMcpEntry">,
+): Promise<void> {
+	const staleName = STALE_WEBMCP_RELAY_ENTRY_NAMES[0];
+	if (staleName === undefined) return;
+	await kiloConfig.removeMcpEntry(MCP_ENTRY_SOURCE_ID, staleName, {
+		adoptExisting: isDesktopWebMcpRelayEntry,
+	});
+}
+
 function mapRemovalOutcome(outcome: KiloConfigMutationOutcome): WebMcpRelayConfigOutcome {
 	if (outcome.kind === "removed") return { kind: "removed", reason: "endpoint-unavailable" };
 	if (outcome.kind === "written") {
@@ -117,11 +127,7 @@ export async function reconcileWebMcpRelayConfig(
 	const kiloConfig = options.kiloConfig ?? new KiloConfigManager(options.configDirectory, logger);
 
 	if (options.enabled === false) {
-		for (const staleName of STALE_WEBMCP_RELAY_ENTRY_NAMES) {
-			await kiloConfig.removeMcpEntry(MCP_ENTRY_SOURCE_ID, staleName, {
-				adoptExisting: isDesktopWebMcpRelayEntry,
-			});
-		}
+		await removeStaleWebMcpRelayEntries(kiloConfig);
 		return mapRemovalOutcome(
 			await kiloConfig.removeMcpEntry(MCP_ENTRY_SOURCE_ID, MCP_ENTRY_NAME, {
 				adoptExisting: isDesktopWebMcpRelayEntry,
@@ -130,11 +136,7 @@ export async function reconcileWebMcpRelayConfig(
 	}
 
 	const entry = DESKTOP_WEBMCP_ENTRY;
-	for (const staleName of STALE_WEBMCP_RELAY_ENTRY_NAMES) {
-		await kiloConfig.removeMcpEntry(MCP_ENTRY_SOURCE_ID, staleName, {
-			adoptExisting: isDesktopWebMcpRelayEntry,
-		});
-	}
+	await removeStaleWebMcpRelayEntries(kiloConfig);
 
 	const outcome = await kiloConfig.setMcpEntry(MCP_ENTRY_SOURCE_ID, MCP_ENTRY_NAME, entry, {
 		adoptExisting: isDesktopWebMcpRelayEntry,

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 export const approvalModeSchema = z.enum(["manual", "auto"]);
 export type ApprovalMode = z.output<typeof approvalModeSchema>;

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type PluginSdk } from "@semafour/kernel";
 
 import { assetResources } from "./asset-resources";
 import { createShellMainEntry } from "./entry";

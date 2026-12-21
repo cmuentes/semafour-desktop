@@ -1,6 +1,6 @@
 import type { CompleteAttachment } from "@assistant-ui/react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 
 import type { PromptQueues } from "../../contracts";
 import type { CreatedChat } from "./chat-backend";

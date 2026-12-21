@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-import { KernelError, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type PluginSdk } from "@semafour/kernel";
 
 import { paneArrangementSchema } from "../../contracts/model/panes";
 import {

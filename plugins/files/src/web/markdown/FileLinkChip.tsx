@@ -1,10 +1,10 @@
 import { useState, type ComponentProps, type MouseEvent } from "react";
 
-import { useExtensions, useKernel } from "@kilo-desktop/kernel/web";
-import { ResourceAction } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { ActionMenuGroups } from "@kilo-desktop/ui/components/action-menu-groups";
-import { DropdownMenu, DropdownMenuContent } from "@kilo-desktop/ui/components/dropdown-menu";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useExtensions, useKernel } from "@semafour/kernel/web";
+import { ResourceAction } from "@semafour/plugin-work-sessions/contracts";
+import { ActionMenuGroups } from "@semafour/ui/components/action-menu-groups";
+import { DropdownMenu, DropdownMenuContent } from "@semafour/ui/components/dropdown-menu";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { PierreFileIcon } from "../file-icons/PierreFileIcon.js";
 import { fileLinkMenuGroups, type SelectedResourceAction } from "./file-link-menu.js";

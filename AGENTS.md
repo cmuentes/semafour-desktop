@@ -52,7 +52,7 @@ Project skills live under [`.agents/skills/`](./.agents/skills/).
 3. **Plugins talk through the kernel** — commands, domain objects and extension points declared in `plugin.json`; the host only provides `kernel/*` primitives. Never add product features to the host (`apps/*`).
 4. **Never import across plugins** — another plugin is reached through the kernel only; its `./contracts` export (types, domain object, extension point and entity definitions) is the one allowed import (`pnpm lint` checks this).
 5. **Every bundled plugin registers in `packages/bundled-plugins`** and the entry maps (`apps/desktop/src/main/kernel/plugins.ts`, `apps/web/src/kernel/plugins.ts`).
-6. **Tests boot real kernels** — `@kilo-desktop/kernel/testing` (`createTestKernelPair`, `createTestHost`) and a host plugin's `./testing` fixture (e.g. `renderShell` from `@kilo-desktop/plugin-shell/testing`); never hand-roll fake kernels or sdks. See `.agents/skills/write-vitest/SKILL.md`.
+6. **Tests boot real kernels** — `@semafour/kernel/testing` (`createTestKernelPair`, `createTestHost`) and a host plugin's `./testing` fixture (e.g. `renderShell` from `@semafour/plugin-shell/testing`); never hand-roll fake kernels or sdks. See `.agents/skills/write-vitest/SKILL.md`.
 7. **Every plugin ships at least one `@smoke` e2e spec** — see `docs/TESTING.md` and `.agents/skills/write-e2e-test/SKILL.md`.
 8. **Use oxlint + oxfmt** — not ESLint/Prettier. Run `pnpm lint` and `pnpm format`. The `landmines` rules reject fixed sleeps and raised test timeouts; wait on the signal the test depends on instead (see [docs/TESTING.md](./docs/TESTING.md)).
 9. **Prefer Vitest over e2e** when Electron IPC / the packaged binary is not required — see `.agents/skills/write-vitest/SKILL.md`.

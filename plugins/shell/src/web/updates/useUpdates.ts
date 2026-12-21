@@ -1,5 +1,5 @@
-import { KernelUpdater, type UpdaterState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelUpdater, type UpdaterState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 
 export interface UpdateActionResult {
 	readonly accepted: boolean;
@@ -27,7 +27,7 @@ const PREVIEW_STATE: UpdaterState | null =
 				downloadedVersion: PREVIEW_MODE === "downloaded" ? "1.0.2-preview-261209-03081" : null,
 				downloadUrl:
 					PREVIEW_MODE === "available"
-						? "https://example.com/kilo-desktop/preview/linux/x64/kilo-desktop.deb"
+						? "https://example.com/semafour/preview/linux/x64/semafour.deb"
 						: null,
 				checkedAt: new Date().toISOString(),
 				message: null,
@@ -35,7 +35,7 @@ const PREVIEW_STATE: UpdaterState | null =
 					{
 						version: "1.0.2-preview-261209-03081",
 						previousVersion: "1.0.2-preview-261208-19420",
-						title: "Kilo Desktop Preview",
+						title: "Semafour Preview",
 						publishedAt: new Date().toISOString(),
 						bodyMarkdown: "",
 						items: [
@@ -59,7 +59,7 @@ const PREVIEW_STATE: UpdaterState | null =
 					{
 						version: "1.0.2-preview-261208-19420",
 						previousVersion: "1.0.1",
-						title: "Kilo Desktop Preview",
+						title: "Semafour Preview",
 						publishedAt: new Date(Date.now() - 86_400_000).toISOString(),
 						bodyMarkdown: "",
 						items: [

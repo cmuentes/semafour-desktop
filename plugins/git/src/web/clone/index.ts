@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { WorkspaceSource } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { WorkspaceSource } from "@semafour/plugin-work-sessions/contracts";
 
 import { GithubRepositories, Repository } from "../../contracts";
 import type { GitWindow } from "../shared/git-window";

@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { useExtensions } from "@kilo-desktop/kernel/web";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import type { Contribution } from "@semafour/kernel";
+import { useExtensions } from "@semafour/kernel/web";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import { ModelSource, type ModelSourceState } from "../../contracts";
 import type { PromptModelRef } from "../runtime/prompt-options";

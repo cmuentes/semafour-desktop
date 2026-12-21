@@ -1,11 +1,11 @@
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
 import type {
 	ModelSourceImplementation,
 	ModelSourceState,
 	ModelSourceStateProps,
-} from "@kilo-desktop/plugin-chat/contracts";
-import type { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-chat/contracts";
+import type { Navigation } from "@semafour/plugin-shell/contracts";
 
 import {
 	codingToolsSettingKey,

@@ -1,4 +1,4 @@
-// Chat performance benchmarks (run with `pnpm --filter @kilo-desktop/plugin-chat perf`):
+// Chat performance benchmarks (run with `pnpm --filter @semafour/plugin-chat perf`):
 // opening a long session, streaming a reply into it and scrolling through
 // it, in a real kernel with kilo.chat's real entries over a FakeKiloServer.
 // Each scenario logs one `PERF {…}` line; compare them before and after a

@@ -1,6 +1,6 @@
-import { KernelNativeTheme, mainHost, type PluginSdk } from "@kilo-desktop/kernel";
-import { getThemeChrome, normalizeAppThemePreferences } from "@kilo-desktop/ui/themes/app-themes";
-import { normalizeTextSizes, THEME_SOURCES } from "@kilo-desktop/ui/themes/theme-tokens";
+import { KernelNativeTheme, mainHost, type PluginSdk } from "@semafour/kernel";
+import { getThemeChrome, normalizeAppThemePreferences } from "@semafour/ui/themes/app-themes";
+import { normalizeTextSizes, THEME_SOURCES } from "@semafour/ui/themes/theme-tokens";
 
 import {
 	Appearance,

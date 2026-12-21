@@ -6,13 +6,13 @@ import {
 	KernelOs,
 	type DomainObjectProvider,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	createPluginHost,
 	type HostedPlugin,
 	type PluginHost,
-} from "@kilo-desktop/kernel/testing/plugin-host";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+} from "@semafour/kernel/testing/plugin-host";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	CORE_DEFINITIONS,
 	KILO_TERMS_VERSION,
@@ -20,21 +20,18 @@ import {
 	KiloTerms,
 	type AccountState,
 	type KiloProfile,
-} from "@kilo-desktop/plugin-core/contracts";
-import { Dialog, DialogContent } from "@kilo-desktop/ui/components/dialog";
-import { SidebarProvider } from "@kilo-desktop/ui/components/sidebar";
+} from "@semafour/plugin-core/contracts";
+import { Dialog, DialogContent } from "@semafour/ui/components/dialog";
 
 import shellManifest from "../../../plugin.json";
 import {
 	Navigation,
 	OnboardingStep,
 	SHELL_DEFINITIONS,
-	SidebarNotice,
 	type OnboardingStepView,
 } from "../../contracts";
 import { activateAccount } from "./index";
-import { signInStep, welcomeStep } from "./onboarding/steps";
-import { SidebarAccount } from "./SidebarAccount";
+import { welcomeStep } from "./onboarding/steps";
 
 export const PROFILE: KiloProfile = {
 	profile: {
@@ -106,28 +103,6 @@ function fakeCore(initial: AccountState, termsAccepted: boolean, acceptFails: bo
 	return { main, methods, accept, setAccount: (state: AccountState) => setAccount(state) };
 }
 
-/** kilo.shell's manifest plus a sidebar notice that hosts `SidebarAccount`, as the frame does. */
-const shellWithSidebarAccount = {
-	...shellManifest,
-	contributes: {
-		...shellManifest.contributes,
-		extensions: {
-			...shellManifest.contributes.extensions,
-			"kilo.shell/sidebar-notice": [{ id: "test-sidebar-account" }],
-		},
-	},
-};
-
-function HostedSidebarAccount() {
-	return (
-		<SidebarProvider>
-			<div data-qa-id="test-sidebar">
-				<SidebarAccount />
-			</div>
-		</SidebarProvider>
-	);
-}
-
 const booted: PluginHost[] = [];
 
 /** Stops every host booted by the test; call from `afterEach`. */
@@ -174,14 +149,13 @@ export async function bootAccount(
 	const shellWeb: PluginEntry = {
 		register(sdk) {
 			activateAccount(sdk);
-			sdk.extensions.implement(SidebarNotice, "test-sidebar-account", HostedSidebarAccount);
 		},
 	};
 	const host = await createPluginHost(
 		[
 			{ manifest: coreManifest, definitions: CORE_DEFINITIONS, main: core.main },
 			{
-				manifest: shellWithSidebarAccount,
+				manifest: shellManifest,
 				definitions: SHELL_DEFINITIONS,
 				main: shellMain,
 				web: shellWeb,
@@ -242,16 +216,11 @@ function drawStep(view: OnboardingStepView) {
 	);
 }
 
-/** Renders one of the area's onboarding steps (`welcome`, `sign-in`). */
-export function renderOnboardingStep(
-	host: PluginHost,
-	step: "welcome" | "sign-in",
-	next: () => void,
-) {
-	const target = step === "welcome" ? welcomeStep : signInStep;
+/** Renders the welcome onboarding step the way the onboarding host does. */
+export function renderOnboardingStep(host: PluginHost, next: () => void) {
 	return host.renderSlot(
 		OnboardingStep,
 		{ next, children: drawStep },
-		{ select: (implementation) => (implementation === target ? target.Step : undefined) },
+		{ select: (implementation) => (implementation === welcomeStep ? welcomeStep.Step : undefined) },
 	);
 }

@@ -1,5 +1,5 @@
-import { definePlugin } from "@kilo-desktop/kernel";
-import { AccountPanel } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { AccountPanel } from "@semafour/plugin-shell/contracts";
 
 import { ANACONDA_ACCOUNT_PANEL } from "../contracts";
 import { AnacondaAccountRow } from "./AnacondaAccountRow";

@@ -1,6 +1,6 @@
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Notifications } from "@kilo-desktop/plugin-shell/contracts";
-import { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Notifications } from "@semafour/plugin-shell/contracts";
+import { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import { Documents, OpenFiles } from "../../contracts/index.js";
 import { absoluteFilePath } from "../../contracts/panes.js";

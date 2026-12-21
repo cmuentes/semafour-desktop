@@ -1,22 +1,22 @@
 import { useState, type FormEvent } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
+} from "@semafour/ui/components/dialog";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
+} from "@semafour/ui/components/select";
 
 type BaseSelection = "default" | "current";
 

@@ -20,8 +20,8 @@ import {
 	type Unstable_TriggerItem,
 } from "@assistant-ui/react";
 import { ChevronLeftIcon, ChevronRightIcon, SparklesIcon } from "lucide-react";
-import { menuRow, menuSeparator, menuSurface } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { menuRow, menuSeparator, menuSurface } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 type IconComponent = ComponentType<{ className?: string }>;
 

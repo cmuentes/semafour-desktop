@@ -6,12 +6,9 @@ import { SIGNED_OUT_LAUNCH_ENV } from "../../testdata/account.js";
 test.use({ appLaunchEnv: SIGNED_OUT_LAUNCH_ENV });
 
 test.describe("Notebook signed out @smoke @packaged", () => {
-	test("offers a Notebook pane that asks a signed-out user to sign in", async ({
-		appShellPage,
-		notebookPage,
-	}) => {
+	test("opens a Notebook pane without a Kilo account", async ({ appShellPage, notebookPage }) => {
 		await appShellPage.verifyShellIsLoaded();
 		await notebookPage.openLauncher();
-		await notebookPage.verifyNotebookNeedsSignIn();
+		await notebookPage.launchNotebook();
 	});
 });

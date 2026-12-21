@@ -3,8 +3,8 @@ import {
 	type DomainObjectHandle,
 	type DomainObjectState,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
 
 import {
 	PANE_WINDOW_VIEW,

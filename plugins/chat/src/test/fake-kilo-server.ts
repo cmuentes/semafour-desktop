@@ -3,7 +3,7 @@
 // streams events to the window's `/global/event` subscription on demand.
 import { vi } from "vitest";
 
-import type { ServerConnection } from "@kilo-desktop/plugin-core/contracts";
+import type { ServerConnection } from "@semafour/plugin-core/contracts";
 
 export const KILO_BASE_URL = "http://kilo.test";
 

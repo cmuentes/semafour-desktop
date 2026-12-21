@@ -7,10 +7,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { parseNewestFullRelease, UpdateFeedError, WindowsUpdateFeed } from "./WindowsUpdateFeed.js";
 
-const FEED = "https://updates.example.com/kilo-desktop/latest/win32/x64";
+const FEED = "https://updates.example.com/semafour/latest/win32/x64";
 const PACKAGE = Buffer.from("full package bytes for 1.2.3");
 const SHA1 = createHash("sha1").update(PACKAGE).digest("hex").toUpperCase();
-const FILE_NAME = "KiloDesktop-1.2.3-full.nupkg";
+const FILE_NAME = "Semafour-1.2.3-full.nupkg";
 const RELEASES = `\uFEFF${SHA1} ${FILE_NAME} ${PACKAGE.length}`;
 
 let directory: string;
@@ -33,7 +33,7 @@ function serve(routes: Record<string, (init?: RequestInit) => Response>) {
 function createFeed(fetch: ReturnType<typeof serve>) {
 	return new WindowsUpdateFeed({
 		directory,
-		packageName: "KiloDesktop",
+		packageName: "Semafour",
 		fetch: fetch as typeof globalThis.fetch,
 	});
 }
@@ -52,23 +52,23 @@ function prepare(feed: WindowsUpdateFeed, currentVersion = "1.2.2") {
 describe("parseNewestFullRelease", () => {
 	it("picks the newest full package for the app and ignores deltas and other ids", () => {
 		const body = [
-			`${"A".repeat(40)} KiloDesktop-1.2.3-full.nupkg 10`,
-			`${"B".repeat(40)} KiloDesktop-1.2.4-delta.nupkg 5`,
-			`${"C".repeat(40)} KiloDesktop-1.2.4-preview-261001-00302-full.nupkg 11`,
+			`${"A".repeat(40)} Semafour-1.2.3-full.nupkg 10`,
+			`${"B".repeat(40)} Semafour-1.2.4-delta.nupkg 5`,
+			`${"C".repeat(40)} Semafour-1.2.4-preview-261001-00302-full.nupkg 11`,
 			`${"D".repeat(40)} OtherApp-9.9.9-full.nupkg 12`,
 		].join("\r\n");
 
-		expect(parseNewestFullRelease(body, "KiloDesktop")).toEqual({
+		expect(parseNewestFullRelease(body, "Semafour")).toEqual({
 			sha1: "C".repeat(40),
-			fileName: "KiloDesktop-1.2.4-preview-261001-00302-full.nupkg",
+			fileName: "Semafour-1.2.4-preview-261001-00302-full.nupkg",
 			size: 11,
 			version: "1.2.4-preview-261001-00302",
 		});
 	});
 
 	it("rejects file names that could escape the mirror directory", () => {
-		const body = `${"A".repeat(40)} ..\\KiloDesktop-1.2.3-full.nupkg 10`;
-		expect(parseNewestFullRelease(body, "KiloDesktop")).toBeNull();
+		const body = `${"A".repeat(40)} ..\\Semafour-1.2.3-full.nupkg 10`;
+		expect(parseNewestFullRelease(body, "Semafour")).toBeNull();
 	});
 });
 
@@ -90,7 +90,7 @@ describe("WindowsUpdateFeed", () => {
 
 	it("reports up to date without downloading and clears stale mirrors", async () => {
 		await mkdir(directory, { recursive: true });
-		await writeFile(path.join(directory, "KiloDesktop-1.2.3-full.nupkg"), "stale");
+		await writeFile(path.join(directory, "Semafour-1.2.3-full.nupkg"), "stale");
 		const fetch = serve({ [`${FEED}/RELEASES`]: () => new Response(RELEASES) });
 		const { result, onDownloadStart } = prepare(createFeed(fetch), "1.2.3");
 

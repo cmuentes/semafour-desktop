@@ -4,8 +4,8 @@ import {
 	mainHost,
 	type DomainObjectContext,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { WorkSessions, type WorkSession } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { WorkSessions, type WorkSession } from "@semafour/plugin-work-sessions/contracts";
 import { z } from "zod";
 
 import {

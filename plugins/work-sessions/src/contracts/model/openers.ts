@@ -1,4 +1,4 @@
-import type { EntityRef, PluginSdk } from "@kilo-desktop/kernel";
+import type { EntityRef, PluginSdk } from "@semafour/kernel";
 
 import { Opener } from "./panes";
 

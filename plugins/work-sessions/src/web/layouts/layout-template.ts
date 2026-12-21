@@ -9,8 +9,8 @@ import {
 	type PaneGroup,
 	type PaneKind as LayoutKind,
 	type PaneLayout,
-} from "@kilo-desktop/pane-layout";
-import type { EntityRef } from "@kilo-desktop/kernel";
+} from "@semafour/pane-layout";
+import type { EntityRef } from "@semafour/kernel";
 import {
 	arrangementIdOf,
 	type LayoutTemplate,

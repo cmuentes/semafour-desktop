@@ -1,4 +1,4 @@
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 
 import { Dialog, type DialogProps } from "../../contracts";
 import { useOpenDialogs, useShellUi } from "./ui-state";

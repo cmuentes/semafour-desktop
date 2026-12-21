@@ -27,19 +27,10 @@ const EXPECTED_ENTRY: WebMcpRelayEntry = {
 };
 
 /** The stdio relay child entry written by older Desktop builds. */
-function legacyStdioEntry(relayId = "kilo-desktop"): Record<string, unknown> {
+function legacyStdioEntry(relayId = "semafour"): Record<string, unknown> {
 	return {
 		type: "local",
-		command: [
-			APP_EXE,
-			RELAY_ENTRY,
-			"--port",
-			"9345",
-			"--relay-id",
-			relayId,
-			"--label",
-			"Kilo Desktop",
-		],
+		command: [APP_EXE, RELAY_ENTRY, "--port", "9345", "--relay-id", relayId, "--label", "Semafour"],
 		environment: { ELECTRON_RUN_AS_NODE: "1" },
 		enabled: true,
 	};
@@ -158,7 +149,7 @@ describe("reconcileWebMcpRelayConfig", () => {
 
 	it("preserves JSONC comments and unrelated sibling keys", async () => {
 		const jsoncBody = `{
-  // Kilo global config; partly owned by Kilo Desktop.
+  // Kilo global config; partly owned by Semafour.
   "$schema": "https://app.kilo.ai/config.json",
   "mcp": {
     // user's own MCP servers
@@ -177,7 +168,7 @@ describe("reconcileWebMcpRelayConfig", () => {
 		expect(outcome).toMatchObject({ kind: "written", reason: "updated" });
 
 		const raw = await readFile(configFile, "utf8");
-		expect(raw).toContain("// Kilo global config; partly owned by Kilo Desktop.");
+		expect(raw).toContain("// Kilo global config; partly owned by Semafour.");
 		expect(raw).toContain("// user's own MCP servers");
 		expect(raw).toContain("$schema");
 		expect(raw).toContain("my-custom");
@@ -370,17 +361,17 @@ describe("app channel", () => {
 	it("maps plugin storage dirs onto the matching app channel", () => {
 		expect(
 			webMcpChannelFromStorageDir(
-				"/Users/me/Library/Application Support/Kilo Desktop Dev/plugins/kilo-server",
+				"/Users/me/Library/Application Support/Semafour Dev/plugins/kilo-server",
 			),
 		).toBe("development");
 		expect(
 			webMcpChannelFromStorageDir(
-				"/Users/me/Library/Application Support/Kilo Desktop Preview/plugins/kilo-server",
+				"/Users/me/Library/Application Support/Semafour Preview/plugins/kilo-server",
 			),
 		).toBe("preview");
 		expect(
 			webMcpChannelFromStorageDir(
-				"/Users/me/Library/Application Support/Kilo Desktop/plugins/kilo-server",
+				"/Users/me/Library/Application Support/Semafour/plugins/kilo-server",
 			),
 		).toBe("stable");
 	});

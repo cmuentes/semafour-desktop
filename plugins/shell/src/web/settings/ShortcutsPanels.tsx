@@ -1,4 +1,4 @@
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 
 import { ShortcutsPanel, type ShortcutsPanelImplementation } from "../../contracts";
 

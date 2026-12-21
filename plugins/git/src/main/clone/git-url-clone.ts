@@ -1,12 +1,12 @@
 import path from "node:path";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 import {
 	GitNotDetectedError,
 	isGitError,
 	UnsupportedGitVersionError,
 	type GitClient,
-} from "@kilo-desktop/git-client";
+} from "@semafour/git-client";
 
 import { GIT_NOT_FOUND_MESSAGE, unsupportedGitVersionToKernelError } from "../shared/git-errors";
 import {

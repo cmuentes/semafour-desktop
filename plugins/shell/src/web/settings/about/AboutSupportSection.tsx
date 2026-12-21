@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { ExternalLinkIcon } from "lucide-react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
+import { KernelOs } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useContextKey,
 	useDomainObject,
 	useExtensions,
-} from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { SettingsSection } from "@kilo-desktop/ui/components/settings-page-header";
-import { SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+} from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { SettingsSection } from "@semafour/ui/components/settings-page-header";
+import { SkeletonText } from "@semafour/ui/components/skeleton";
+import { toast } from "@semafour/ui/components/sonner";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import { SupportRow } from "../../../contracts";
 import { DOCUMENTATION_URL } from "../../documentation";
@@ -61,7 +61,7 @@ function DocumentationRow({ os }: { readonly os: Os }) {
 		<SummaryCard.Row>
 			<SummaryCard.Content>
 				<SummaryCard.Title>Documentation</SummaryCard.Title>
-				<SummaryCard.Description>Guides and reference for Kilo Desktop.</SummaryCard.Description>
+				<SummaryCard.Description>Guides and reference for Semafour.</SummaryCard.Description>
 			</SummaryCard.Content>
 			<SummaryCard.Actions>
 				<Button

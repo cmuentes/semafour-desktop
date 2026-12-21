@@ -9,7 +9,7 @@ import {
 import { useState, type ReactNode } from "react";
 
 import type { IsolationOptions, WorkSessionIsolation } from "../../../contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Command,
 	CommandEmpty,
@@ -17,7 +17,7 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@kilo-desktop/ui/components/command";
+} from "@semafour/ui/components/command";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -29,10 +29,10 @@ import {
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { pickerMenuWidth } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { pickerMenuWidth } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { LocationField } from "../LocationField";
 import { BaseBranchPicker } from "./BaseBranchPicker";

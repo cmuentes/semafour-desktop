@@ -46,7 +46,7 @@ describe("ElectronApp", () => {
 		expect(adapter.requestSingleInstanceLock()).toBe(true);
 		const identity = getAppIdentity("preview");
 		adapter.setIdentity(identity);
-		expect(electronApp.setName).toHaveBeenCalledWith("Kilo");
+		expect(electronApp.setName).toHaveBeenCalledWith("Semafour");
 		expect(electronApp.setAppUserModelId).toHaveBeenCalledWith(
 			process.platform === "win32" ? identity.windowsAppUserModelId : identity.appBundleId,
 		);
@@ -99,8 +99,8 @@ describe("ElectronApp", () => {
 		};
 		const adapter = new ElectronApp(electronApp as never);
 
-		expect(adapter.setAsDefaultProtocolClient("kilo-desktop", [], "/bin/kilo", false)).toBe(true);
-		expect(electronApp.setAsDefaultProtocolClient).toHaveBeenCalledWith("kilo-desktop");
+		expect(adapter.setAsDefaultProtocolClient("semafour", [], "/bin/kilo", false)).toBe(true);
+		expect(electronApp.setAsDefaultProtocolClient).toHaveBeenCalledWith("semafour");
 	});
 
 	it("points unpackaged protocol registration at the electron script", () => {
@@ -111,14 +111,14 @@ describe("ElectronApp", () => {
 
 		expect(
 			adapter.setAsDefaultProtocolClient(
-				"kilo-desktop-dev",
+				"semafour-dev",
 				["electron", "apps/desktop/.vite/build/main.js"],
 				"/bin/electron",
 				true,
 			),
 		).toBe(true);
 		expect(electronApp.setAsDefaultProtocolClient).toHaveBeenCalledWith(
-			"kilo-desktop-dev",
+			"semafour-dev",
 			"/bin/electron",
 			[path.resolve("apps/desktop/.vite/build/main.js")],
 		);
@@ -135,15 +135,15 @@ describe("ElectronApp", () => {
 
 		configureAppProfile(electronApp as never, makeDirectory, "development");
 
-		const userData = path.join("/profiles", "Kilo Desktop Dev");
-		expect(electronApp.setName).toHaveBeenCalledWith("Kilo Dev");
+		const userData = path.join("/profiles", "Semafour Dev");
+		expect(electronApp.setName).toHaveBeenCalledWith("Semafour Dev");
 		expect(makeDirectory).toHaveBeenCalledWith(userData);
 		expect(electronApp.setPath).toHaveBeenCalledWith("userData", userData);
 	});
 
 	it.each([
-		["preview", "Kilo", "Kilo Desktop"],
-		["stable", "Kilo", "Kilo Desktop"],
+		["preview", "Semafour", "Semafour"],
+		["stable", "Semafour", "Semafour"],
 	] as const)("configures the %s packaged data path", (environment, productName, userDataName) => {
 		const makeDirectory = vi.fn();
 		const electronApp = {
@@ -174,23 +174,23 @@ describe("ElectronApp", () => {
 			setPath: vi.fn(),
 		};
 
-		configureAppProfile(electronApp as never, vi.fn(), environment, ["kilo-desktop"], adopt);
+		configureAppProfile(electronApp as never, vi.fn(), environment, ["semafour"], adopt);
 
 		expect(adopt).toHaveBeenCalledTimes(calls);
-		if (calls) expect(adopt).toHaveBeenCalledWith("/profiles", "Kilo Desktop");
+		if (calls) expect(adopt).toHaveBeenCalledWith("/profiles", "Semafour");
 	});
 
 	it.each([
-		["failed", { outcome: "failed", error: new Error("EBUSY") }, "Kilo Desktop Preview"],
+		["failed", { outcome: "failed", error: new Error("EBUSY") }, "Semafour Preview"],
 		[
 			"skipped while the Preview profile is in use",
 			{ outcome: "skipped", reason: "preview-profile-in-use" },
-			"Kilo Desktop Preview",
+			"Semafour Preview",
 		],
 		[
 			"skipped while the shared profile is newer",
 			{ outcome: "skipped", reason: "shared-profile-newer" },
-			"Kilo Desktop",
+			"Semafour",
 		],
 	] as const)(
 		"runs on the right profile when the adoption is %s",
@@ -208,7 +208,7 @@ describe("ElectronApp", () => {
 				electronApp as never,
 				makeDirectory,
 				"preview",
-				["kilo-desktop"],
+				["semafour"],
 				() => adoption,
 			);
 
@@ -228,11 +228,11 @@ describe("ElectronApp", () => {
 		};
 
 		configureAppProfile(electronApp as never, makeDirectory, "preview", [
-			"kilo-desktop",
+			"semafour",
 			"--user-data-dir=/tmp/e2e-profile",
 		]);
 
-		expect(electronApp.setName).toHaveBeenCalledWith("Kilo");
+		expect(electronApp.setName).toHaveBeenCalledWith("Semafour");
 		expect(electronApp.getPath).not.toHaveBeenCalled();
 		expect(makeDirectory).not.toHaveBeenCalled();
 		expect(electronApp.setPath).not.toHaveBeenCalled();

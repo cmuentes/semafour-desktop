@@ -2,15 +2,15 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { RenderContribution } from "@kilo-desktop/kernel/web";
-import type { AnacondaAccountResult } from "@kilo-desktop/plugin-anaconda/contracts";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
+import { RenderContribution } from "@semafour/kernel/web";
+import type { AnacondaAccountResult } from "@semafour/plugin-anaconda/contracts";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
 import {
 	CHAT_DEFINITIONS,
 	ToolRenderer,
 	type ToolCallProps,
 	type ToolRendererImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
+} from "@semafour/plugin-chat/contracts";
 
 import {
 	formatEnvironmentsErrorMessage,

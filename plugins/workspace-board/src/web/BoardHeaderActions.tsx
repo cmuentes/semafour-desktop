@@ -1,8 +1,8 @@
 import { BrushCleaningIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import { BOARD_MAX_COLUMNS } from "../contracts";
 import { addColumnForNaming, requestClear } from "./board-actions";

@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelCommand } from "@kilo-desktop/kernel";
+import { KernelCommand } from "@semafour/kernel";
 
 import { Main, StatusBarItem, type StatusBarItemImplementation } from "../../contracts";
 import { contributor, renderShell } from "../../testing";

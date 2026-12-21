@@ -14,8 +14,8 @@ import {
 } from "./embedded-web-host.js";
 
 export const DESKTOP_HOST = "app";
-export const DESKTOP_PRODUCTION_SCHEME = "kilo-desktop";
-export const DESKTOP_DEVELOPMENT_SCHEME = "kilo-desktop-dev";
+export const DESKTOP_PRODUCTION_SCHEME = "semafour";
+export const DESKTOP_DEVELOPMENT_SCHEME = "semafour-dev";
 // Application policy: renderer features may connect to app-managed loopback servers on
 // ephemeral ports. Remote HTTP, localhost aliases, and WebSocket origins remain disallowed.
 const LOOPBACK_SERVER_CONNECT_SOURCE = "http://127.0.0.1:*";

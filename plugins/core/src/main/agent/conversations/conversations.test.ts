@@ -3,8 +3,8 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { KernelDaemons, type DecisionAnswer, type PluginRegistration } from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { KernelDaemons, type DecisionAnswer, type PluginRegistration } from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
 
 import {
 	ChatConfigPoint,
@@ -577,7 +577,7 @@ describe("creating chats", () => {
 			agent: "code",
 			model: { providerID: "kilo", id: "m1", variant: "high" },
 			metadata: {
-				"kilo-desktop": {
+				semafour: {
 					workspaceId: "w1",
 					workspaceFolders: [
 						{ path: "/projects/app", isPrimary: true },
@@ -616,7 +616,7 @@ describe("creating chats", () => {
 		await conversations.methods.create({ directory: "/tmp" });
 
 		const params = chats.writes[0]?.args[0] as CreateChatParams;
-		expect(params.metadata?.["kilo-desktop"]).toEqual({});
+		expect(params.metadata?.["semafour"]).toEqual({});
 		const asked = params.permission?.filter(
 			(rule) => rule.action === "ask" && rule.permission !== "bash",
 		);
@@ -1010,7 +1010,7 @@ describe("worktree branch naming", () => {
 		const chats = new FakeKiloChats();
 		const metadata = {
 			other: "x",
-			"kilo-desktop": { workspaceId: "w1", worktree: { branch: "kilo/aback-aardvark" } },
+			semafour: { workspaceId: "w1", worktree: { branch: "kilo/aback-aardvark" } },
 		};
 		chats.chats = [desktopChat("ses_a", { metadata })];
 		const { conversations, whenReady, state } = await boot({ chats });
@@ -1027,7 +1027,7 @@ describe("worktree branch naming", () => {
 					{
 						metadata: {
 							other: "x",
-							"kilo-desktop": { workspaceId: "w1", worktree: { branch: "kilo/fix-login" } },
+							semafour: { workspaceId: "w1", worktree: { branch: "kilo/fix-login" } },
 						},
 					},
 				],
@@ -1042,10 +1042,10 @@ describe("worktree branch naming", () => {
 	it("carries origin's pre-rename stamp over", () => {
 		expect(withWorktreeBranch({ anaconda: { workspaceId: "w1" } }, "kilo/x")).toEqual({
 			anaconda: { workspaceId: "w1" },
-			"kilo-desktop": { workspaceId: "w1", worktree: { branch: "kilo/x" } },
+			semafour: { workspaceId: "w1", worktree: { branch: "kilo/x" } },
 		});
 		expect(withWorktreeBranch(null, "kilo/x")).toEqual({
-			"kilo-desktop": { worktree: { branch: "kilo/x" } },
+			semafour: { worktree: { branch: "kilo/x" } },
 		});
 	});
 
@@ -1117,7 +1117,7 @@ describe("forking chats", () => {
 
 	const stamped = (id: string) =>
 		desktopChat(id, {
-			metadata: { "kilo-desktop": { workspaceId: "w1", workSessionId: "wses_1" } },
+			metadata: { semafour: { workspaceId: "w1", workSessionId: "wses_1" } },
 		});
 
 	it("forks at a message into a new chat with the same stamp, which joins the list", async () => {

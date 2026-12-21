@@ -1,4 +1,4 @@
-import type { CommandContribution } from "@kilo-desktop/kernel";
+import type { CommandContribution } from "@semafour/kernel";
 
 /** Group headings in display order; unknown groups follow alphabetically. */
 const GROUP_ORDER = ["Tabs", "Sessions", "Composer", "Terminal", "App"];

@@ -1,4 +1,4 @@
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 import { type FC, type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
 
 import {

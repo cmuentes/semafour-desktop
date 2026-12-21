@@ -3,14 +3,14 @@ import {
 	type AnyDomainObject,
 	type DomainObjectHandle,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	Chats,
 	SIGNED_IN_KEY,
 	Tool,
 	type ChatSummary,
 	type PermissionRequest,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 import {
 	Panes,
 	PERMISSION_AUTO_ANSWER_TIMEOUT_MS,
@@ -19,7 +19,7 @@ import {
 	type Pane,
 	type PaneStatus,
 	type WorkSession,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	AGENT_PANE_KIND,

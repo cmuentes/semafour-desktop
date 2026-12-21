@@ -2,7 +2,7 @@ import module from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import * as kernel from "@kilo-desktop/kernel";
+import * as kernel from "@semafour/kernel";
 import * as zod from "zod";
 
 /**
@@ -24,11 +24,11 @@ import * as zod from "zod";
  */
 const SHARED: Readonly<Record<string, Record<string, unknown>>> = {
 	zod,
-	"@kilo-desktop/kernel": kernel,
+	"@semafour/kernel": kernel,
 };
 
 const SCHEME = "kilo-plugin-shared:";
-const REGISTRY = Symbol.for("kilo-desktop.plugin-shared-modules");
+const REGISTRY = Symbol.for("semafour.plugin-shared-modules");
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 
 /** The source of a module re-exporting one shared module's instance. */
@@ -114,7 +114,7 @@ export function createPluginModuleHooks(plugins: readonly RegisteredPlugin[]) {
 				isRelative || specifier.startsWith("file:") ? new URL(specifier, parentURL) : undefined;
 			if (!url || !url.href.startsWith(parent.root)) {
 				refuse(
-					`A user plugin can only import its own files, Node's built-ins and the modules Kilo Desktop shares; "${specifier}" is none of these. Bundle it.`,
+					`A user plugin can only import its own files, Node's built-ins and the modules Semafour shares; "${specifier}" is none of these. Bundle it.`,
 				);
 			}
 			// Keep the parent's cache-busting query string so relative imports of

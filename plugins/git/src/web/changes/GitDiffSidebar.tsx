@@ -1,5 +1,5 @@
 // Derived from Pierre's diffshub (apps/diffshub/components/DiffsHubFileTree.tsx), Copyright 2025 Pierre Computer Company,
-// Apache-2.0. Modified for Kilo Desktop; see THIRD_PARTY_NOTICES.md.
+// Apache-2.0. Modified for Semafour; see THIRD_PARTY_NOTICES.md.
 
 import { resolveTheme } from "@pierre/diffs";
 import type { CodeViewHandle } from "@pierre/diffs/react";
@@ -16,13 +16,9 @@ import {
 	type RefObject,
 } from "react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
 import {
 	Select,
 	SelectContent,
@@ -30,9 +26,9 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+} from "@semafour/ui/components/select";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import type { DiffTheme } from "./diff-theme";
 import type { GitDiffTreeSource } from "./lib/diff-data-accumulator";

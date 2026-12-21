@@ -1,5 +1,5 @@
-import { KernelError, type DomainObjectAccess, type PluginSdk } from "@kilo-desktop/kernel";
-import { KiloServer, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import { KernelError, type DomainObjectAccess, type PluginSdk } from "@semafour/kernel";
+import { KiloServer, type ChatSummary } from "@semafour/plugin-core/contracts";
 
 import {
 	HAS_VCS_KEY,

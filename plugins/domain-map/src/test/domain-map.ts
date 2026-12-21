@@ -2,10 +2,10 @@ import { expect } from "vitest";
 import { page } from "vitest/browser";
 import { z } from "zod";
 
-import { defineDomainObject, type DomainObjectProvider } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { developer } from "@kilo-desktop/plugin-developer/testing";
-import { contributor, renderShell, type GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
+import { defineDomainObject, type DomainObjectProvider } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { developer } from "@semafour/plugin-developer/testing";
+import { contributor, renderShell, type GuestPlugin } from "@semafour/plugin-shell/testing";
 
 import manifest from "../../plugin.json";
 import { DOMAIN_MAP_DEFINITIONS } from "../contracts";

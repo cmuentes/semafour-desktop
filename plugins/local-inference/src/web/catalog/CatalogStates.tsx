@@ -1,6 +1,6 @@
 import { CircleAlertIcon, LibraryIcon, LogInIcon, RefreshCwIcon, SearchXIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -8,9 +8,9 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { TableCell, TableRow } from "@kilo-desktop/ui/components/table";
+} from "@semafour/ui/components/empty";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { TableCell, TableRow } from "@semafour/ui/components/table";
 
 import { catalogTableCellClassNames, ModelCatalogTableFrame } from "./ModelCatalogTableLayout";
 import { ModelIdentitySkeleton } from "./ModelIdentity";

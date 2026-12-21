@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import type { KvStore } from "@kilo-desktop/kernel";
+import type { KvStore } from "@semafour/kernel";
 
 export interface PersistedTerms extends Record<string, unknown> {
 	version: string | null;

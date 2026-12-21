@@ -9,7 +9,7 @@ import {
 	whenSchema,
 	type EntityRef,
 	type QualifiedId,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 /** One pane of a work session, resolved by `kilo.work-sessions/panes`; keyed `<workSessionId>/<paneId>`. */
 export const PaneEntity = defineEntity({
@@ -22,7 +22,7 @@ export function paneKey(workSessionId: string, paneId: string): string {
 	return `${workSessionId}/${paneId}`;
 }
 
-/** How wide a pane starts in a layout (`@kilo-desktop/pane-layout` kinds). */
+/** How wide a pane starts in a layout (`@semafour/pane-layout` kinds). */
 export const PANE_LAYOUT_KINDS = ["agent", "document", "notebook", "tool"] as const;
 
 /** A reference to any object by its type (`kilo.work-sessions/file`, `kilo.core/chat`…) and id. */

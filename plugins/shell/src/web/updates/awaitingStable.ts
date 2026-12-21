@@ -1,4 +1,4 @@
-import type { UpdaterState } from "@kilo-desktop/kernel";
+import type { UpdaterState } from "@semafour/kernel";
 
 /** Where people get the current Stable release by hand ("All Downloads"). */
 export const STABLE_DOWNLOADS_URL = "https://kilo.ai/install";

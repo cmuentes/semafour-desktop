@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import type { ElectronApplication } from "playwright";
 
-const BROWSER_PARTITION = "persist:kilo-desktop-browser";
+const BROWSER_PARTITION = "persist:semafour-browser";
 const CAPTURE_FLAG = "__kiloE2eCapturedOnBeforeRequest";
 
 type CapturedScope = typeof globalThis & {

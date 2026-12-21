@@ -19,10 +19,10 @@ import {
 	type FormEvent,
 } from "react";
 
-import { KernelOs, type DomainObjectHandle, type DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import type { PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { KernelOs, type DomainObjectHandle, type DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import type { PaneProps } from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -30,7 +30,7 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -39,10 +39,10 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { InputGroup, InputGroupInput } from "@kilo-desktop/ui/components/input-group";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { InputGroup, InputGroupInput } from "@semafour/ui/components/input-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	BrowserPages,

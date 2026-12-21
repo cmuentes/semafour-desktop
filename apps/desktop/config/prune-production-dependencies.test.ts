@@ -35,10 +35,10 @@ function makePackage(nodeModules: string, packageName: string, files: string[] =
 // Mirrors the real workspace: scoped plugins, a package published under a
 // third-party name (the opencode SDK shim), and one that is never deployed.
 const workspacePackageNames = [
-	"@kilo-desktop/kernel",
-	"@kilo-desktop/e2e",
-	"@kilo-desktop/plugin-notebook",
-	"@kilo-desktop/plugin-workspaces",
+	"@semafour/kernel",
+	"@semafour/e2e",
+	"@semafour/plugin-notebook",
+	"@semafour/plugin-workspaces",
 	"@opencode-ai/sdk",
 ];
 
@@ -128,7 +128,7 @@ describe("pruneProductionDependencies", () => {
 		// Workspace packages are bundled into main.js, so their TypeScript is
 		// dead weight that only discloses source when app.asar is extracted.
 		const nodeModules = makeNodeModules();
-		const packageDirectory = makePackage(nodeModules, "@kilo-desktop/plugin-notebook", [
+		const packageDirectory = makePackage(nodeModules, "@semafour/plugin-notebook", [
 			".gitignore",
 			".turbo/log.txt",
 			".vitest/results.json",
@@ -161,7 +161,7 @@ describe("pruneProductionDependencies", () => {
 			"plugin.json",
 			"THIRD_PARTY_NOTICES.md",
 		];
-		const packageDirectory = makePackage(nodeModules, "@kilo-desktop/plugin-workspaces", [
+		const packageDirectory = makePackage(nodeModules, "@semafour/plugin-workspaces", [
 			...runtimeEntries,
 			"src/main/db.ts",
 		]);
@@ -190,8 +190,8 @@ describe("pruneProductionDependencies", () => {
 
 	it("skips workspace packages that were not deployed and stray scope files", async () => {
 		const nodeModules = makeNodeModules();
-		const packageDirectory = makePackage(nodeModules, "@kilo-desktop/kernel", ["src/index.ts"]);
-		writeFileSync(path.join(nodeModules, "@kilo-desktop", ".DS_Store"), "");
+		const packageDirectory = makePackage(nodeModules, "@semafour/kernel", ["src/index.ts"]);
+		writeFileSync(path.join(nodeModules, "@semafour", ".DS_Store"), "");
 
 		await prune(nodeModules);
 

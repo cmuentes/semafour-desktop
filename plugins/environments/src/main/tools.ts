@@ -4,7 +4,7 @@ import {
 	defineTool,
 	type ToolCallContext,
 	type ToolImplementation,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import {
 	AGENT_CHANNEL_REFUSAL_MESSAGE,
@@ -75,8 +75,8 @@ const NO_CHANNELS_GUIDANCE =
  * package: the agent explains it and leaves the decision with the org, and
  * never works around it — in particular not through the conda-forge fallback
  * {@link ANACONDA_CHANNEL_PREFERENCE} allows for unavailable packages. The
- * Anaconda sign-in these errors ask for is not the Kilo sign-in the tools'
- * `requiresSignIn` gate checks; Kilo never handles the API key itself.
+ * Anaconda sign-in these errors ask for is the Anaconda account, which holds
+ * the API key. The tools never handle that key themselves.
  */
 const POLICY_GUIDANCE =
 	"Fails with POLICY_BLOCKED when the user's organization's package policy blocks a " +
@@ -91,7 +91,7 @@ const POLICY_GUIDANCE =
 	"removed a dependency; say so. NOT_SIGNED_IN or CHANNEL_ACCESS_DENIED mean Anaconda " +
 	"refused a channel (the `[policy]` line's `refused` names it when known): the user is " +
 	"not signed in to Anaconda, or their Anaconda account has no access. Ask the user to " +
-	"sign in to Anaconda (not Kilo) in Kilo Desktop, or to ask their administrator for " +
+	"sign in to Anaconda (not Kilo) in Semafour, or to ask their administrator for " +
 	"access, then try again; do not retry from another channel. Never ask the user for a " +
 	"token or API key in the chat. ";
 
@@ -141,7 +141,7 @@ const CLONE_POLICY_GUIDANCE =
 	"A clone that the organization's package policy prevents usually fails as a generic " +
 	"SOLVE_FAILED clone error that does not say so; report the error as given. " +
 	"NOT_SIGNED_IN or CHANNEL_ACCESS_DENIED mean Anaconda refused a channel: ask the user " +
-	"to sign in to Anaconda (not Kilo) in Kilo Desktop, or to ask their administrator for " +
+	"to sign in to Anaconda (not Kilo) in Semafour, or to ask their administrator for " +
 	"access, then try again. Either way, do not recreate the environment from another " +
 	"channel, pip or a URL to get around it, and never ask the user for a token or API key " +
 	"in the chat. ";

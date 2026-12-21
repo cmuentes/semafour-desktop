@@ -5,7 +5,7 @@ import {
 	type DomainObjectProvider,
 	type EntityRef,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	addPane,
@@ -18,7 +18,7 @@ import {
 	removePane,
 	serializeLayout,
 	setActivePane,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
 import {
 	EMPTY_WORK_SESSION_PANES,

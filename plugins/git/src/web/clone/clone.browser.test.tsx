@@ -1,17 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { KernelError } from "@semafour/kernel";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 import {
 	WorkspaceSource,
 	type NewFolderFormProps,
 	type Workspace,
 	type WorkspaceSourceImplementation,
 	type WorkspaceSourceProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
-import { Dialog, DialogContent } from "@kilo-desktop/ui/components/dialog";
+import { Dialog, DialogContent } from "@semafour/ui/components/dialog";
 
 import type { GithubRepository } from "../../contracts";
 import {

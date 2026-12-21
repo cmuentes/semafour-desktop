@@ -1,14 +1,14 @@
 import type { OpenCodePermissionRequest } from "@assistant-ui/react-opencode";
 import { useEffect, useState } from "react";
 
-import type { Contribution, DomainObjectState, PluginSdk } from "@kilo-desktop/kernel";
-import { useContextKey, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { SIGNED_IN_KEY, Tool, toolWireName } from "@kilo-desktop/plugin-core/contracts";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+import type { Contribution, DomainObjectState, PluginSdk } from "@semafour/kernel";
+import { useContextKey, useDomainObjectState } from "@semafour/kernel/web";
+import { SIGNED_IN_KEY, Tool, toolWireName } from "@semafour/plugin-core/contracts";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
 import {
 	PERMISSION_AUTO_ANSWER_TIMEOUT_MS,
 	PermissionAutoAnswer,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { AutoApprove, willAutoAnswerPermission, type ApprovalMode } from "../../contracts";
 import { useOptionalExtensions } from "../optional-extensions";

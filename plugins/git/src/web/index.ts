@@ -1,5 +1,5 @@
-import { definePlugin, type DomainObjectContext, type PluginSdk } from "@kilo-desktop/kernel";
-import { FileWatcher } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin, type DomainObjectContext, type PluginSdk } from "@semafour/kernel";
+import { FileWatcher } from "@semafour/plugin-work-sessions/contracts";
 
 import { GitWindowDomain, Repository } from "../contracts";
 import { activateActions } from "./actions";

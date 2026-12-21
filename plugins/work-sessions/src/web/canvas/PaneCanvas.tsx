@@ -33,22 +33,17 @@ import {
 	type PaneLayout,
 	type ProjectedColumn,
 	type ProjectedGroup,
-} from "@kilo-desktop/pane-layout";
-import { Button } from "@kilo-desktop/ui/components/button";
-import {
-	Empty,
-	EmptyContent,
-	EmptyDescription,
-	EmptyHeader,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/pane-layout";
+import { Button } from "@semafour/ui/components/button";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader } from "@semafour/ui/components/empty";
 import {
 	RESIZE_EDGE_INDICATOR_CLASS,
 	ResizableHandle,
 	ResizePill,
-} from "@kilo-desktop/ui/components/resizable";
-import { Tabs, TabsContent } from "@kilo-desktop/ui/components/tabs";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/resizable";
+import { Tabs, TabsContent } from "@semafour/ui/components/tabs";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	applyCarouselScroll,

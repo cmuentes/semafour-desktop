@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-import { Alert, AlertDescription } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Alert, AlertDescription } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
@@ -10,16 +10,12 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/dialog";
+import { FieldError } from "@semafour/ui/components/field";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
 import { BoxIcon, PlusIcon, SearchIcon, SearchXIcon, ShieldAlertIcon } from "lucide-react";
 
 import { parseEnvironmentsErrorMessage } from "../../../contracts/common";

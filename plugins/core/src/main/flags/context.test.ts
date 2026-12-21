@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Account } from "@kilo-desktop/kernel";
+import type { Account } from "@semafour/kernel";
 
 import { contextFor } from "./context";
 

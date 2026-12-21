@@ -76,7 +76,7 @@ const NOTEBOOK_ID = z
 	.describe(
 		`Notebook UUID from ${LIST_OPEN_TOOL}, desktop_notebook_open, or ${OPEN_FILE_TOOL}. Not a file name or path; open .ipynb files with ${OPEN_FILE_TOOL} first.`,
 	);
-const NOTEBOOK_PEER_LABEL = "Kilo Desktop";
+const NOTEBOOK_PEER_LABEL = "Semafour";
 
 type SessionContext = Pick<ToolContext, "sessionID" | "directory" | "worktree" | "ask">;
 type WorkspaceContext = Pick<ToolContext, "directory" | "worktree">;
@@ -235,7 +235,7 @@ class NotebookSessionRegistry {
 
 		const opening = this.#runtimed
 			.openNotebook(notebookId, {
-				description: "Kilo Desktop notebook tools",
+				description: "Semafour notebook tools",
 				peerLabel: NOTEBOOK_PEER_LABEL,
 			})
 			.then(

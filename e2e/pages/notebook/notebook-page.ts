@@ -5,7 +5,6 @@ import { expect } from "@playwright/test";
 
 import {
 	click,
-	expectElementToBeDisabled,
 	expectElementToBeEnabled,
 	expectElementToBeHidden,
 	expectElementToBeInViewport,
@@ -159,7 +158,7 @@ export class NotebookPage {
 	async launchNotebook(): Promise<string> {
 		const existing = await this.#paneTabIds();
 		await expectElementToBeEnabled(this.launcherEntry(), {
-			message: "A signed-in user should be able to open a notebook",
+			message: "The launcher should let the user open a notebook",
 			timeout: accountData.settledTimeoutMs,
 		});
 		await click(this.launcherEntry());
@@ -530,15 +529,6 @@ export class NotebookPage {
 	/** The chat holding the prompt it was sent, found by the marker the prompt carried. */
 	async verifyChatHoldsPrompt(marker: string): Promise<void> {
 		await this.#composer.verifyChatStarted(marker);
-	}
-
-	async verifyNotebookNeedsSignIn(): Promise<void> {
-		const entry = this.launcherEntry();
-		await expectElementToBeVisible(entry, "The launcher should offer a Notebook pane");
-		await expectElementToBeDisabled(
-			entry,
-			"A signed-out user should not be able to open a notebook",
-		);
 	}
 
 	/** The frame is the notebook app, titled and allowed the capabilities it uses, not sandboxed. */

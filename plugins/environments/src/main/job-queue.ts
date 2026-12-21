@@ -1,5 +1,5 @@
-import { KernelError } from "@kilo-desktop/kernel";
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 import {
 	environmentsErrorCodeToKernelErrorCode,

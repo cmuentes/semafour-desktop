@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { WorkSessions } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { WorkSessions } from "@semafour/plugin-work-sessions/contracts";
 
 import { Drafts } from "../../contracts";
 import { workSession } from "../../test/fake-work-sessions";

@@ -1,6 +1,6 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { ComposerAction } from "@kilo-desktop/plugin-chat/contracts";
-import { NewWorkSessionOption } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { ComposerAction } from "@semafour/plugin-chat/contracts";
+import { NewWorkSessionOption } from "@semafour/plugin-work-sessions/contracts";
 
 import type { GitWindow } from "../shared/git-window";
 import { withRepositoryQueries } from "../shared/repository-queries";

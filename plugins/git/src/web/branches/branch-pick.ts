@@ -1,4 +1,4 @@
-import type { WorkSessionIsolation } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { WorkSessionIsolation } from "@semafour/plugin-work-sessions/contracts";
 
 import type { GitWorktreeEntry } from "../../contracts";
 

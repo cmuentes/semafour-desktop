@@ -14,12 +14,12 @@ describe("listWorkspacePackageNames", () => {
 
 		expect(names).toEqual(
 			expect.arrayContaining([
-				"@kilo-desktop/kernel",
-				"@kilo-desktop/bundled-plugins",
-				"@kilo-desktop/plugin-core",
-				"@kilo-desktop/plugin-chat",
+				"@semafour/kernel",
+				"@semafour/bundled-plugins",
+				"@semafour/plugin-core",
+				"@semafour/plugin-chat",
 				"@opencode-ai/sdk",
-				"@kilo-desktop/example-hello",
+				"@semafour/example-hello",
 			]),
 		);
 	});
@@ -27,7 +27,7 @@ describe("listWorkspacePackageNames", () => {
 	it("excludes the workspace root, which is never deployed as a dependency", async () => {
 		const names = await listWorkspacePackageNames(workspaceRoot);
 
-		expect(names).not.toContain("kilo-desktop");
+		expect(names).not.toContain("semafour");
 	});
 });
 

@@ -63,7 +63,7 @@ export default defineConfig({
 					dedupe: [
 						"react",
 						"react-dom",
-						"@kilo-desktop/kernel",
+						"@semafour/kernel",
 						"@assistant-ui/react",
 						"@assistant-ui/core",
 						"@assistant-ui/store",

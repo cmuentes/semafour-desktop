@@ -2,12 +2,12 @@ import { useRef, useState } from "react";
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 import {
 	CleanupSection,
 	SESSION_CLEANUP_FLAG,
 	type CleanupSectionDraft,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { WorktreeCleanup } from "../../contracts";
 import { bootGitHost } from "../../test/git-host";

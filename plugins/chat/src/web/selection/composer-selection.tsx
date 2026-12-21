@@ -1,14 +1,14 @@
 import { useAuiState } from "@assistant-ui/react";
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	KiloAccount,
 	Models,
 	type AccountState,
 	type GatewayModelDetails,
 	type ModelsState,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 import { ComposerContextContext } from "../composer/composer-actions";
 import { useChatConnection, useChatSelections } from "../runtime/chat-connection";
 import type { PromptModelRef } from "../runtime/prompt-options";

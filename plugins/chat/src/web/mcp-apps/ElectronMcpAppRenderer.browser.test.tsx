@@ -287,7 +287,7 @@ describe("ElectronMcpAppRenderer", () => {
 			replies: { id: number; result?: unknown; error?: { code: number; message: string } }[];
 		};
 		const byId = new Map(received.replies.map((reply) => [reply.id, reply]));
-		expect(byId.get(1)?.result).toMatchObject({ hostInfo: { name: "Kilo Desktop" } });
+		expect(byId.get(1)?.result).toMatchObject({ hostInfo: { name: "Semafour" } });
 		expect(byId.get(2)?.result).toEqual({ content: [{ type: "text", text: "called" }] });
 		expect(host.callTool).toHaveBeenCalledWith({
 			name: "list",

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { KiloServer } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { KiloServer } from "@semafour/plugin-core/contracts";
 
 import { FakeKiloServer } from "../../test/fake-kilo-server";
 import { createChatBackend } from "./chat-backend";

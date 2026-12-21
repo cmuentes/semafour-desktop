@@ -1,14 +1,14 @@
 import { PuzzleIcon } from "lucide-react";
 import { memo } from "react";
 
-import { RenderContribution } from "@kilo-desktop/kernel/web";
+import { RenderContribution } from "@semafour/kernel/web";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 
 import type { Pane, PaneImplementation, PaneProps, WorkSession } from "../../contracts";
 import { implementationOf, type PaneKinds } from "../shared/pane-kinds";

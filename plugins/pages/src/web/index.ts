@@ -1,5 +1,5 @@
-import { definePlugin } from "@kilo-desktop/kernel";
-import { ToolRenderer } from "@kilo-desktop/plugin-chat/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { ToolRenderer } from "@semafour/plugin-chat/contracts";
 
 import { PAGES_TOOL_RENDERER_ID } from "../contracts";
 import { pagesToolRenderer } from "./PagesToolCall";

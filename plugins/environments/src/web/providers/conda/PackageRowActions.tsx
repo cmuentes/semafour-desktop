@@ -2,14 +2,14 @@ import { useState } from "react";
 
 import { EllipsisIcon, Trash2Icon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import type { CondaEnv, CondaPackage } from "../../../contracts/providers/conda";
 import { UpdateIcon } from "./package-change-icons";

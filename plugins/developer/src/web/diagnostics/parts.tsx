@@ -1,15 +1,15 @@
 import { useState, type ReactNode } from "react";
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Collapsible, CollapsibleContent } from "@kilo-desktop/ui/components/collapsible";
+import { Badge } from "@semafour/ui/components/badge";
+import { Collapsible, CollapsibleContent } from "@semafour/ui/components/collapsible";
 import {
 	SUMMARY_CARD_DETAIL,
 	SUMMARY_CARD_SURFACE,
 	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { DetailItem, DetailValue } from "./diagnostics-summary";
 import { TargetLink } from "./inspector/navigation";

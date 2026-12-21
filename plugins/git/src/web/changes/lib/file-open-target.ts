@@ -1,7 +1,7 @@
 import {
 	resolvePathInFolders,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 /**
  * The absolute path to open for a changed file, or null when it can't be

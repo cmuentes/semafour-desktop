@@ -50,7 +50,7 @@ export class DesktopToolsPage {
 					timeout: MCP_CONNECT_TIMEOUT_MS,
 				},
 			)
-			.toContain("Kilo Desktop chat");
+			.toContain("Semafour chat");
 	}
 
 	private connection(): Promise<KiloConnection> {

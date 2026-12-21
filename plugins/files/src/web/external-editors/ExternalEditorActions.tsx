@@ -2,22 +2,19 @@ import { ChevronDownIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { type ComponentProps, useState } from "react";
 
-import { useContextKey, useDomainObject } from "@kilo-desktop/kernel/web";
-import { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ButtonGroup } from "@kilo-desktop/ui/components/button-group";
+import { useContextKey, useDomainObject } from "@semafour/kernel/web";
+import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { ButtonGroup } from "@semafour/ui/components/button-group";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import {
-	fileManagerName,
-	revealInFileManagerLabel,
-} from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+} from "@semafour/ui/components/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { fileManagerName, revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import { Documents } from "../../contracts/index.js";
 import type { ExternalEditorId } from "../../contracts/models.js";

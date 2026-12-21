@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
+import { definePlugin } from "@semafour/kernel";
 
 import { AutoApprove } from "../../contracts";
 import { activateAutoApprove } from "../../main/auto-approve";

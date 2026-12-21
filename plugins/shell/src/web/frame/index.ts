@@ -7,7 +7,7 @@ import {
 	KernelWindows,
 	type DomainObjectContext,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { ShellWindow } from "../../contracts";
 import { DOCUMENTATION_URL } from "../documentation";

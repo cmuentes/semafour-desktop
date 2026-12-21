@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost } from "@kilo-desktop/kernel/testing";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost } from "@semafour/kernel/testing";
 
 import manifest from "../../plugin.json";
 import { ONBOARDING_VERSION, Onboarding, SHELL_DEFINITIONS } from "../contracts";

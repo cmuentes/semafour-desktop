@@ -9,9 +9,9 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/alert-dialog";
+import { FieldError } from "@semafour/ui/components/field";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 type PendingAction = "save" | "discard" | null;
 

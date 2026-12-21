@@ -9,7 +9,7 @@ describe("KernelError", () => {
 	/** What another copy of the kernel (bundled into a user plugin) throws. */
 	function foreignKernelError(code: string, message: string): Error {
 		const error = Object.assign(new Error(message), { name: "KernelError", code });
-		Object.defineProperty(error, Symbol.for("kilo-desktop.kernel-error"), { value: true });
+		Object.defineProperty(error, Symbol.for("semafour.kernel-error"), { value: true });
 		return error;
 	}
 

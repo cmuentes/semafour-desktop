@@ -1,5 +1,5 @@
-import { definePlugin, KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { PaneKind, Panes, WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin, KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { PaneKind, Panes, WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
 
 import { TERMINAL_PANE_KIND } from "../contracts";
 import { clearFocusedTerminal } from "./terminal-focus";

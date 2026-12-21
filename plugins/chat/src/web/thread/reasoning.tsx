@@ -1,7 +1,7 @@
 import type { ReasoningMessagePartComponent } from "@assistant-ui/react";
 import { memo, useRef } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { MarkdownText } from "./markdown-text";
 import { useBottomPin } from "./use-bottom-pin";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { WorkSessionFolder } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { WorkSessionFolder } from "@semafour/plugin-work-sessions/contracts";
 
 import { fileOpenTarget } from "./file-open-target";
 

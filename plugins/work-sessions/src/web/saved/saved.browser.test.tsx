@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, type PluginSdk } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
+import { definePlugin, type PluginSdk } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
 
 import { SavedSource, type SavedItem, type SavedSourceImplementation } from "../../contracts";
 import {

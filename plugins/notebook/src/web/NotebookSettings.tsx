@@ -1,17 +1,16 @@
 import { useState } from "react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { FieldError } from "@semafour/ui/components/field";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
 
 import {
 	DEFAULT_NOTEBOOK_SETTINGS,
 	Notebooks,
 	type NotebookSettings as NotebookSettingsValue,
 } from "../contracts/index.js";
-import { KiloSignInGate } from "./KiloSignInGate.js";
 
 interface SettingRowProps {
 	readonly id: string;
@@ -58,16 +57,9 @@ function SettingRow({
 
 const selectSettings = (state: { settings: NotebookSettingsValue }) => state.settings;
 
-/**
- * The Notebooks settings section. Embedded notebooks require a Kilo account,
- * so the page sits behind the same sign-in gate as the Conda Environments page.
- */
+/** The Notebooks settings section. */
 export function NotebookSettings() {
-	return (
-		<KiloSignInGate featureName="Notebooks" pendingFallback={<SettingsPageHeader />}>
-			<NotebookSettingsContent />
-		</KiloSignInGate>
-	);
+	return <NotebookSettingsContent />;
 }
 
 function NotebookSettingsContent() {

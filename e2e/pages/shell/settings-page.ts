@@ -2,14 +2,12 @@ import {
 	click,
 	expectElementToBeHidden,
 	expectElementToBeVisible,
-	expectElementToContainText,
 	expectElementToHaveAttribute,
 	expectElementToHaveText,
 	getLocatorByTestId,
 	isElementVisible,
 } from "@anaconda/playwright-utils";
 
-import { accountData } from "../../testdata/account.js";
 import {
 	SETTINGS_GROUPS,
 	SETTINGS_SECTIONS,
@@ -28,7 +26,6 @@ export class SettingsPage {
 	private readonly sectionHeading = () => getLocatorByTestId("settings-section-heading");
 	private readonly sectionContent = (testId: string) => getLocatorByTestId(testId);
 	private readonly signInGate = () => getLocatorByTestId("kilo-auth-gate-signin");
-	private readonly signInButton = () => getLocatorByTestId("kilo-auth-gate-sign-in-button");
 
 	async clickSettingsIcon(): Promise<void> {
 		await click(this.settingsIcon());
@@ -86,37 +83,17 @@ export class SettingsPage {
 		if (section.contentTestId) {
 			await expectElementToBeVisible(
 				this.sectionContent(section.contentTestId),
-				`"${section.title}" should show its content once Kilo authentication resolves`,
+				`"${section.title}" should show its content`,
 			);
 		}
 		await this.verifySectionHeading(section);
 	}
 
 	async verifySectionOpenedSignedOut(section: SettingsSection): Promise<void> {
-		await this.verifySectionActive(section);
-		if (!section.signInGated) {
-			await this.verifySectionHeading(section);
-			await expectElementToBeHidden(
-				this.signInButton(),
-				`"${section.title}" should not ask a signed-out user to sign in`,
-			);
-			return;
-		}
-		await expectElementToContainText(
-			this.signInGate(),
-			`${section.title} requires a Kilo account. Sign in to continue.`,
-			{
-				message: `"${section.title}" should ask a signed-out user to sign in to Kilo`,
-				timeout: accountData.settledTimeoutMs,
-			},
-		);
-		await expectElementToBeVisible(
-			this.signInButton(),
-			`"${section.title}" should show a Sign in button for a signed-out user`,
-		);
+		await this.verifySectionOpened(section);
 		await expectElementToBeHidden(
-			this.sectionHeading(),
-			`"${section.title}" content should stay hidden until the user signs in`,
+			this.signInGate(),
+			`"${section.title}" should not ask a signed-out user to sign in to Kilo`,
 		);
 	}
 

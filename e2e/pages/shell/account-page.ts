@@ -4,7 +4,6 @@ import {
 	expectElementToBeVisible,
 	expectElementToHaveAttribute,
 	expectElementToHaveText,
-	getLocator,
 	getLocatorByTestId,
 } from "@anaconda/playwright-utils";
 
@@ -15,8 +14,6 @@ export class AccountPage {
 	private readonly pageHeading = () => getLocatorByTestId("settings-section-heading");
 	private readonly accountRows = () => getLocatorByTestId("account-rows");
 	private readonly kiloRow = () => getLocatorByTestId("account-kilo-row");
-	private readonly settledKiloRow = () =>
-		getLocator('[data-qa-id="account-kilo-row"]:not([data-state="loading"])');
 	// The status shares the title line ("Kilo · Not signed in."), so target the name itself.
 	private readonly kiloRowTitle = () => getLocatorByTestId("account-kilo-title");
 	private readonly kiloStatus = () => getLocatorByTestId("account-kilo-status");
@@ -27,10 +24,25 @@ export class AccountPage {
 
 	async waitForAccountSettled(): Promise<void> {
 		await expectElementToBeVisible(this.accountPage(), "Account page should open");
-		await expectElementToBeVisible(this.settledKiloRow(), {
-			message: "Kilo account row should replace its loading skeleton",
-			timeout: accountData.settledTimeoutMs,
-		});
+	}
+
+	async verifyKiloAccountAbsent(): Promise<void> {
+		await expectElementToBeHidden(
+			this.kiloRow(),
+			"Account settings should not show a Kilo account",
+		);
+		await expectElementToBeHidden(
+			this.signInButton(),
+			"Account settings should not offer Kilo sign-in",
+		);
+		await expectElementToBeHidden(
+			this.signOutButton(),
+			"Account settings should not offer Kilo sign-out",
+		);
+		await expectElementToBeHidden(
+			this.accountDetailsPanel(),
+			"Account settings should not show Kilo credits or Kilo Pass",
+		);
 	}
 
 	async verifyPageHeading(): Promise<void> {

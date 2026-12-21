@@ -1,6 +1,6 @@
 import { CodeXmlIcon, GaugeIcon, type LucideIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 
 import type { LocalInferenceHardwareProfile, ModelCatalogEntry } from "../../contracts/index";
 import {

@@ -1,11 +1,11 @@
 import { useState, type FC } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions, useKernel } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution, useExtensions, useKernel } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	StatusBarItem,

@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { KernelNativeTheme } from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost } from "@kilo-desktop/kernel/testing";
-import { getThemeChrome } from "@kilo-desktop/ui/themes/app-themes";
+import { KernelNativeTheme } from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost } from "@semafour/kernel/testing";
+import { getThemeChrome } from "@semafour/ui/themes/app-themes";
 
 import { Appearance, DEFAULT_APPEARANCE, SHELL_DEFINITIONS } from "../contracts";
 import manifest from "../../plugin.json";

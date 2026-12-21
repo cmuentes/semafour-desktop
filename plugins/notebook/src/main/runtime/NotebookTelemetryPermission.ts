@@ -137,7 +137,7 @@ export class NotebookTelemetryPermission {
 		if (!this.#handle) {
 			this.#handle = await this.#options.openRegistration({
 				socketPath: this.#options.socketPath,
-				hostId: "kilo-desktop",
+				hostId: "semafour",
 				source: "app",
 				allowed: false,
 			});

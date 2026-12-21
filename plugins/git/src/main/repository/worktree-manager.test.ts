@@ -5,15 +5,15 @@ import process from "node:process";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
-import type { IBranch, WorktreeEntry } from "@kilo-desktop/git-client";
+import type { KernelLogger } from "@semafour/kernel";
+import type { IBranch, WorktreeEntry } from "@semafour/git-client";
 import {
 	GitError,
 	GitErrorCode,
 	GitNotDetectedError,
 	UnsupportedGitVersionError,
-} from "@kilo-desktop/git-client";
-import type { IGitStringResult } from "@kilo-desktop/git-client";
+} from "@semafour/git-client";
+import type { IGitStringResult } from "@semafour/git-client";
 
 import type { GitClientSlice } from "../shared/git-client";
 import { createPathIdentity, hostPathIdentity } from "./path-identity";
@@ -1052,7 +1052,7 @@ describe("WorktreeManager", () => {
 			await expect(manager.createWorktree({ workingDirectory: mainRoot })).rejects.toMatchObject({
 				name: "KernelError",
 				code: "BUSINESS",
-				message: "Git was not found. Install Git, then restart Kilo Desktop.",
+				message: "Git was not found. Install Git, then restart Semafour.",
 			});
 		});
 

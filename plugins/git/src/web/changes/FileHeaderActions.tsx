@@ -2,10 +2,10 @@ import { createContext, useContext, type MouseEvent } from "react";
 import type { FileDiffMetadata } from "@pierre/diffs";
 import { ExternalLinkIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { CopyButton } from "@kilo-desktop/ui/components/copy-button";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { Button } from "@semafour/ui/components/button";
+import { CopyButton } from "@semafour/ui/components/copy-button";
+import { toast } from "@semafour/ui/components/sonner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 export interface FileHeaderActionsValue {
 	readonly writeText: (text: string) => Promise<void>;

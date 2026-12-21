@@ -8,8 +8,8 @@ import {
 	BreadcrumbList,
 	BreadcrumbPage,
 	BreadcrumbSeparator,
-} from "@kilo-desktop/ui/components/breadcrumb";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/ui/components/breadcrumb";
+import { Button } from "@semafour/ui/components/button";
 
 import type { IssueRecord } from "../diagnostics-summary";
 import type { InspectorTarget } from "../domain-model";

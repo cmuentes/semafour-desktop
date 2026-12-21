@@ -16,11 +16,11 @@ import {
 	type KernelPort,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createMemoryStorage, createTestKernelPair } from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/kernel";
+import { createMemoryStorage, createTestKernelPair } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
@@ -30,7 +30,7 @@ import {
 	type Pane,
 	type WorkSession,
 	type WorkSessionPanes,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { TERMINAL_DEFINITIONS, Terminals } from "../contracts";

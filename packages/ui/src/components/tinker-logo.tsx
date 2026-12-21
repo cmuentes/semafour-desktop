@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 const TINKER_RED = "#ef402c";
 const TINKER_YELLOW = "#ffce52";

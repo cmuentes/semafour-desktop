@@ -1,6 +1,6 @@
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { WorkSessionAction } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { WorkSessionAction } from "@semafour/plugin-work-sessions/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import type { GitWindow } from "../shared/git-window";
 import { withRepositoryQueries } from "../shared/repository-queries";

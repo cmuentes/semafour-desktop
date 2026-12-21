@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import type { NewWorkSessionOptionProps } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { useDomainObject } from "@semafour/kernel/web";
+import type { NewWorkSessionOptionProps } from "@semafour/plugin-work-sessions/contracts";
 
 import { Repository } from "../../contracts";
 import { repositoryTypeQuery } from "../shared/repository-queries";

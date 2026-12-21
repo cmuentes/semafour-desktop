@@ -8,7 +8,7 @@ import {
 	type MainHostServices,
 	type PluginHostServices,
 	type PluginManifest,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 export interface HostServiceDeps {
 	readonly storageDir: (pluginId: string) => string;

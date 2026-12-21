@@ -1,8 +1,8 @@
-import { POPULAR_AI_PROVIDER_IDS, type AiProvider } from "@kilo-desktop/plugin-core/contracts";
+import { POPULAR_AI_PROVIDER_IDS, type AiProvider } from "@semafour/plugin-core/contracts";
 
 export { POPULAR_AI_PROVIDER_IDS };
 
-/** Catalog providers not offered as add options in Kilo Desktop (local inference is built in). */
+/** Catalog providers not offered as add options in Semafour (local inference is built in). */
 const EXCLUDED_CATALOG_PROVIDER_IDS: ReadonlySet<string> = new Set(["anaconda-desktop"]);
 
 export interface AiProviderRows {
@@ -39,7 +39,7 @@ export function aiProviderSourceLabel(
 
 /** Kilo's gateway and plugin-contributed AI providers are managed where they come from. */
 function isManagedElsewhere(provider: AiProvider): boolean {
-	return provider.source === "kilo" || provider.source === "plugin";
+	return provider.id === "kilo" || provider.source === "kilo" || provider.source === "plugin";
 }
 
 /** Well-known catalog providers shown ahead of the alphabetical long tail. */

@@ -8,15 +8,11 @@ import {
 	KernelTelemetrySink,
 	type DomainObjectProvider,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import {
-	CORE_DEFINITIONS,
-	KiloWorkStyle,
-	type WorkStyle,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS, KiloWorkStyle, type WorkStyle } from "@semafour/plugin-core/contracts";
 
 import shellManifest from "../../../plugin.json";
 import {

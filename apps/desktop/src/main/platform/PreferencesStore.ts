@@ -1,6 +1,6 @@
 import Store from "electron-store";
 
-import { THEME_SOURCES, type ThemeSource } from "@kilo-desktop/ui/themes/theme-tokens";
+import { THEME_SOURCES, type ThemeSource } from "@semafour/ui/themes/theme-tokens";
 import { z } from "zod";
 
 import { RELEASE_TRACKS, type ReleaseTrack } from "$config/release.js";

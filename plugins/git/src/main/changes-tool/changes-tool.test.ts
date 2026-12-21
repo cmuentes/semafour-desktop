@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
-import type { Workspace } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
+import type { Workspace } from "@semafour/plugin-work-sessions/contracts";
 
 import { CHANGES_PANE_KIND } from "../../contracts";
 import { bootGitMain, stopGitMains, workSession } from "../test-boot";

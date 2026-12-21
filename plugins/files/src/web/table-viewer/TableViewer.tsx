@@ -1,7 +1,7 @@
 import { CircleAlertIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Spinner } from "@semafour/ui/components/spinner";
 import {
 	Empty,
 	EmptyContent,
@@ -9,7 +9,7 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 
 import {
 	loadSiftRuntime,

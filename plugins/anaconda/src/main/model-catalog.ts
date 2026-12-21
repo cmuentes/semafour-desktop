@@ -1,8 +1,8 @@
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 import type {
 	ModelCatalogAccess,
 	ModelCatalogSource,
-} from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/plugin-local-inference/contracts";
 
 import type { AnacondaAccountResult, AnacondaAccountSession } from "../contracts";
 import type { AnacondaCredentialStore } from "./credentials/anaconda-credential-store";

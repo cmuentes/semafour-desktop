@@ -16,7 +16,7 @@ import {
 	KernelUpdater,
 	type AppMenuNode,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 type ThemeSource = "system" | "light" | "dark";
 type UpdaterActionResult = { readonly accepted: boolean; readonly state: unknown };

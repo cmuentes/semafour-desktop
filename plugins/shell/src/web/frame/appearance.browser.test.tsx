@@ -68,7 +68,7 @@ describe("deep links", () => {
 		const { main } = await renderShell([linkPlugin()]);
 		await main.windowShown();
 
-		main.openUrl("kilo-desktop://model-catalog?model=qwen&ignored=1");
+		main.openUrl("semafour://model-catalog?model=qwen&ignored=1");
 
 		await expect
 			.poll(() => main.kernelSdk.domainObjects.get(Navigation)!.getState().windows["main"])

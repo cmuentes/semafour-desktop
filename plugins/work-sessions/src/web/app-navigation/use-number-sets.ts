@@ -1,5 +1,5 @@
-import { KernelKeybindings, type KeyboardPlatform } from "@kilo-desktop/kernel";
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+import { KernelKeybindings, type KeyboardPlatform } from "@semafour/kernel";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
 
 import manifest from "../../../plugin.json";
 import { WORK_SESSIONS_PLUGIN_ID } from "../../contracts";

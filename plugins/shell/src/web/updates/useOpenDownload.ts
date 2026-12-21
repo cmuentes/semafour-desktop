@@ -1,6 +1,6 @@
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { toast } from "@semafour/ui/components/sonner";
 
 /** Opens an update's download link in the browser, explaining when that fails. */
 export function useOpenDownload(): (url: string) => Promise<void> {

@@ -9,7 +9,7 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
+} from "@semafour/ui/components/alert-dialog";
 
 interface SwitchToPreviewDialogProps {
 	open: boolean;

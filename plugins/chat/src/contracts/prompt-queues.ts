@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
-import { modelRefSchema, promptChatInputSchema } from "@kilo-desktop/plugin-core/contracts";
+import { defineDomainObject, method } from "@semafour/kernel";
+import { modelRefSchema, promptChatInputSchema } from "@semafour/plugin-core/contracts";
 
 const nothing = z.undefined();
 

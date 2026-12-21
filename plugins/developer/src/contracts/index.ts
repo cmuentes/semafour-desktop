@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import { defineExtensionPoint, implementation, type PluginDefinitions } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation, type PluginDefinitions } from "@semafour/kernel";
 
 /**
  * kilo.developer's public surface: the Developer settings category, its Tools

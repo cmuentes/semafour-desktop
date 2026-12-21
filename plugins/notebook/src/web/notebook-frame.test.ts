@@ -10,8 +10,8 @@ describe("the notebook frame", () => {
 	it("derives the notebook origin by substituting the host on the window's own", () => {
 		// The window cannot tell whether the app is packaged, so the scheme has to come from its
 		// own origin — otherwise a dev build would frame the production host.
-		expect(notebookOriginFrom("kilo-desktop://app")).toBe("kilo-desktop://notebook");
-		expect(notebookOriginFrom("kilo-desktop-dev://app")).toBe("kilo-desktop-dev://notebook");
+		expect(notebookOriginFrom("semafour://app")).toBe("semafour://notebook");
+		expect(notebookOriginFrom("semafour-dev://app")).toBe("semafour-dev://notebook");
 	});
 
 	it("has no notebook origin in browser mode, where the protocol does not exist", () => {
@@ -20,12 +20,12 @@ describe("the notebook frame", () => {
 	});
 
 	it("selects the Electron host and exact parent origin under the desktop scheme", () => {
-		const url = new URL(nteractSrcFor(NOTEBOOK_ID, { protocol: "kilo-desktop:", host: "app" })!);
+		const url = new URL(nteractSrcFor(NOTEBOOK_ID, { protocol: "semafour:", host: "app" })!);
 
-		expect(`${url.protocol}//${url.host}`).toBe("kilo-desktop://notebook");
+		expect(`${url.protocol}//${url.host}`).toBe("semafour://notebook");
 		expect(url.searchParams.get("notebook_id")).toBe(NOTEBOOK_ID);
 		expect(url.searchParams.get("nteract-host")).toBe("electron");
-		expect(url.searchParams.get("nteract-parent-origin")).toBe("kilo-desktop://app");
+		expect(url.searchParams.get("nteract-parent-origin")).toBe("semafour://app");
 	});
 
 	it("frames a development origin in browser mode, and nothing without one", () => {

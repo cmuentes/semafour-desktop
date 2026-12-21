@@ -5,7 +5,7 @@ import {
 	type DomainObjectProvider,
 	type PluginSdk,
 	type PluginStorage,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	buildKiloDesktopSessionMetadata,

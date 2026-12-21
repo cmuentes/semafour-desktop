@@ -2,7 +2,7 @@ import { open, realpath, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { KernelError, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type PluginSdk } from "@semafour/kernel";
 import { parse, printParseErrorCode, type ParseError } from "jsonc-parser";
 
 import {

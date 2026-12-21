@@ -1,4 +1,4 @@
-import type { DomainObjectSubscriber } from "@kilo-desktop/kernel";
+import type { DomainObjectSubscriber } from "@semafour/kernel";
 
 import { DOMAIN_MAP_PLUGIN_ID } from "../../contracts";
 

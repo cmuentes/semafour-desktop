@@ -1,4 +1,4 @@
-import { KernelFlags, KernelOs, mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelFlags, KernelOs, mainHost, type PluginSdk } from "@semafour/kernel";
 
 import { isOnboardingFinished, Onboarding, SurveyPrompt } from "../../contracts";
 import type { TrackShellEvent } from "../telemetry";

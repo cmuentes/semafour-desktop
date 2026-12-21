@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AiProvider, ModelInfo, ModelsState } from "@kilo-desktop/plugin-core/contracts";
+import type { AiProvider, ModelInfo, ModelsState } from "@semafour/plugin-core/contracts";
 
 import {
 	attachGatewayModelDetails,
@@ -182,7 +182,7 @@ describe("model-catalog", () => {
 				[
 					aiProvider("zeta", "Zeta"),
 					aiProvider("anthropic", "Anthropic"),
-					aiProvider("kilo-desktop-model-server", "kilo-desktop-model-server"),
+					aiProvider("semafour-model-server", "semafour-model-server"),
 					aiProvider("kilo", "Kilo Gateway"),
 				],
 				[],
@@ -190,7 +190,7 @@ describe("model-catalog", () => {
 		);
 		expect(catalog.providers.map((provider) => provider.id)).toEqual([
 			"kilo",
-			"kilo-desktop-model-server",
+			"semafour-model-server",
 			"anthropic",
 			"zeta",
 		]);
@@ -235,32 +235,30 @@ describe("model-catalog", () => {
 		]);
 	});
 
-	it("prefers Auto Free, then another Kilo Auto model, then the first connected provider's default or most recommended", () => {
+	it("prefers a connected local model, then another connected provider, never the Kilo gateway", () => {
+		const local = aiProvider("semafour-model-server", "Local");
 		const kilo = aiProvider("kilo", "Kilo Gateway");
 		expect(
 			pickDefaultModel(
 				buildCatalogFromModels(
 					state(
-						[kilo],
+						[kilo, local, aiProvider("anthropic", "Anthropic")],
 						[
-							model("kilo", "auto"),
 							model("kilo", "kilo-auto/free"),
-							model("kilo", "kilo-auto/frontier"),
+							model("semafour-model-server", "qwen.gguf"),
+							model("anthropic", "claude-sonnet"),
 						],
 					),
 				),
 			),
-		).toEqual({ providerID: "kilo", modelID: "kilo-auto/free" });
+		).toEqual({ providerID: "semafour-model-server", modelID: "qwen.gguf" });
 		expect(
 			pickDefaultModel(
 				buildCatalogFromModels(
-					state(
-						[kilo],
-						[model("kilo", "google/gemini-3-pro-image"), model("kilo", "kilo-auto/frontier")],
-					),
+					state([kilo], [model("kilo", "kilo-auto/free"), model("kilo", "kilo-auto/frontier")]),
 				),
 			),
-		).toEqual({ providerID: "kilo", modelID: "kilo-auto/frontier" });
+		).toBeUndefined();
 		expect(pickDefaultModel(buildCatalogFromModels(ANTHROPIC))).toEqual({
 			providerID: "anthropic",
 			modelID: "claude-sonnet",

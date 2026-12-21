@@ -1,12 +1,12 @@
 import { ArrowRightIcon } from "lucide-react";
 import { useRef } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Checkbox } from "@kilo-desktop/ui/components/checkbox";
-import { DialogDescription, DialogTitle } from "@kilo-desktop/ui/components/dialog";
-import { KILO_TERMS_URL } from "@kilo-desktop/plugin-core/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Checkbox } from "@semafour/ui/components/checkbox";
+import { DialogDescription, DialogTitle } from "@semafour/ui/components/dialog";
+import { KILO_TERMS_URL } from "@semafour/plugin-core/contracts";
 
-import { KiloWelcomeLogo } from "@kilo-desktop/ui/components/brand/kilo-welcome-logo";
+import { KiloWelcomeLogo } from "@semafour/ui/components/brand/kilo-welcome-logo";
 
 import { DotGrid } from "./DotGrid";
 import "./WelcomeStep.css";

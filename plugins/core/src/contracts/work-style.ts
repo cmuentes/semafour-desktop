@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 export const WORK_STYLES = ["human-in-the-loop", "autonomous"] as const;
 export type WorkStyle = (typeof WORK_STYLES)[number];

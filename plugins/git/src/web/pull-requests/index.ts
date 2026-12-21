@@ -1,8 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import {
-	WorkSessionDecoration,
-	WorkSessionFacet,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { WorkSessionDecoration, WorkSessionFacet } from "@semafour/plugin-work-sessions/contracts";
 
 import type { GitWindow } from "../shared/git-window";
 import { withRepositoryQueries } from "../shared/repository-queries";

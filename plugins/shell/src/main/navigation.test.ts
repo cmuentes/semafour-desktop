@@ -5,9 +5,9 @@ import {
 	KernelTelemetrySink,
 	KernelWindows,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
+} from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
 
 import manifest from "../../plugin.json";
 import { Navigation, Notifications, Onboarding, SHELL_DEFINITIONS } from "../contracts";

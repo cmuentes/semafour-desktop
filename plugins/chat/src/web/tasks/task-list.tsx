@@ -1,9 +1,9 @@
 import type { ComponentProps } from "react";
 import { BanIcon, CheckIcon, XIcon } from "lucide-react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Spinner } from "@semafour/ui/components/spinner";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 export type TaskStatus = "pending" | "active" | "done" | "failed" | "cancelled";
 

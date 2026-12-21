@@ -1,6 +1,6 @@
 import type { ElectronMainPort } from "@runtimed/node/electron";
 
-import type { KernelPort } from "@kilo-desktop/kernel";
+import type { KernelPort } from "@semafour/kernel";
 
 type MessageListener = (event: { data: unknown }) => void;
 type CloseListener = () => void;

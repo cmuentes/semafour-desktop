@@ -91,6 +91,6 @@ jobs:
       - uses: ./.github/actions/publish-with-sts
         id: packages
         with:
-          workload: ${{ inputs.release_track == 'stable' && 'ci-kilo-desktop-sentry-production' || 'ci-kilo-desktop-sentry-preview' }}
+          workload: ${{ inputs.release_track == 'stable' && 'ci-semafour-sentry-production' || 'ci-semafour-sentry-preview' }}
           target: ${{ matrix.target }}
           generate-sbom: ${{ inputs.generate_sbom }}

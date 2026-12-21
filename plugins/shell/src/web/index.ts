@@ -1,4 +1,4 @@
-import { definePlugin } from "@kilo-desktop/kernel";
+import { definePlugin } from "@semafour/kernel";
 
 import { activateAccount } from "./account";
 import { activateAiProviders } from "./ai-providers";

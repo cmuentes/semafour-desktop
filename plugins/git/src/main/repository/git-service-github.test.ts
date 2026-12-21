@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const { execa } = vi.hoisted(() => ({ execa: vi.fn() }));
 vi.mock("execa", () => ({ execa }));
 
-import { UnsupportedGitVersionError } from "@kilo-desktop/git-client";
-import type { GitClient } from "@kilo-desktop/git-client";
+import { UnsupportedGitVersionError } from "@semafour/git-client";
+import type { GitClient } from "@semafour/git-client";
 
 import { folders } from "./test-workspace-access";
 import { ghErrorToKernelError } from "../shared/git-errors";

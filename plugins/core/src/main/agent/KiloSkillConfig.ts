@@ -17,7 +17,7 @@ export function kiloSkillDirectory(configDirectory: string): string {
 	return path.join(configDirectory, "skills");
 }
 
-const OWNERSHIP_FILENAME = ".kilo-desktop-ownership.json";
+const OWNERSHIP_FILENAME = ".semafour-ownership.json";
 const OWNERSHIP_VERSION = 1;
 const SAFE_ID = /^[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?$/;
 

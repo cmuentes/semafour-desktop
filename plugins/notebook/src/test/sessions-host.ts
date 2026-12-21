@@ -11,11 +11,11 @@ import {
 	type PluginEntry,
 	type PluginRegistration,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Opener,
@@ -27,7 +27,7 @@ import {
 	type Pane,
 	type WorkSession,
 	type WorkSessionPanes,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { FILE_ENTITY, NOTEBOOK_PANE_KIND } from "../contracts/index.js";
 

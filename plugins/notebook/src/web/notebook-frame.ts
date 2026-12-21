@@ -9,7 +9,7 @@ import {
  * Matches both the production and `-dev` desktop schemes. Getting it wrong
  * falls back to browser mode rather than framing a wrong origin.
  */
-export const DESKTOP_SCHEME_PREFIX = "kilo-desktop";
+export const DESKTOP_SCHEME_PREFIX = "semafour";
 
 /**
  * The window cannot tell whether the app is packaged, so it cannot derive the

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelDataCollection, KernelError, KernelOs } from "@kilo-desktop/kernel";
+import { KernelDataCollection, KernelError, KernelOs } from "@semafour/kernel";
 
 import { renderShell } from "../../testing";
 
@@ -83,19 +83,6 @@ describe("Privacy settings", () => {
 		await expect
 			.element(page.getByRole("status", { name: "Loading privacy settings" }))
 			.toBeVisible();
-	});
-
-	it("opens the free-model data handling docs in the browser", async () => {
-		const { openExternal } = await openPrivacy({ consent: true });
-
-		await page.getByText("here", { exact: true }).click();
-
-		await vi.waitFor(() =>
-			expect(openExternal).toHaveBeenCalledWith(
-				{ url: "https://kilo.ai/docs/getting-started/using-kilo-for-free" },
-				expect.anything(),
-			),
-		);
 	});
 
 	it("is only offered in the desktop app", async () => {

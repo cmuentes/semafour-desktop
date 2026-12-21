@@ -8,24 +8,19 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type FC } from "react";
 
-import {
-	useDomainObject,
-	useDomainObjectState,
-	useExtensions,
-	useSdk,
-} from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState, useExtensions, useSdk } from "@semafour/kernel/web";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { SavedToast } from "@kilo-desktop/ui/components/reading/saved-toast";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { ageBucket, countBucket, lengthBucket } from "@kilo-desktop/ui/lib/reading/buckets";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/empty";
+import { Input } from "@semafour/ui/components/input";
+import { SavedToast } from "@semafour/ui/components/reading/saved-toast";
+import { toast } from "@semafour/ui/components/sonner";
+import { ageBucket, countBucket, lengthBucket } from "@semafour/ui/lib/reading/buckets";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	SavedItems,

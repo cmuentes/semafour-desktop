@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { MENU_SIDE_OFFSET, menuSurface } from "@kilo-desktop/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
+import { MENU_SIDE_OFFSET, menuSurface } from "@semafour/ui/lib/menu-styles";
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
 	return <PopoverPrimitive.Root data-slot="popover" {...props} />;

@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, type PluginSdk } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { definePlugin, type PluginSdk } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { useDomainObjectState } from "@semafour/kernel/web";
 
 import {
 	WorkSessionDecoration,

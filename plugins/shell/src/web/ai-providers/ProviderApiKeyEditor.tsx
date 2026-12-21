@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
 
-import type { AiProvider } from "@kilo-desktop/plugin-core/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Field, FieldError, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import type { AiProvider } from "@semafour/plugin-core/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Field, FieldError, FieldLabel } from "@semafour/ui/components/field";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { ApiKeyField } from "./ApiKeyField";
 

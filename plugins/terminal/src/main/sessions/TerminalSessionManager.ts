@@ -2,7 +2,7 @@ import { readFile, rm } from "node:fs/promises";
 
 import { writeFile as atomicWriteFile } from "atomically";
 
-import type { KernelLogger, KernelPort } from "@kilo-desktop/kernel";
+import type { KernelLogger, KernelPort } from "@semafour/kernel";
 
 import {
 	MAX_TERMINAL_LABEL_LENGTH,

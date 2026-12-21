@@ -1,8 +1,8 @@
 import { rm } from "node:fs/promises";
 import path from "node:path";
 
-import { KernelError, type DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Workspace, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelError, type DomainObjectHandle } from "@semafour/kernel";
+import type { Workspace, Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import type { CloneSource } from "../../contracts/models";
 

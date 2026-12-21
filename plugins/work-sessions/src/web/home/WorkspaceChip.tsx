@@ -1,12 +1,12 @@
 import { ChevronDownIcon, FolderIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	useWorkspacePicker,
 	workspaceGlyphColor,
 	WorkspacePickerRoot,
 	WorkspacePickerTrigger,
-} from "@kilo-desktop/ui/components/workspace-picker";
+} from "@semafour/ui/components/workspace-picker";
 
 function WorkspaceChipTrigger({ disabled }: { readonly disabled: boolean }) {
 	const { triggerLabel, active } = useWorkspacePicker();

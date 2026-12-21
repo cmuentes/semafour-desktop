@@ -8,8 +8,8 @@ import {
 	normalizeReadingSettings,
 	type ReadingSettings,
 	type ReadingSettingsPatch,
-} from "@kilo-desktop/ui/lib/reading/settings";
-import type { ResolvedColorScheme } from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/lib/reading/settings";
+import type { ResolvedColorScheme } from "@semafour/ui/themes/theme-tokens";
 
 import { ReadingControl, type ReadingSettingName } from "./reading-control";
 

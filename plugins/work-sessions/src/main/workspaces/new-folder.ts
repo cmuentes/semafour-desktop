@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, realpathSync, rmdirSync, statSync } from "node:fs";
 import path from "node:path";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import type { WorkspaceFolderInput } from "../../contracts/model";
 

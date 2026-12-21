@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type FormEvent } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Combobox,
 	ComboboxContent,
@@ -9,7 +9,7 @@ import {
 	ComboboxInput,
 	ComboboxItem,
 	ComboboxList,
-} from "@kilo-desktop/ui/components/combobox";
+} from "@semafour/ui/components/combobox";
 import {
 	Dialog,
 	DialogContent,
@@ -17,12 +17,12 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dialog";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 import { CheckIcon, FolderIcon } from "lucide-react";
 
 import { parseEnvironmentsErrorMessage } from "../../../contracts/common";

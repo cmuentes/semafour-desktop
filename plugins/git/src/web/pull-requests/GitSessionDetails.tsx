@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLinkIcon, GitBranchIcon, GitPullRequestIcon } from "lucide-react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import type { WorkSessionDecorationProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import type { WorkSessionDecorationProps } from "@semafour/plugin-work-sessions/contracts";
+import { ExternalLink } from "@semafour/ui/components/external-link";
 
 import { Repository } from "../../contracts";
 import {

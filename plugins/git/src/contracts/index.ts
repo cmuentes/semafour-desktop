@@ -1,13 +1,8 @@
 import { z } from "zod";
 
-import {
-	defineDomainObject,
-	defineEntity,
-	method,
-	type PluginDefinitions,
-} from "@kilo-desktop/kernel";
+import { defineDomainObject, defineEntity, method, type PluginDefinitions } from "@semafour/kernel";
 
-import { workspaceSchema } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { workspaceSchema } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	cloneSourceSchema,

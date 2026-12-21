@@ -39,7 +39,7 @@ describe("externalClientSetup", () => {
 	it("gives Cursor a Streamable HTTP server with the bearer header", () => {
 		expect(JSON.parse(code("cursor"))).toEqual({
 			mcpServers: {
-				"kilo-desktop": {
+				semafour: {
 					url: "http://127.0.0.1:9350/mcp",
 					headers: { Authorization: "Bearer tok_123" },
 				},
@@ -49,14 +49,14 @@ describe("externalClientSetup", () => {
 
 	it("gives Claude Code a single CLI command", () => {
 		expect(code("claude-code")).toBe(
-			'claude mcp add --transport http kilo-desktop http://127.0.0.1:9350/mcp --header "Authorization: Bearer tok_123"',
+			'claude mcp add --transport http semafour http://127.0.0.1:9350/mcp --header "Authorization: Bearer tok_123"',
 		);
 	});
 
 	it("gives Codex a config.toml server table with a static Authorization header", () => {
 		expect(code("codex")).toBe(
 			[
-				"[mcp_servers.kilo-desktop]",
+				"[mcp_servers.semafour]",
 				'url = "http://127.0.0.1:9350/mcp"',
 				'http_headers = { "Authorization" = "Bearer tok_123" }',
 			].join("\n"),
@@ -66,7 +66,7 @@ describe("externalClientSetup", () => {
 	it("gives VS Code an http server entry", () => {
 		expect(JSON.parse(code("vscode"))).toEqual({
 			servers: {
-				"kilo-desktop": {
+				semafour: {
 					type: "http",
 					url: "http://127.0.0.1:9350/mcp",
 					headers: { Authorization: "Bearer tok_123" },
@@ -78,7 +78,7 @@ describe("externalClientSetup", () => {
 	it("bridges stdio-only Claude Desktop through mcp-remote", () => {
 		expect(JSON.parse(code("claude-desktop"))).toEqual({
 			mcpServers: {
-				"kilo-desktop": {
+				semafour: {
 					command: "npx",
 					args: [
 						"-y",

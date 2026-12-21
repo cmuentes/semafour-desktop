@@ -1,6 +1,6 @@
 import { FastForwardIcon, HandIcon } from "lucide-react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 
 import {
 	AutoApprove,

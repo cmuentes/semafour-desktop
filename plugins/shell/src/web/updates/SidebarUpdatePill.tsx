@@ -1,11 +1,11 @@
 import { useRef, useState, type ReactNode } from "react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { ChevronUpIcon, CircleArrowUpIcon, RotateCwIcon } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import type { UpdaterState } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
+import { toast } from "@semafour/ui/components/sonner";
+import { cn } from "@semafour/ui/lib/utils";
+import type { UpdaterState } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
 
 import { Navigation } from "../../contracts";
 import { formatReleaseVersion } from "./formatReleaseNotes";

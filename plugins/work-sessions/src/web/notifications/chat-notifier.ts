@@ -1,5 +1,5 @@
-import type { DomainObjectEventName, DomainObjectEventPayload } from "@kilo-desktop/kernel";
-import type { ChatError, Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectEventName, DomainObjectEventPayload } from "@semafour/kernel";
+import type { ChatError, Chats } from "@semafour/plugin-core/contracts";
 
 import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS } from "../../contracts";
 import { rootChatOf, type ChatsById } from "../attention/session-chats";

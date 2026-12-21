@@ -1,6 +1,6 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import { Chats } from "@semafour/plugin-core/contracts";
 
 import { startHeldPermissions } from "./held-permissions";
 import { followLastVisits, loadLastVisits } from "./last-visited";

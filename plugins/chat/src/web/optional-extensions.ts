@@ -1,7 +1,7 @@
 import { useRef, useSyncExternalStore } from "react";
 
-import type { AnyExtensionPoint, Contribution } from "@kilo-desktop/kernel";
-import { useKernel } from "@kilo-desktop/kernel/web";
+import type { AnyExtensionPoint, Contribution } from "@semafour/kernel";
+import { useKernel } from "@semafour/kernel/web";
 
 const NONE: readonly never[] = [];
 

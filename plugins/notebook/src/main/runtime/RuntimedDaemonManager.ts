@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { createConnection } from "node:net";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 import type { PeerTrustDecision } from "./daemon-peer-auth";
 
@@ -186,7 +186,7 @@ export class RuntimedDaemonManager {
 			if (ready) return this.#attachExternal();
 		}
 		return this.#fail(
-			`The notebook runtime endpoint ${this.#socketPath} accepts connections, but Kilo Desktop could not read its metadata. It may still be starting or require a compatible runtime. Retry after startup; if this persists, check the Kilo Desktop and nteract versions.`,
+			`The notebook runtime endpoint ${this.#socketPath} accepts connections, but Semafour could not read its metadata. It may still be starting or require a compatible runtime. Retry after startup; if this persists, check the Semafour and nteract versions.`,
 		);
 	}
 

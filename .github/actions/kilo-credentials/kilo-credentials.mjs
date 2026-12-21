@@ -11,7 +11,7 @@ const apple = ["OSX_BUILD_CERTIFICATE_BASE64", "OSX_P12_PASSWORD", "OSX_NOTARIZA
 // transition; they are tolerated but never read from the bundle.
 const publicApple = ["OSX_NOTARIZATION_KEY_ID", "OSX_NOTARIZATION_KEY_ISSUER"];
 const sentry = "DESKTOP_SENTRY_AUTH_TOKEN";
-const release = "pnpm --filter @kilo-desktop/desktop run publish -- --dry-run";
+const release = "pnpm --filter @semafour/desktop run publish -- --dry-run";
 const signingScript = fileURLToPath(new URL("../setup-macos-codesign/signing.sh", import.meta.url));
 const operations = {
 	"mac-build": { names: apple, tolerated: publicApple, command: "pnpm run make", mac: true },

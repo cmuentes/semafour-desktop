@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
-import { KernelClipboard, KernelOs, type DomainObjectMethods } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelClipboard, KernelOs, type DomainObjectMethods } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	Models,
 	type AiProviderOAuthAuthorization,
 	type CustomAiProvider,
 	type ModelsState,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 type ModelsMethods = DomainObjectMethods<typeof Models>;
 

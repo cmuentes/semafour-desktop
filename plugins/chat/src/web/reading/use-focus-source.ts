@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
-import type { FocusEntryContext } from "@kilo-desktop/ui/lib/reading/focus-controller";
+import type { FocusEntryContext } from "@semafour/ui/lib/reading/focus-controller";
 
 import type { ChatFocusTarget, FocusSource } from "./chat-focus";
 import { useChatReading } from "./chat-reading";

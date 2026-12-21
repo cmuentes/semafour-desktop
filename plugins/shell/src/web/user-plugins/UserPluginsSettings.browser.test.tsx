@@ -6,8 +6,8 @@ import {
 	KernelOs,
 	type UserPluginRecord,
 	type UserPluginsState,
-} from "@kilo-desktop/kernel";
-import type { UserPluginsHost } from "@kilo-desktop/kernel/main";
+} from "@semafour/kernel";
+import type { UserPluginsHost } from "@semafour/kernel/main";
 
 import { renderShell, type GuestPlugin } from "../../testing";
 
@@ -31,7 +31,7 @@ function plugin(overrides: Partial<UserPluginRecord> = {}): UserPluginRecord {
 function fakeUserPlugins(initial: Partial<UserPluginsState> = {}) {
 	let state: UserPluginsState = {
 		enabled: true,
-		directory: "/Users/me/Library/Application Support/Kilo Desktop/user-plugins",
+		directory: "/Users/me/Library/Application Support/Semafour/user-plugins",
 		plugins: [],
 		restartNeeded: false,
 		...initial,

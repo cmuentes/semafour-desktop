@@ -1,7 +1,7 @@
 import { FolderOpenIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { useDomainObject } from "@semafour/kernel/web";
 
 import {
 	Workspaces,

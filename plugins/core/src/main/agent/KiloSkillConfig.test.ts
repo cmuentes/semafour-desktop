@@ -167,7 +167,7 @@ describe("KiloSkillConfig", () => {
 	it("treats an unreadable ownership record as owning nothing", async () => {
 		const config = new KiloSkillConfig(skillDirectory);
 		await config.install("acme.tools", "review", review);
-		await writeFile(path.join(skillDirectory, ".kilo-desktop-ownership.json"), "{not json");
+		await writeFile(path.join(skillDirectory, ".semafour-ownership.json"), "{not json");
 
 		await expect(config.listOwnedSkillIds("acme.tools")).resolves.toEqual([]);
 		await expect(config.remove("acme.tools", "review")).resolves.toEqual({

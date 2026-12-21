@@ -1,9 +1,6 @@
 import type { SyntaxHighlighterProps } from "@assistant-ui/react-markdown";
-import {
-	MermaidDiagram,
-	type MermaidDiagramState,
-} from "@kilo-desktop/ui/components/mermaid-diagram";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { MermaidDiagram, type MermaidDiagramState } from "@semafour/ui/components/mermaid-diagram";
+import { cn } from "@semafour/ui/lib/utils";
 import { CheckIcon, CodeXmlIcon, CopyIcon, EyeIcon, Maximize2Icon } from "lucide-react";
 import { useState } from "react";
 

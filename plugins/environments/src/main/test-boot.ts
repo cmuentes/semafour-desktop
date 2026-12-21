@@ -22,36 +22,36 @@ import {
 	type FlagValue,
 	type KernelLogger,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
 	testPlugin,
-} from "@kilo-desktop/kernel/testing";
-import anacondaManifest from "@kilo-desktop/plugin-anaconda/plugin.json";
+} from "@semafour/kernel/testing";
+import anacondaManifest from "@semafour/plugin-anaconda/plugin.json";
 import {
 	ANACONDA_DEFINITIONS,
 	AnacondaAccount,
 	type AnacondaAccountState,
-} from "@kilo-desktop/plugin-anaconda/contracts";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import { CHAT_DEFINITIONS } from "@kilo-desktop/plugin-chat/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+} from "@semafour/plugin-anaconda/contracts";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import { CHAT_DEFINITIONS } from "@semafour/plugin-chat/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	ChatConfigPoint,
 	CORE_DEFINITIONS,
 	Tool,
 	type ChatConfig,
 	type ToolCallContext,
-} from "@kilo-desktop/plugin-core/contracts";
-import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.json";
+} from "@semafour/plugin-core/contracts";
+import localInferenceManifest from "@semafour/plugin-local-inference/plugin.json";
 import {
 	LlamaRuntime,
 	LOCAL_INFERENCE_DEFINITIONS,
-} from "@kilo-desktop/plugin-local-inference/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { Navigation, SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-local-inference/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { Navigation, SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
 
 import manifest from "../../plugin.json";
 import {

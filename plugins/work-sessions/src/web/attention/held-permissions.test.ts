@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
 
 import { createHeldPermissions, withoutHeldPermissions } from "./held-permissions";
 import type { ChatsById } from "./session-chats";

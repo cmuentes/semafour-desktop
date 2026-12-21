@@ -1,4 +1,4 @@
-import type { LightboxItem } from "@kilo-desktop/ui/components/media-lightbox";
+import type { LightboxItem } from "@semafour/ui/components/media-lightbox";
 
 import type { MediaItem } from "../../contracts";
 import { HtmlRenderFrame } from "../html-render/HtmlRenderFrame";

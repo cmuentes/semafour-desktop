@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
-import type { MarkdownRendererExtension } from "@kilo-desktop/ui/lib/markdown-extension";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
+import type { MarkdownRendererExtension } from "@semafour/ui/lib/markdown-extension";
 
 import type { ComposerFolder } from "./composer";
 
@@ -179,7 +179,7 @@ export interface ChatMarkdownContext {
 	readonly workspaceFolders: readonly ComposerFolder[];
 }
 
-/** Remark plugins and decorators over the rendered components (`@kilo-desktop/ui`'s shape). */
+/** Remark plugins and decorators over the rendered components (`@semafour/ui`'s shape). */
 export type ChatMarkdownExtension = MarkdownRendererExtension;
 
 /** Made once per transcript: remark plugins and component decorators for its markdown. */

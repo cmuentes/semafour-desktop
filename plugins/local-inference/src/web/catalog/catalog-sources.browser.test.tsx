@@ -2,7 +2,7 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import type { ModelCatalogEntry, ModelDownload } from "../../contracts/index";
 import {

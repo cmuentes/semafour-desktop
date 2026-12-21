@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { Contribution } from "@kilo-desktop/kernel";
+import type { Contribution } from "@semafour/kernel";
 
 import {
 	ResourceAction,

@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { z } from "zod";
 
-import type { PluginEntry } from "@kilo-desktop/kernel";
-import { defineTool, Tool, toolWireName } from "@kilo-desktop/plugin-core/contracts";
-import { PermissionAutoAnswer } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginEntry } from "@semafour/kernel";
+import { defineTool, Tool, toolWireName } from "@semafour/plugin-core/contracts";
+import { PermissionAutoAnswer } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	AutoApprove,

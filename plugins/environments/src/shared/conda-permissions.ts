@@ -1,4 +1,4 @@
-import { toolWireName, type PermissionRule } from "@kilo-desktop/plugin-core/contracts";
+import { toolWireName, type PermissionRule } from "@semafour/plugin-core/contracts";
 
 import { ENVIRONMENTS_PLUGIN_ID, MUTATING_CONDA_TOOL_IDS } from "../contracts/index";
 

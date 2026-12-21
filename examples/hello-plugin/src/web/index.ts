@@ -1,4 +1,4 @@
-import { definePlugin, KernelCommand } from "@kilo-desktop/kernel";
+import { definePlugin, KernelCommand } from "@semafour/kernel";
 
 import { Greetings } from "../contracts";
 

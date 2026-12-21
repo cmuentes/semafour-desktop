@@ -1,5 +1,5 @@
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Pane, Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { Pane, Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import { FILE_ENTITY, FILE_PANE_METADATA, FILES_PANE_KIND } from "../contracts/panes";
 

@@ -4,11 +4,11 @@ import {
 	KernelDataCollection,
 	KernelTelemetrySink,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testManifest } from "@kilo-desktop/kernel/testing";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import { DEFAULT_READING_SETTINGS } from "@kilo-desktop/ui/lib/reading/settings";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testManifest } from "@semafour/kernel/testing";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
+import { DEFAULT_READING_SETTINGS } from "@semafour/ui/lib/reading/settings";
 
 import manifest from "../../plugin.json";
 import { Reading, ReadingPresets, ReadingUsage, SHELL_DEFINITIONS } from "../contracts";

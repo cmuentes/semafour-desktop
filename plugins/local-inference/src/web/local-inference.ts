@@ -15,8 +15,8 @@ import {
 	KernelTelemetry,
 	type DomainObjectHandle,
 	type DomainObjectMethods,
-} from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
 
 import {
 	LocalModels,

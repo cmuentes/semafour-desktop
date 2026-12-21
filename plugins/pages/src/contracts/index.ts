@@ -1,4 +1,4 @@
-import type { PluginDefinitions } from "@kilo-desktop/kernel";
+import type { PluginDefinitions } from "@semafour/kernel";
 
 export const PAGES_PLUGIN_ID = "kilo.pages";
 

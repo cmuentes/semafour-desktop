@@ -26,9 +26,9 @@ export function getTrackReleaseVersionFromTag(track: ReleaseTrack, tag: string):
 }
 
 export function getTrackReleaseName(track: ReleaseTrack, version: string): string {
-	if (track === "stable") return `Kilo Desktop v${version}`;
+	if (track === "stable") return `Semafour v${version}`;
 	const label = track.charAt(0).toUpperCase() + track.slice(1);
-	return `Kilo Desktop ${label} v${version}`;
+	return `Semafour ${label} v${version}`;
 }
 
 export function getGithubReleaseFlags(

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelDaemon } from "@kilo-desktop/kernel";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { KernelDaemon } from "@semafour/kernel";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 
 import {
 	agentServer,

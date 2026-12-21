@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import {
 	catalogDefaultAgent,

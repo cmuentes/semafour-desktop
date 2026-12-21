@@ -10,14 +10,14 @@ import {
 	KernelOs,
 	KernelTelemetry,
 	type DomainObjectMethods,
-} from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Composer } from "@kilo-desktop/plugin-chat/contracts";
+} from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Composer } from "@semafour/plugin-chat/contracts";
 import {
 	WorkSessions,
 	WorkSessionsWindow,
 	Workspaces,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { Marketplace, type MARKETPLACE_TELEMETRY_EVENTS } from "../contracts/index";
 

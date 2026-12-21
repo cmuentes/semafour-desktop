@@ -2,10 +2,7 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import {
-	createSavedPainter,
-	paintedSavedRanges,
-} from "@kilo-desktop/ui/lib/reading/saved-highlights";
+import { createSavedPainter, paintedSavedRanges } from "@semafour/ui/lib/reading/saved-highlights";
 
 import { SavedToast } from "./saved-toast";
 import { SelectionMenu } from "./selection-menu";

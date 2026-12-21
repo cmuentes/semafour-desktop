@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-import type { LightboxItem } from "@kilo-desktop/ui/components/media-lightbox";
+import type { LightboxItem } from "@semafour/ui/components/media-lightbox";
 
 import {
 	isTransferableMediaItem,

@@ -1,4 +1,4 @@
-import { KernelTelemetry, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelTelemetry, type PluginSdk } from "@semafour/kernel";
 
 /** Sends one of the plugin's declared `kernel/telemetry-event`s; never fails the caller. */
 export function track(sdk: PluginSdk, event: string, data: Record<string, unknown> = {}): void {

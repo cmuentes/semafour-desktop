@@ -20,14 +20,14 @@ import {
 	type DaemonRecord,
 	type DomainObjectState,
 	type QualifiedId,
-} from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { PaneTabsList, PaneTabsTrigger } from "@kilo-desktop/ui/components/pane-tabs";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { Tabs, TabsContent } from "@kilo-desktop/ui/components/tabs";
+} from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
+import { PaneTabsList, PaneTabsTrigger } from "@semafour/ui/components/pane-tabs";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
+import { Tabs, TabsContent } from "@semafour/ui/components/tabs";
 
 import { DEVELOPER_PLUGIN_ID } from "../../contracts";
 import {
@@ -176,8 +176,8 @@ function PluginChanges({
 					<SummaryCard.Title>Plugin changes apply on restart</SummaryCard.Title>
 					<SummaryCard.Description>
 						{restartPending
-							? "Restart Kilo Desktop to start or stop the plugins you turned on or off."
-							: "Plugins you turn on or off start or stop when Kilo Desktop restarts."}
+							? "Restart Semafour to start or stop the plugins you turned on or off."
+							: "Plugins you turn on or off start or stop when Semafour restarts."}
 					</SummaryCard.Description>
 				</SummaryCard.Content>
 				<SummaryCard.Actions className="gap-1.5">

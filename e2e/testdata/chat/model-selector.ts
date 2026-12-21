@@ -5,7 +5,7 @@ export const chatModelSelectorData = {
 		searchInput: '[data-slot="model-selector-search"]',
 		railTestId: "kilo-model-selector-rail",
 		railFavoritesTestId: "kilo-model-selector-rail-favorites",
-		railLocalServerTestId: "kilo-model-selector-rail-kilo-desktop-model-server",
+		railLocalServerTestId: "kilo-model-selector-rail-semafour-model-server",
 		railKiloGatewayTestId: "kilo-model-selector-rail-kilo",
 		listTestId: "kilo-model-selector-list",
 		emptyIcon: '[data-slot="empty-icon"]',

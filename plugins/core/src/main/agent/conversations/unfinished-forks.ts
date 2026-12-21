@@ -1,4 +1,4 @@
-import type { PluginStorage } from "@kilo-desktop/kernel";
+import type { PluginStorage } from "@semafour/kernel";
 
 export interface UnfinishedFork {
 	readonly id: string;

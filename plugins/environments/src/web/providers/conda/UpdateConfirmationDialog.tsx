@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRightIcon, SearchIcon } from "lucide-react";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Checkbox } from "@kilo-desktop/ui/components/checkbox";
+import { Button } from "@semafour/ui/components/button";
+import { Checkbox } from "@semafour/ui/components/checkbox";
 import {
 	Dialog,
 	DialogContent,
@@ -12,30 +12,26 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { Empty, EmptyHeader, EmptyTitle } from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/dialog";
+import { Empty, EmptyHeader, EmptyTitle } from "@semafour/ui/components/empty";
 import {
 	Field,
 	FieldContent,
 	FieldDescription,
 	FieldError,
 	FieldLabel,
-} from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/select";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
 import {
 	Table,
 	TableBody,
@@ -43,8 +39,8 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@kilo-desktop/ui/components/table";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/table";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type {
 	CondaEnv,

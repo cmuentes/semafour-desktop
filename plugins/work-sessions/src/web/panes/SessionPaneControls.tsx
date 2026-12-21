@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { useDomainObject, useExtensions } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useExtensions } from "@semafour/kernel/web";
 
 import { arrangementIdOf, PaneArrangement, Panes, type WorkSession } from "../../contracts";
 import { NewPanePicker } from "../canvas/NewPanePicker";

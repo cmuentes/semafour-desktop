@@ -24,23 +24,19 @@ import {
 	type KernelLogger,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestHost, createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
-import { KernelProvider } from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import { CHAT_DEFINITIONS } from "@kilo-desktop/plugin-chat/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import {
-	CORE_DEFINITIONS,
-	KiloAccount,
-	type AccountState,
-} from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { Navigation, SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
-import { WORK_SESSIONS_DEFINITIONS } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Toaster, toast } from "@kilo-desktop/ui/components/sonner";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/kernel";
+import { createTestHost, createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
+import { KernelProvider } from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import { CHAT_DEFINITIONS } from "@semafour/plugin-chat/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS, KiloAccount, type AccountState } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { Navigation, SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
+import { WORK_SESSIONS_DEFINITIONS } from "@semafour/plugin-work-sessions/contracts";
+import { Toaster, toast } from "@semafour/ui/components/sonner";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import {

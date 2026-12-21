@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelCommand } from "@kilo-desktop/kernel";
+import { KernelCommand } from "@semafour/kernel";
 
 import { ShortcutsPanel, type ShortcutsListRow } from "../../contracts";
 import { contributor, renderShell } from "../../testing";

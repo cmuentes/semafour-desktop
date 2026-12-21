@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method, type PluginDefinitions } from "@kilo-desktop/kernel";
+import { defineDomainObject, method, type PluginDefinitions } from "@semafour/kernel";
 
 /**
  * example.hello's public surface: what other plugins may import. Here, one

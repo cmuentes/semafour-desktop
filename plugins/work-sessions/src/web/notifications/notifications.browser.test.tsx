@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { MainKernel } from "@kilo-desktop/kernel/main";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+import type { MainKernel } from "@semafour/kernel/main";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import { PermissionAutoAnswer } from "../../contracts";
 import {

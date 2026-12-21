@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 
-import { useKernel } from "@kilo-desktop/kernel/web";
-import { Input } from "@kilo-desktop/ui/components/input";
+import { useKernel } from "@semafour/kernel/web";
+import { Input } from "@semafour/ui/components/input";
 
 import {
 	listContextKeys,

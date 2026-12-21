@@ -1,11 +1,11 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { FC } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { EDIT_WORKSPACE_COMMAND, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { EDIT_WORKSPACE_COMMAND, Workspaces } from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import type { ComposerActionImplementation, ComposerContext } from "../../contracts";
 

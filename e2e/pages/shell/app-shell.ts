@@ -16,8 +16,6 @@ import type { ElectronApplication } from "playwright";
 import { verifyNamedChromeButton } from "../../utils/chrome-controls.js";
 
 /** kilo.core reads the account through the Kilo server, whose cold start on CI can take over a minute. */
-const SIDEBAR_ACCOUNT_TIMEOUT_MS = 120_000;
-
 export class AppShellPage {
 	private readonly sidebar = () => getLocatorByTestId("app-sidebar");
 	private readonly railToggle = (title: string) =>
@@ -50,7 +48,7 @@ export class AppShellPage {
 	async verifyCustomProtocolBoot(): Promise<void> {
 		// Use the utils page singleton (not barrel getURL/waitForFunction) — those named
 		// exports resolve as non-functions under Playwright's CJS interop on CI.
-		await getPage().waitForURL(/^kilo-desktop:\/\/app\/#\/$/);
+		await getPage().waitForURL(/^semafour:\/\/app\/#\/$/);
 
 		const hasKernelBridge = await getPage().evaluate(
 			() => typeof (globalThis as { kernelBridge?: { request?: unknown } }).kernelBridge?.request,
@@ -128,11 +126,12 @@ export class AppShellPage {
 		await click(getLocatorByTestId("sidebar-nav-toggle"));
 	}
 
-	/** The account entry at the foot of the sidebar, once kilo.core has read the account. */
-	async verifySidebarAccountSignedIn(): Promise<void> {
-		await expectElementToBeVisible(getLocatorByTestId("sidebar-kilo-account"), {
-			message: "The sidebar should show the signed-in Kilo account",
-			timeout: SIDEBAR_ACCOUNT_TIMEOUT_MS,
+	async verifySidebarAccountAbsent(): Promise<void> {
+		await expectElementToBeHidden(getLocatorByTestId("sidebar-kilo-account"), {
+			message: "The sidebar should not show a Kilo account",
+		});
+		await expectElementToBeHidden(getLocatorByTestId("sidebar-kilo-login"), {
+			message: "The sidebar should not offer Kilo sign-in",
 		});
 	}
 

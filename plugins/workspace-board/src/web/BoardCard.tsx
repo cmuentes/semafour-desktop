@@ -1,19 +1,19 @@
 import { MessageSquareIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { useDomainObject, dragSourceProps } from "@kilo-desktop/kernel/web";
+import { useDomainObject, dragSourceProps } from "@semafour/kernel/web";
 import {
 	WorkSessionEntity,
 	WorkSessions,
 	type WorkSession,
 	type WorkSessionRenderers,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Card, CardDescription, CardHeader, CardTitle } from "@kilo-desktop/ui/components/card";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { workspaceGlyphColor } from "@kilo-desktop/ui/components/workspace-picker";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Card, CardDescription, CardHeader, CardTitle } from "@semafour/ui/components/card";
+import { Input } from "@semafour/ui/components/input";
+import { toast } from "@semafour/ui/components/sonner";
+import { workspaceGlyphColor } from "@semafour/ui/components/workspace-picker";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { RelativeTime } from "./relative-time";
 

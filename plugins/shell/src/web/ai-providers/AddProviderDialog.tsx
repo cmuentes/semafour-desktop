@@ -13,9 +13,9 @@ import type {
 	AiProvider,
 	AiProviderOAuthAuthorization,
 	CustomAiProvider,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
@@ -23,24 +23,18 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupButton,
 	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import {
-	Item,
-	ItemActions,
-	ItemContent,
-	ItemGroup,
-	ItemTitle,
-} from "@kilo-desktop/ui/components/item";
-import { ProviderIcon } from "@kilo-desktop/ui/components/provider-icon";
-import { Separator } from "@kilo-desktop/ui/components/separator";
-import { SUMMARY_CARD_FILL } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/input-group";
+import { Item, ItemActions, ItemContent, ItemGroup, ItemTitle } from "@semafour/ui/components/item";
+import { ProviderIcon } from "@semafour/ui/components/provider-icon";
+import { Separator } from "@semafour/ui/components/separator";
+import { SUMMARY_CARD_FILL } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { filterAiProviders } from "./ai-provider-rows";
 import {

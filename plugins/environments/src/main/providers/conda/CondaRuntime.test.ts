@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { describe, expect, it, vi } from "vitest";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 import { CondaRuntime } from "./CondaRuntime";
 import { SharedCondaBridge } from "./SharedCondaBridge";

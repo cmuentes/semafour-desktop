@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineTool, type ToolImplementation } from "@kilo-desktop/plugin-core/contracts";
+import { defineTool, type ToolImplementation } from "@semafour/plugin-core/contracts";
 
 import { OPEN_SETTINGS_TOOL } from "../contracts";
 

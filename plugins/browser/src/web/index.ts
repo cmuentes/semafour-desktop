@@ -4,9 +4,9 @@ import {
 	KernelOs,
 	KernelTelemetry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { MarkdownExtension } from "@kilo-desktop/plugin-chat/contracts";
-import { PaneKind, Panes, WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { MarkdownExtension } from "@semafour/plugin-chat/contracts";
+import { PaneKind, Panes, WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
 
 import { BROWSER_PANE_KIND } from "../contracts/index.js";
 import { BrowserIcon } from "./BrowserIcon.js";

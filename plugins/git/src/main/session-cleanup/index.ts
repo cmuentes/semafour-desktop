@@ -1,9 +1,9 @@
-import type { DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle, PluginSdk } from "@semafour/kernel";
 import {
 	SessionCleanupRule,
 	Workspaces,
 	type WorkSession,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { PullRequests, type PullRequestsState } from "../../contracts";
 import { workSessionPullRequestDirectory } from "../shared/pull-request-source";

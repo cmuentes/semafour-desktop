@@ -2,18 +2,18 @@ import { useAui, useAuiState } from "@assistant-ui/react";
 import { CircleCheckIcon, CircleSlashIcon, ShieldCheckIcon } from "lucide-react";
 import { useEffect, useState, type FC, type ReactNode } from "react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	Chats,
 	KiloAccount,
 	Tool,
 	toolWireName,
 	type AccountState,
-} from "@kilo-desktop/plugin-core/contracts";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/plugin-core/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { useOptionalExtensions } from "../optional-extensions";
 import { useOptionalChatModelSelection } from "../selection/ChatModelSelectionContext";

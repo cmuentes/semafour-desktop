@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { UserPluginRecord } from "@kilo-desktop/kernel";
+import type { UserPluginRecord } from "@semafour/kernel";
 
 import { userPluginStatus, mergeKernelFacts } from "./plugin-status";
 

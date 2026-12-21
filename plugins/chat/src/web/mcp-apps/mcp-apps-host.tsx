@@ -1,8 +1,8 @@
 import type { McpAppResource, McpAppsHost } from "@assistant-ui/react";
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-import type { ServerConnection } from "@kilo-desktop/plugin-core/contracts";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import type { ServerConnection } from "@semafour/plugin-core/contracts";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import { useChatConnection } from "../runtime/chat-connection";
 import { hostableMcpAppByResource, type HostableMcpApp } from "./mcp-app-registry";

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 import type {
 	CondaEnvsCreateFromFileInput,

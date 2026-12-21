@@ -130,11 +130,11 @@ jobs:
       - uses: ./.github/actions/install-test-runtime
         with:
           runtime: electron
-          package-name: "@kilo-desktop/desktop"
+          package-name: "@semafour/desktop"
       - uses: ./.github/actions/install-test-runtime
         with:
           runtime: playwright
-          package-name: "@kilo-desktop/web"
+          package-name: "@semafour/web"
       - name: Run the tests this PR can reach
         if: github.event_name == 'pull_request'
         env:
@@ -341,7 +341,7 @@ jobs:
             done
             ls "$blobs"
             [ -n "$(ls -A "$blobs")" ] || continue
-            pnpm --filter @kilo-desktop/e2e exec playwright merge-reports --reporter html "$blobs"
+            pnpm --filter @semafour/e2e exec playwright merge-reports --reporter html "$blobs"
             mv e2e/playwright-report "merged-$platform"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

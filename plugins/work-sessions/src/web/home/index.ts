@@ -1,4 +1,4 @@
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
 
 import { WorkSessions, WorkSessionsWindow, Workspaces } from "../../contracts";
 import { startFromNewWorkSessionPage } from "../shared/new-work-session-start";

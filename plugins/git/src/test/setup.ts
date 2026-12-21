@@ -1,6 +1,6 @@
 import { afterEach } from "vitest";
 
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 import "./globals.css";
 

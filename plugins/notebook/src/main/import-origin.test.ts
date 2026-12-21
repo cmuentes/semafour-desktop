@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import { importOriginNotebookData } from "./import-origin";
 import { NotebookSettingsStore, NotebookStateStore } from "./settings/NotebookSettingsStore";

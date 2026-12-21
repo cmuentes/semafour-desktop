@@ -2,7 +2,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { KernelDaemons } from "@kilo-desktop/kernel";
+import { KernelDaemons } from "@semafour/kernel";
 
 import { BRIDGE_DAEMON_KEY, ENVIRONMENTS_SETTINGS_SECTION } from "../contracts/index";
 import {
@@ -161,9 +161,8 @@ describe("kilo.environments in main", () => {
 		expect(bridges[0]!.calls.map((call) => call.method)).toEqual(["listChannels"]);
 		expect(tool("conda.packages.install")!.metadata).toMatchObject({
 			approval: "ask",
-			requiresSignIn: true,
+			requiresSignIn: false,
 			external: true,
-			signInPrompt: { toolsLabel: "Desktop's Python environment tools" },
 		});
 	});
 

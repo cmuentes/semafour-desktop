@@ -4,8 +4,8 @@ import {
 	KernelKeybindings,
 	parseChord,
 	type KeyChord,
-} from "@kilo-desktop/kernel";
-import { useDomainObjectState, useKernel, type RendererKernel } from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel";
+import { useDomainObjectState, useKernel, type RendererKernel } from "@semafour/kernel/web";
 
 import { CHAT_COMMANDS } from "../../contracts/commands";
 

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { testWebEntry } from "@kilo-desktop/plugin-work-sessions/testing";
+import { WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
+import { testWebEntry } from "@semafour/plugin-work-sessions/testing";
 
 import { chatPaneObject, Drafts } from "../../contracts";
 import type { RecordedRequest } from "../../test/fake-kilo-server";

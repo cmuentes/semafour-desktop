@@ -4,9 +4,9 @@ import path from "node:path";
 import { parse } from "jsonc-parser";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { KernelDaemons, type PluginSdk } from "@kilo-desktop/kernel";
-import { type MainKernel } from "@kilo-desktop/kernel/main";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { KernelDaemons, type PluginSdk } from "@semafour/kernel";
+import { type MainKernel } from "@semafour/kernel/main";
+import { testPlugin } from "@semafour/kernel/testing";
 
 import {
 	AgentExtension,
@@ -140,7 +140,7 @@ describe("the Kilo server", () => {
 	it("gives the server's address and origins to the server it creates", async () => {
 		const { server } = await boot();
 
-		expect(server.input.corsOrigins).toEqual(["kilo-desktop://app"]);
+		expect(server.input.corsOrigins).toEqual(["semafour://app"]);
 		expect(server.input.installationId).toBe("install-1");
 		expect(server.input.directories.runtimeDirectory).toMatch(/agent[/\\]runtime$/);
 	});
@@ -719,7 +719,7 @@ describe("agent extensions", () => {
 			},
 		});
 		const plugin = await readFile(pluginFile, "utf8");
-		expect(plugin).toContain("Kilo Desktop managed plugin: acme.notebook/notebooks");
+		expect(plugin).toContain("Semafour managed plugin: acme.notebook/notebooks");
 		expect(plugin).toContain("export default {};");
 		expect((await lstat(skillLink)).isSymbolicLink()).toBe(true);
 		expect(await readFile(path.join(skillLink, "SKILL.md"), "utf8")).toContain("name: review");

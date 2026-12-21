@@ -9,9 +9,9 @@ import {
 	KernelTelemetrySink,
 	type DomainObjectProvider,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testPlugin } from "@semafour/kernel/testing";
 
 import manifest from "../../../plugin.json";
 import {

@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+import type { PluginSdk } from "@semafour/kernel";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import {
 	FileEntity,

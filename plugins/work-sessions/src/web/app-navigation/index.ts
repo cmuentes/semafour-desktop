@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { ShortcutsPanel } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { ShortcutsPanel } from "@semafour/plugin-shell/contracts";
 
 import { AppNavigationPanel } from "./AppNavigationPanel";
 import { appNavigationListRows } from "./use-number-sets";

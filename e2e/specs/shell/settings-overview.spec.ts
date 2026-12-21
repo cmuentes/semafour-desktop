@@ -22,7 +22,7 @@ test.describe("Settings overview", () => {
 		await appShellPage.verifyShellIsLoaded();
 	});
 
-	test("verifies the settings UI and sign-in prompts on gated sections for a signed-out user", async ({
+	test("verifies the settings UI for a signed-out user", async ({
 		signedOutApp: _signedOutApp,
 		appShellPage,
 		settingsPage,

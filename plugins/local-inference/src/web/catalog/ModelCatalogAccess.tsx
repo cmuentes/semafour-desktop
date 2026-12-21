@@ -1,4 +1,4 @@
-import { DialogDescription, DialogHeader, DialogTitle } from "@kilo-desktop/ui/components/dialog";
+import { DialogDescription, DialogHeader, DialogTitle } from "@semafour/ui/components/dialog";
 
 import { useCatalogAccess } from "./use-catalog-access";
 

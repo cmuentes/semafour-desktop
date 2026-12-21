@@ -14,9 +14,9 @@ import {
 	KernelOs,
 	KernelSystem,
 	SILENT_LOGGER,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
-import { testManifest } from "@kilo-desktop/kernel/testing";
+import { testManifest } from "@semafour/kernel/testing";
 
 import { startBrowserMainKernel } from "./browser-main";
 

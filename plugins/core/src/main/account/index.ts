@@ -8,7 +8,7 @@ import {
 	type DomainObjectContext,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	Chats,

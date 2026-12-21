@@ -29,12 +29,12 @@ Canonical taxonomy: [docs/TESTING.md](../../../docs/TESTING.md). This skill cove
 
 | Helper                 | Package / module                           | Use for                                                  |
 | ---------------------- | ------------------------------------------ | -------------------------------------------------------- |
-| `createTestKernelPair` | `@kilo-desktop/kernel/testing`             | A main + window kernel pair with the plugins under test  |
-| `createTestHost`       | `@kilo-desktop/kernel/testing`             | Main host primitives; override only what the test needs  |
-| `createMemoryStorage`  | `@kilo-desktop/kernel/testing`             | In-memory plugin storage / kv                            |
-| `createPluginHost`     | `@kilo-desktop/kernel/testing/plugin-host` | One plugin's contributions (`renderSlot`) and domain methods (`invoke`) without the owner's UI |
-| `renderShell`          | `@kilo-desktop/plugin-shell/testing`       | Boot kilo.shell around a plugin that contributes to it   |
-| `renderWorkSessions`   | `@kilo-desktop/plugin-work-sessions/testing` | Boot kilo.shell + kilo.work-sessions' window (fake main) around a plugin that contributes panes or work-session UI |
+| `createTestKernelPair` | `@semafour/kernel/testing`             | A main + window kernel pair with the plugins under test  |
+| `createTestHost`       | `@semafour/kernel/testing`             | Main host primitives; override only what the test needs  |
+| `createMemoryStorage`  | `@semafour/kernel/testing`             | In-memory plugin storage / kv                            |
+| `createPluginHost`     | `@semafour/kernel/testing/plugin-host` | One plugin's contributions (`renderSlot`) and domain methods (`invoke`) without the owner's UI |
+| `renderShell`          | `@semafour/plugin-shell/testing`       | Boot kilo.shell around a plugin that contributes to it   |
+| `renderWorkSessions`   | `@semafour/plugin-work-sessions/testing` | Boot kilo.shell + kilo.work-sessions' window (fake main) around a plugin that contributes panes or work-session UI |
 
 Plugin-specific guidance (faking dependencies, reliability rules,
 removability): [docs/plugins/testing.md](../../../docs/plugins/testing.md).
@@ -97,8 +97,8 @@ pnpm test                 # all Vitest tiers
 pnpm coverage             # Vitest + 80% gate
 pnpm test:web
 pnpm test:desktop
-pnpm --filter @kilo-desktop/kernel test
-pnpm --filter @kilo-desktop/plugin-<dir> test
+pnpm --filter @semafour/kernel test
+pnpm --filter @semafour/plugin-<dir> test
 ```
 
 ## Plugin checklist (Vitest slice)

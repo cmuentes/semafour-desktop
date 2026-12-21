@@ -1,4 +1,4 @@
-import { formatChord, parseChord, type KeyboardPlatform } from "@kilo-desktop/kernel";
+import { formatChord, parseChord, type KeyboardPlatform } from "@semafour/kernel";
 
 /** Keys written as one label: "⇧⌘E" on macOS, "Ctrl+Shift+E" elsewhere. */
 export function keysLabel(keys: readonly string[], platform: KeyboardPlatform): string {

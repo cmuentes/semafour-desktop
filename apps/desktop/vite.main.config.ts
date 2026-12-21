@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig, loadEnv } from "vite";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
-import { externalizeDeps } from "@kilo-desktop/vite-plugin-externalize-deps";
-import { NOTEBOOK_MAIN_EXTERNALS } from "@kilo-desktop/plugin-notebook/packaging";
+import { externalizeDeps } from "@semafour/vite-plugin-externalize-deps";
+import { NOTEBOOK_MAIN_EXTERNALS } from "@semafour/plugin-notebook/packaging";
 
 import {
 	createViteEnvironmentDefinitions,
@@ -47,12 +47,12 @@ export default defineConfig(({ command }) => {
 				],
 				// Workspace packages are `workspace:*` deps that must stay
 				// bundled (not resolvable runtime modules on disk).
-				exclude: [/^@kilo-desktop\/.+$/],
+				exclude: [/^@semafour\/.+$/],
 			}),
 			sentryVitePlugin({
 				authToken: process.env.SENTRY_AUTH_TOKEN,
 				...(process.env.SENTRY_ORG && { org: process.env.SENTRY_ORG }),
-				project: process.env.SENTRY_PROJECT ?? "kilo-desktop",
+				project: process.env.SENTRY_PROJECT ?? "semafour",
 				release: {
 					name: sentryRelease,
 					deploy: {

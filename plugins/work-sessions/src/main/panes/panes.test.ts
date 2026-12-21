@@ -4,14 +4,14 @@ import {
 	KernelDataCollection,
 	KernelTelemetrySink,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
 import {
 	createLayout,
 	parseLayoutJson,
 	serializeLayout,
 	setActivePane,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
 import { bootWorkSessions, storageWithWorkspaces, type MemoryStorage } from "../test-boot";
 import { globToRegExp } from "../../contracts/model/openers";

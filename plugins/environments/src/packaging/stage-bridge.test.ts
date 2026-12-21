@@ -279,7 +279,7 @@ describe("stageBridge", () => {
 
 	describe("ssl_verify default", () => {
 		const sslDefaultPath = (resourceRoot: string) =>
-			path.join(resourceRoot, "python", "condarc.d", "kilo-desktop-ssl-verify.yml");
+			path.join(resourceRoot, "python", "condarc.d", "semafour-ssl-verify.yml");
 
 		it("makes the bundled conda trust the operating-system certificate store", async () => {
 			const sourcePath = makePayload();

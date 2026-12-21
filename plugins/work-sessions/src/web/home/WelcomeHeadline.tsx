@@ -1,7 +1,7 @@
 import { useState, type AnimationEvent } from "react";
 
-import { KiloWelcomeLogo } from "@kilo-desktop/ui/components/brand/kilo-welcome-logo";
-import { useWorkspacePickerSource } from "@kilo-desktop/ui/components/workspace-picker";
+import { KiloWelcomeLogo } from "@semafour/ui/components/brand/kilo-welcome-logo";
+import { useWorkspacePickerSource } from "@semafour/ui/components/workspace-picker";
 
 /** "What should we work on in ‹workspace›?"; the workspace is changed in the location row under it. */
 export function WelcomeHeadline() {

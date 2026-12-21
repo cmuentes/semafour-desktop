@@ -124,7 +124,7 @@ export const PACKAGED_APP_POINTER_ARGS: readonly string[] = [
  * Kill orphaned copies of *this* packaged app left behind by a crashed previous run.
  * Intentionally narrow: matches the full executable path, never an image name.
  * `pkill Electron` would hit Cursor/Figma/etc., and on Windows `taskkill /IM
- * kilo-desktop.exe` would kill an installed Kilo Desktop (and any terminal or
+ * semafour.exe` would kill an installed Semafour (and any terminal or
  * agent it hosts, possibly this very test run).
  * Kills every instance, so call it only when no worker is running: global
  * setup and teardown. Workers stop their own app by process tree.
@@ -197,7 +197,7 @@ export function killProcessTree(pid: number): void {
 /** Package the Electron app for Playwright (inspect fuse enabled). */
 export async function buildPackagedApp(): Promise<void> {
 	logger.info("Building packaged Electron app for e2e…");
-	const result = spawnSync("pnpm", ["--filter", "@kilo-desktop/desktop", "run", "package:e2e"], {
+	const result = spawnSync("pnpm", ["--filter", "@semafour/desktop", "run", "package:e2e"], {
 		cwd: repoRoot,
 		stdio: "inherit",
 		shell: process.platform === "win32",

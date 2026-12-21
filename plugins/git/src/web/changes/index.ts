@@ -1,5 +1,5 @@
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { PaneKind, WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { PaneKind, WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
 
 import { CHANGES_PANE_KIND } from "../../contracts";
 import type { GitWindow } from "../shared/git-window";

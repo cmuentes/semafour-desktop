@@ -1,9 +1,9 @@
 import { TriangleAlertIcon } from "lucide-react";
 import type { FC } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
 
 import type { ComposerActionImplementation } from "../../contracts";
 import {

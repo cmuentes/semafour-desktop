@@ -6,8 +6,8 @@ import { Readable, Writable } from "node:stream";
 
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
-import { KernelError } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { parseEnvironmentsErrorMessage } from "../../../contracts/common";
 import { REPODATA_FIND_MAX_LIMIT } from "../../../contracts/providers/conda";

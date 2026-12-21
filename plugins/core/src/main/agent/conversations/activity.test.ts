@@ -17,7 +17,7 @@ import {
 } from "./activity";
 
 const NOW = 1_700_000_000_000;
-const desktop = (extra: Record<string, unknown> = {}) => ({ "kilo-desktop": { ...extra } });
+const desktop = (extra: Record<string, unknown> = {}) => ({ semafour: { ...extra } });
 
 function info(id: string, overrides: Partial<ChatInfo> = {}): ChatInfo {
 	return {

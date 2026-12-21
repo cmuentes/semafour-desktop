@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { KernelDaemons, KernelFlagSource, type FlagValue } from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { KernelDaemons, KernelFlagSource, type FlagValue } from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
 
 import {
 	DEFAULT_INACTIVE_DAYS,

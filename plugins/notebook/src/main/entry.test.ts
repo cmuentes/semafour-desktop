@@ -10,13 +10,13 @@ import {
 	KernelError,
 	KernelOs,
 	type KernelLogger,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	AgentExtension,
 	ServerEnv,
 	Tool,
 	type ServerEnvSource,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import {
 	FILE_ENTITY,

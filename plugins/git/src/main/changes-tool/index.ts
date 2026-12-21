@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { defineTool, Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { defineTool, Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
 import {
 	Panes,
 	resolvePathInFolders,
@@ -9,7 +9,7 @@ import {
 	WorkSessions,
 	Workspaces,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { CHANGES_OPEN_TOOL_ID, CHANGES_PANE_KIND, CHANGES_PANE_METADATA } from "../../contracts";
 

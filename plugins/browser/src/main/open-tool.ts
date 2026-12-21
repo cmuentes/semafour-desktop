@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { defineTool, Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
-import { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { defineTool, Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
+import { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import { OPEN_URL_TOOL_ID } from "../contracts/index.js";
 import { openUrl } from "../shared/open-url.js";

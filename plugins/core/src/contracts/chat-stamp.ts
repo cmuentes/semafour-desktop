@@ -1,5 +1,5 @@
 /** Nested under Kilo session `metadata` for every chat this app creates. */
-export const KILO_DESKTOP_METADATA_KEY = "kilo-desktop";
+export const KILO_DESKTOP_METADATA_KEY = "semafour";
 /** The key origin used before the rename; still read. */
 const PRE_RENAME_METADATA_KEY = "anaconda";
 

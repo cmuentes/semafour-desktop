@@ -1,4 +1,4 @@
-import { definePlugin, type PluginEntry } from "@kilo-desktop/kernel";
+import { definePlugin, type PluginEntry } from "@semafour/kernel";
 
 import { activateAutoApprove } from "./auto-approve";
 import { activateChatPanes } from "./chat-panes";

@@ -1,6 +1,6 @@
 import { app, webContents as allWebContents, type Input, type WebContents } from "electron";
 
-import { chordFromKeyboardEvent, serializeChord } from "@kilo-desktop/kernel";
+import { chordFromKeyboardEvent, serializeChord } from "@semafour/kernel";
 
 /** One app-wide shortcut: a canonical chord (see `serializeChord`) bound to a command id. */
 export interface ShortcutBinding {

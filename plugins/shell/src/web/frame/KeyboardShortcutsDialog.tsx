@@ -2,21 +2,21 @@ import { SearchIcon } from "lucide-react";
 import { useRef, useState, type Ref } from "react";
 import { useNavigate } from "@tanstack/react-router";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ShortcutChip } from "@kilo-desktop/ui/components/shortcut-chip";
+import { Button } from "@semafour/ui/components/button";
+import { ShortcutChip } from "@semafour/ui/components/shortcut-chip";
 import {
 	Dialog,
 	DialogContent,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
 	InputGroupText,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/input-group";
 
 import { useShortcutsOpen } from "./ui-state";
 import { groupShortcutCommands } from "../shared/shortcuts/shortcut-groups";

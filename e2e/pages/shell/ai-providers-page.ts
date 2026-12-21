@@ -6,7 +6,6 @@ import {
 	expectElementToBeVisible,
 	getLocatorByTestId,
 } from "@anaconda/playwright-utils";
-import { getPage } from "@anaconda/playwright-utils/page-utils";
 
 /**
  * Longer than the catalog request's 15s product bound plus one retry, so a
@@ -24,7 +23,6 @@ export class AiProvidersPage {
 	private readonly nav = () => getLocatorByTestId("settings-section-ai-providers");
 	private readonly loading = () => getLocatorByTestId("kilo-providers-loading");
 	private readonly catalogError = () => getLocatorByTestId("kilo-providers-error");
-	private readonly kiloCard = () => getLocatorByTestId("kilo-providers-row-kilo");
 	private readonly addProvider = () => getLocatorByTestId("kilo-providers-add-provider");
 	private readonly addDialog = () => getLocatorByTestId("kilo-providers-add-dialog");
 	// Catalog choices; the custom-provider entry shares the prefix.
@@ -57,30 +55,11 @@ export class AiProvidersPage {
 		}
 	}
 
-	/**
-	 * Asserts the Kilo Gateway row finished loading: either the signed-out
-	 * Sign in button or the signed-in Sign out button (details stay expanded).
-	 * Does not complete OAuth in CI.
-	 */
-	async verifyKiloLoginOrSignedIn(): Promise<void> {
+	/** The Kilo Gateway panel no longer offers sign-in or sign-out. */
+	async verifyKiloSignInAbsent(): Promise<void> {
 		await this.verifyLoaded();
-		await this.verifyCatalogLoaded();
-		await expectElementToBeVisible(this.kiloCard(), "Kilo Gateway card should be visible");
-		await getPage().waitForFunction(() => {
-			if (document.querySelector('[data-qa-id="kilo-account-login"]')) return true;
-			return Boolean(document.querySelector('[data-qa-id="kilo-account-logout"]'));
-		});
-		if (await this.login().isVisible()) {
-			await expectElementToBeVisible(
-				this.login(),
-				"Kilo Sign in button should be visible when signed out",
-			);
-			return;
-		}
-		await expectElementToBeVisible(
-			this.logout(),
-			"Kilo Sign out button should be visible when signed in",
-		);
+		await expectElementToBeHidden(this.login(), "AI Providers should not offer Kilo sign-in");
+		await expectElementToBeHidden(this.logout(), "AI Providers should not offer Kilo sign-out");
 	}
 
 	/**

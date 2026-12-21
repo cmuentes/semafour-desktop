@@ -11,8 +11,8 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+} from "@semafour/ui/components/alert-dialog";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import { ComposerActionSlotView } from "../composer/composer-actions";
 import { KiloLexicalComposerInput } from "../composer/kilo-lexical-composer-input";

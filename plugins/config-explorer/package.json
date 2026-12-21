@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/plugin-config-explorer",
+	"name": "@semafour/plugin-config-explorer",
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
@@ -18,16 +18,16 @@
 		"coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@kilo-desktop/kernel": "workspace:*",
-		"@kilo-desktop/plugin-core": "workspace:*",
-		"@kilo-desktop/plugin-developer": "workspace:*",
-		"@kilo-desktop/plugin-shell": "workspace:*",
-		"@kilo-desktop/plugin-work-sessions": "workspace:*",
+		"@semafour/kernel": "workspace:*",
+		"@semafour/plugin-core": "workspace:*",
+		"@semafour/plugin-developer": "workspace:*",
+		"@semafour/plugin-shell": "workspace:*",
+		"@semafour/plugin-work-sessions": "workspace:*",
 		"lucide-react": "catalog:",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"@tailwindcss/vite": "^4.3.5",
 		"@testing-library/react": "^16.3.2",
 		"@types/node": "^26.6.12",
@@ -47,7 +47,7 @@
 		"vitest": "catalog:"
 	},
 	"peerDependencies": {
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	}

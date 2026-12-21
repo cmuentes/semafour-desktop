@@ -1,14 +1,9 @@
 import { PanelLeftCloseIcon } from "lucide-react";
 
-import { KernelWindows, type WindowViewProps } from "@kilo-desktop/kernel";
-import { useDomainObject, useSdk } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import {
-	Empty,
-	EmptyDescription,
-	EmptyHeader,
-	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+import { KernelWindows, type WindowViewProps } from "@semafour/kernel";
+import { useDomainObject, useSdk } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@semafour/ui/components/empty";
 
 import type { WorkSession } from "../../contracts";
 import { usePaneKinds } from "../shared/pane-kinds";

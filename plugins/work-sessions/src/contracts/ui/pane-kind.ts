@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
 
 import { paneKindMetadataSchema, type Pane, type PaneStatus } from "../model/panes";
 import type { WorkSession } from "../model/work-sessions";

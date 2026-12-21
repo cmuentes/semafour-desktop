@@ -1,10 +1,10 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 import {
 	getThemeAppearance,
 	isCustomAccent,
 	resolveAccentPalette,
 	themeCss,
-} from "@kilo-desktop/ui/themes/app-themes";
+} from "@semafour/ui/themes/app-themes";
 import {
 	APP_THEME_STORAGE_KEY,
 	normalizeTextSizes,
@@ -16,7 +16,7 @@ import {
 	THEME_STORAGE_KEY,
 	type ResolvedColorScheme,
 	type ThemeSource,
-} from "@kilo-desktop/ui/themes/theme-tokens";
+} from "@semafour/ui/themes/theme-tokens";
 
 import { Appearance, DEFAULT_APPEARANCE, Theme, type AppearanceState } from "../../contracts";
 

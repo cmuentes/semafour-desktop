@@ -1,10 +1,10 @@
 import { useAui } from "@assistant-ui/react";
 import { createContext, useContext, type ReactNode } from "react";
 
-import { KernelCommand } from "@kilo-desktop/kernel";
-import { useExtensions, useKernel } from "@kilo-desktop/kernel/web";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { useStableCallback } from "@kilo-desktop/ui/hooks/use-stable";
+import { KernelCommand } from "@semafour/kernel";
+import { useExtensions, useKernel } from "@semafour/kernel/web";
+import { toast } from "@semafour/ui/components/sonner";
+import { useStableCallback } from "@semafour/ui/hooks/use-stable";
 
 import { ClientSlashCommand, type ClientSlashCommandContext } from "../../contracts";
 import { useComposerContext } from "../composer/composer-actions";

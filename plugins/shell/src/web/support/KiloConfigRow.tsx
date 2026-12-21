@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { KiloServer, type UserConfigFile } from "@kilo-desktop/plugin-core/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { KiloServer, type UserConfigFile } from "@semafour/plugin-core/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { SkeletonText } from "@semafour/ui/components/skeleton";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import { Notifications } from "../../contracts";
 

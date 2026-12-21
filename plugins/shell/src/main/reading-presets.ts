@@ -1,15 +1,12 @@
-import { KernelError, type DomainObjectProvider, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectProvider, type PluginSdk } from "@semafour/kernel";
 import {
 	READING_PRESET_LIMIT,
 	latestModifiedPreset,
 	presetNameTaken,
 	type ReadingPreset,
 	type ReadingPresetsState,
-} from "@kilo-desktop/ui/lib/reading/presets";
-import {
-	DEFAULT_READING_SETTINGS,
-	type ReadingSettings,
-} from "@kilo-desktop/ui/lib/reading/settings";
+} from "@semafour/ui/lib/reading/presets";
+import { DEFAULT_READING_SETTINGS, type ReadingSettings } from "@semafour/ui/lib/reading/settings";
 
 import { ReadingPresets } from "../contracts";
 

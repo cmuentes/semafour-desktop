@@ -36,7 +36,7 @@ runs:
       shell: bash
       run: |
         unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
-        exec pnpm --filter @kilo-desktop/desktop exec tsx config/desktop-version.ts
+        exec pnpm --filter @semafour/desktop exec tsx config/desktop-version.ts
     - name: Refresh release lockfile without lifecycle scripts
       if: inputs.release == 'true'
       shell: bash

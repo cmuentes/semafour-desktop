@@ -7,7 +7,7 @@ import os from "node:os";
 
 import { gpu } from "systeminformation";
 
-import type { LlamaRuntimeSource } from "@kilo-desktop/plugin-local-inference/contracts";
+import type { LlamaRuntimeSource } from "@semafour/plugin-local-inference/contracts";
 
 export interface LlamaFlavor {
 	readonly spec: string;

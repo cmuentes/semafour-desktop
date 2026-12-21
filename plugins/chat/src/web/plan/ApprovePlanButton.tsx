@@ -1,9 +1,9 @@
 import { CheckIcon } from "lucide-react";
 import type { FC } from "react";
 
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
 
 type ApprovePlanButtonProps = {
 	enabled: boolean;

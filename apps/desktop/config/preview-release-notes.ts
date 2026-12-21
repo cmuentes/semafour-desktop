@@ -3,12 +3,12 @@
  * creating a release or uploading anything. Uses the GitHub CLI (`gh`) for
  * auth; GitHub's generate-notes endpoint is read-only.
  *
- *   pnpm --filter @kilo-desktop/desktop release:notes v0.1.12
- *   pnpm --filter @kilo-desktop/desktop release:notes v0.1.12 --previous v0.1.10
- *   pnpm --filter @kilo-desktop/desktop release:notes v0.1.13 --target main
- *   pnpm --filter @kilo-desktop/desktop release:notes --body-file notes.md
- *   pnpm --filter @kilo-desktop/desktop release:notes v0.1.12 --json
- *   pnpm --filter @kilo-desktop/desktop release:notes --body-file notes.md --version 1.0.0
+ *   pnpm --filter @semafour/desktop release:notes v0.1.12
+ *   pnpm --filter @semafour/desktop release:notes v0.1.12 --previous v0.1.10
+ *   pnpm --filter @semafour/desktop release:notes v0.1.13 --target main
+ *   pnpm --filter @semafour/desktop release:notes --body-file notes.md
+ *   pnpm --filter @semafour/desktop release:notes v0.1.12 --json
+ *   pnpm --filter @semafour/desktop release:notes --body-file notes.md --version 1.0.0
  *
  * Highlights from `release-highlights/<version>.md` lead the notes, as they
  * would when publishing; the version comes from the tag unless `--version`

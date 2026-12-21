@@ -153,7 +153,7 @@ describe("notebook packaging", () => {
 			exists: () => true,
 		});
 
-		const pluginRoot = path.dirname(require.resolve("@kilo-desktop/plugin-notebook/plugin.json"));
+		const pluginRoot = path.dirname(require.resolve("@semafour/plugin-notebook/plugin.json"));
 		expect(plan.extraResources).toEqual([
 			path.join(pluginRoot, "resources/notebook"),
 			path.join(pluginRoot, "resources/kilo-plugin"),

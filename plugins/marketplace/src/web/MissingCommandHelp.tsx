@@ -19,8 +19,8 @@ import {
 	useStartNewChat,
 } from "./marketplace";
 import { fixMissingCommandPrompt, installAdvice, missingCommandMessage } from "./mcp-commands";
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Button, buttonVariants } from "@kilo-desktop/ui/components/button";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
+import { Button, buttonVariants } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogClose,
@@ -29,9 +29,9 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/dialog";
+import { ExternalLink } from "@semafour/ui/components/external-link";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 const COPIED_FEEDBACK_MS = 2000;
 
@@ -99,7 +99,7 @@ export function MissingCommandFix({ command, qaId }: { command: string; qaId: st
 					<DialogHeader>
 						<DialogTitle>{command} was not found</DialogTitle>
 						<DialogDescription>
-							Kilo Desktop needs {command} to start this MCP server. {installAdvice(command)}
+							Semafour needs {command} to start this MCP server. {installAdvice(command)}
 						</DialogDescription>
 					</DialogHeader>
 					{installCommands.length > 0 ? (

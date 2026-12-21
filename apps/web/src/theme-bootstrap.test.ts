@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { build } from "vite";
 
-import { criticalThemeStyle } from "@kilo-desktop/ui/themes/theme-tokens";
+import { criticalThemeStyle } from "@semafour/ui/themes/theme-tokens";
 
 /**
  * The page is built through apps/web's real Vite config with a tiny entry, so

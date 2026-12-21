@@ -1,5 +1,5 @@
-import { isKernelError, type DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { isKernelError, type DomainObjectHandle } from "@semafour/kernel";
+import type { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import { chatPaneObject } from "../../contracts";
 

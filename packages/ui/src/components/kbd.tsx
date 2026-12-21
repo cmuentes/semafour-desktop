@@ -1,4 +1,4 @@
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 // local: drop inverted tooltip-content overrides since TooltipContent uses bg-popover
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {

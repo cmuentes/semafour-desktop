@@ -1,5 +1,5 @@
 {
-	"name": "@kilo-desktop/plugin-marketplace",
+	"name": "@semafour/plugin-marketplace",
 	"version": "1.0.0",
 	"private": true,
 	"type": "module",
@@ -18,12 +18,12 @@
 		"coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@kilo-desktop/kernel": "workspace:*",
-		"@kilo-desktop/plugin-chat": "workspace:*",
-		"@kilo-desktop/plugin-core": "workspace:*",
-		"@kilo-desktop/plugin-shell": "workspace:*",
-		"@kilo-desktop/plugin-work-sessions": "workspace:*",
-		"@kilo-desktop/ui": "workspace:*",
+		"@semafour/kernel": "workspace:*",
+		"@semafour/plugin-chat": "workspace:*",
+		"@semafour/plugin-core": "workspace:*",
+		"@semafour/plugin-shell": "workspace:*",
+		"@semafour/plugin-work-sessions": "workspace:*",
+		"@semafour/ui": "workspace:*",
 		"@tanstack/react-query": "^5.108.7",
 		"lucide-react": "catalog:",
 		"react": "^19.3.1",

@@ -1,4 +1,4 @@
-import type { DialogProps } from "@kilo-desktop/plugin-shell/contracts";
+import type { DialogProps } from "@semafour/plugin-shell/contracts";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -8,7 +8,7 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
+} from "@semafour/ui/components/alert-dialog";
 
 import { BOARD_TELEMETRY_EVENTS } from "../contracts";
 import { cardCountOf } from "./board-columns";

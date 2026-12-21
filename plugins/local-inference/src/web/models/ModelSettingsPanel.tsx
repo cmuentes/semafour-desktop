@@ -1,8 +1,8 @@
 import { InfoIcon, RotateCcwIcon, TriangleAlertIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { Alert, AlertDescription } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Alert, AlertDescription } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Field,
 	FieldContent,
@@ -10,15 +10,15 @@ import {
 	FieldError,
 	FieldGroup,
 	FieldLabel,
-} from "@kilo-desktop/ui/components/field";
-import { useSettingsTarget } from "@kilo-desktop/ui/components/settings-page-header";
-import { SliderField } from "@kilo-desktop/ui/components/slider-field";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kilo-desktop/ui/components/tabs";
-import { Textarea } from "@kilo-desktop/ui/components/textarea";
-import { toggleVariants } from "@kilo-desktop/ui/components/toggle";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/field";
+import { useSettingsTarget } from "@semafour/ui/components/settings-page-header";
+import { SliderField } from "@semafour/ui/components/slider-field";
+import { Switch } from "@semafour/ui/components/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@semafour/ui/components/tabs";
+import { Textarea } from "@semafour/ui/components/textarea";
+import { toggleVariants } from "@semafour/ui/components/toggle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	codingToolsSettingKey,

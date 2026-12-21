@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method, type PluginDefinitions } from "@kilo-desktop/kernel";
+import { defineDomainObject, method, type PluginDefinitions } from "@semafour/kernel";
 
 /**
  * kilo.anaconda's public surface: the Anaconda account, a credential source

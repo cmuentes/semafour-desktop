@@ -1,7 +1,7 @@
 import type {
 	WorkSessionGroup,
 	WorkSessionGroupingSource,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import type { BoardState } from "../contracts";
 import type { BoardStore } from "./board-store";

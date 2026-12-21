@@ -1,5 +1,5 @@
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { ModelCompatibility, ModelFit } from "../../shared/catalog/model-compatibility";
 

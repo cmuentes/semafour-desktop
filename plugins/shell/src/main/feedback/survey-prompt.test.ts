@@ -9,9 +9,9 @@ import {
 	KernelTelemetrySink,
 	type FlagValue,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testManifest } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testManifest } from "@semafour/kernel/testing";
 
 import manifest from "../../../plugin.json";
 import { Onboarding, SHELL_DEFINITIONS, SurveyPrompt } from "../../contracts";

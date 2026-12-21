@@ -2,22 +2,22 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
+import { KernelOs } from "@semafour/kernel";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
 import {
 	CHAT_DEFINITIONS,
 	ToolRenderer,
 	type ToolCallProps,
 	type ToolRendererImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
-import { WORK_SESSIONS_DEFINITIONS } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-chat/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
+import { WORK_SESSIONS_DEFINITIONS } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { PAGES_DEFINITIONS, PAGES_PLUGIN_ID, PAGES_TOOL_RENDERER_ID } from "../contracts";

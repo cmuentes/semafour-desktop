@@ -37,7 +37,7 @@ describe("externalizeDeps", () => {
 				dependencies: {
 					"@github/keytar": "^7.10.6",
 					execa: "^9.6.0",
-					"@kilo-desktop/plugin-chat": "workspace:*",
+					"@semafour/plugin-chat": "workspace:*",
 				},
 			}),
 		);
@@ -70,19 +70,19 @@ describe("externalizeDeps", () => {
 
 	it("keeps excluded dependencies bundled", () => {
 		const external = resolveExternal({
-			exclude: ["@kilo-desktop/plugin-chat"],
+			exclude: ["@semafour/plugin-chat"],
 		});
 
-		expect(isExternal(external, "@kilo-desktop/plugin-chat")).toBe(false);
+		expect(isExternal(external, "@semafour/plugin-chat")).toBe(false);
 		expect(isExternal(external, "execa")).toBe(true);
 	});
 
 	it("keeps a family of dependencies bundled via a RegExp exclude", () => {
 		const external = resolveExternal({
-			exclude: [/^@kilo-desktop\/.+$/],
+			exclude: [/^@semafour\/.+$/],
 		});
 
-		expect(isExternal(external, "@kilo-desktop/plugin-chat")).toBe(false);
+		expect(isExternal(external, "@semafour/plugin-chat")).toBe(false);
 		expect(isExternal(external, "execa")).toBe(true);
 	});
 

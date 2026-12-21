@@ -11,16 +11,13 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { KernelClipboard, KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import {
-	SettingsPageHeader,
-	SettingsSection,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { SUMMARY_CARD_SURFACE } from "@kilo-desktop/ui/components/summary-card";
-import { Alert, AlertAction, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { KernelClipboard, KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { SettingsPageHeader, SettingsSection } from "@semafour/ui/components/settings-page-header";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { SUMMARY_CARD_SURFACE } from "@semafour/ui/components/summary-card";
+import { Alert, AlertAction, AlertTitle } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -30,8 +27,8 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Dialog, DialogContent } from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/alert-dialog";
+import { Dialog, DialogContent } from "@semafour/ui/components/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -42,20 +39,16 @@ import {
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { Field, FieldError } from "@kilo-desktop/ui/components/field";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
-import { ProviderIcon } from "@kilo-desktop/ui/components/provider-icon";
-import { ScrollArea } from "@kilo-desktop/ui/components/scroll-area";
-import { Separator } from "@kilo-desktop/ui/components/separator";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { Field, FieldError } from "@semafour/ui/components/field";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
+import { ProviderIcon } from "@semafour/ui/components/provider-icon";
+import { ScrollArea } from "@semafour/ui/components/scroll-area";
+import { Separator } from "@semafour/ui/components/separator";
+import { Skeleton } from "@semafour/ui/components/skeleton";
+import { toast } from "@semafour/ui/components/sonner";
+import { Switch } from "@semafour/ui/components/switch";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	LOCAL_INFERENCE_TELEMETRY_EVENTS,

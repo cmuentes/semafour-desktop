@@ -10,18 +10,18 @@ import {
 } from "lucide-react";
 import type { FC, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 
-import type { PaneDescriptor } from "@kilo-desktop/pane-layout";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { DropdownMenuContent } from "@kilo-desktop/ui/components/dropdown-menu";
+import type { PaneDescriptor } from "@semafour/pane-layout";
+import { Button } from "@semafour/ui/components/button";
+import { DropdownMenuContent } from "@semafour/ui/components/dropdown-menu";
 import {
 	PANE_TAB_STATUS_ICON_CLASS_NAME,
 	PANE_TAB_TONE_CLASS_NAME,
 	PANE_TAB_TRIGGER_CLASS_NAME,
 	PaneTabStatusIcon,
 	type PaneTabTone,
-} from "@kilo-desktop/ui/components/pane-tabs";
-import { Toggle } from "@kilo-desktop/ui/components/toggle";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/pane-tabs";
+import { Toggle } from "@semafour/ui/components/toggle";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { PaneStatus } from "../../contracts";
 import type { PaneDrop } from "./pane-drop";

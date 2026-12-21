@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useResolvedToolCallStatus } from "../interactions/PendingInteractionsContext";
 import { formatToolDisplayName } from "./tool-categories";

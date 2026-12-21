@@ -4,7 +4,7 @@ import type { Stats } from "node:fs";
 import { type FileHandle, mkdir, open, readdir, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 import type { LocalModel, ModelCatalogFile, ModelDownload } from "../../contracts";
 import type { CatalogDownloadArtifact, ModelDownloadIdentity } from "./catalog-download";

@@ -12,7 +12,7 @@ export class RecoveryPage {
 	private readonly restart = () => getLocatorByTestId("kernel-recovery-restart");
 	private readonly quit = () => getLocatorByTestId("kernel-recovery-quit");
 	private readonly status = () => getLocatorByTestId("kernel-recovery-status");
-	private readonly safeMode = () => getLocatorByText("Kilo Desktop is running in safe mode");
+	private readonly safeMode = () => getLocatorByText("Semafour is running in safe mode");
 
 	/** A normal start: a bundled plugin (kilo.shell) provides the interface, so the kernel stays out of sight. */
 	async verifyNotShown(): Promise<void> {
@@ -44,8 +44,8 @@ export class RecoveryPage {
 		if (renderer.hasRequire) {
 			throw new Error("The renderer must not have Node's require");
 		}
-		if (renderer.protocol !== "kilo-desktop:") {
-			throw new Error(`Expected the kilo-desktop: protocol, got ${renderer.protocol}`);
+		if (renderer.protocol !== "semafour:") {
+			throw new Error(`Expected the semafour: protocol, got ${renderer.protocol}`);
 		}
 	}
 }

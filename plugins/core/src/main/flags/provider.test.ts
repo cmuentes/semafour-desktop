@@ -8,7 +8,7 @@ import type {
 } from "@launchdarkly/node-client-sdk";
 
 import type { FeatureFlagContext } from "./types";
-import type { KernelLogger as Logger } from "@kilo-desktop/kernel";
+import type { KernelLogger as Logger } from "@semafour/kernel";
 
 const changeListeners = new Set<() => void>();
 const offSpy = vi.fn();

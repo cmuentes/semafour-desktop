@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { definePlugin, type DomainObjectProvider } from "@kilo-desktop/kernel";
-import { createTestKernelPair, type TestKernelPair } from "@kilo-desktop/kernel/testing";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+import { definePlugin, type DomainObjectProvider } from "@semafour/kernel";
+import { createTestKernelPair, type TestKernelPair } from "@semafour/kernel/testing";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
 	WORK_SESSIONS_DEFINITIONS,
 	type Pane,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { FILES_DEFINITIONS, FILES_PLUGIN_ID, OpenFiles, type OpenFilesMoved } from "../contracts";

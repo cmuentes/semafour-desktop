@@ -4,7 +4,7 @@ import { explorerRootTitle, folderName } from "./explorer-title.js";
 
 describe("folderName", () => {
 	it("returns the last path segment", () => {
-		expect(folderName("/Users/me/Work/Repos/kilo-desktop")).toBe("kilo-desktop");
+		expect(folderName("/Users/me/Work/Repos/semafour")).toBe("semafour");
 	});
 
 	it("ignores trailing separators", () => {

@@ -3,13 +3,13 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { definePlugin, KernelWindowView, KernelWindows } from "@kilo-desktop/kernel";
-import type { MainKernel, MainKernelHost } from "@kilo-desktop/kernel/main";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, RenderContribution, useDomainObject } from "@kilo-desktop/kernel/web";
-import { flattenPanes, parseLayoutJson } from "@kilo-desktop/pane-layout";
-import { Tabs } from "@kilo-desktop/ui/components/tabs";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+import { definePlugin, KernelWindowView, KernelWindows } from "@semafour/kernel";
+import type { MainKernel, MainKernelHost } from "@semafour/kernel/main";
+import { testManifest } from "@semafour/kernel/testing";
+import { KernelProvider, RenderContribution, useDomainObject } from "@semafour/kernel/web";
+import { flattenPanes, parseLayoutJson } from "@semafour/pane-layout";
+import { Tabs } from "@semafour/ui/components/tabs";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 import { render } from "@testing-library/react";
 
 import {

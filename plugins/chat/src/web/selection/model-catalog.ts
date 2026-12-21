@@ -10,7 +10,7 @@ import type {
 	ModelInfo,
 	ModelRef,
 	ModelsState,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 import { modelCostTier, type ModelCostTier } from "./model-cost";
 
 /** Selection shape accepted by `useKiloRuntime` / Kilo `session.prompt`. */
@@ -241,8 +241,8 @@ export function attachGatewayModelDetails(
 	};
 }
 
-/** Kilo Gateway Auto Free virtual model — preferred first-run default. */
-export const AUTO_FREE_MODEL_ID = "kilo-auto/free";
+const LOCAL_MODEL_SERVER_PROVIDER_ID = "semafour-model-server";
+const KILO_GATEWAY_PROVIDER_ID = "kilo";
 
 export function isSelectableModel(
 	catalog: KiloModelCatalog | undefined,
@@ -264,35 +264,31 @@ function byRecommendation(left: KiloCatalogModel, right: KiloCatalogModel): numb
 	return rank || 0;
 }
 
-/**
- * The model a chat starts with when nothing was picked or configured: Auto
- * Free, else another Kilo Auto model, else the first connected AI provider's
- * default, else its most recommended model.
- */
-export function pickDefaultModel(catalog: KiloModelCatalog | undefined): KiloModelRef | undefined {
-	if (!catalog) return undefined;
-	const autoFree = catalog.models.find(
-		(model) =>
-			!model.disabled &&
-			(model.modelID === AUTO_FREE_MODEL_ID ||
-				model.id === AUTO_FREE_MODEL_ID ||
-				/^auto\s*free$/i.test(model.name.trim())),
-	);
-	if (autoFree) return { providerID: autoFree.providerID, modelID: autoFree.modelID };
-	const kiloAuto = catalog.models.find(
-		(model) =>
-			!model.disabled &&
-			(model.modelID.startsWith("kilo-auto/") || model.id.startsWith("kilo-auto/")),
-	);
-	if (kiloAuto) return { providerID: kiloAuto.providerID, modelID: kiloAuto.modelID };
-	const firstConnected = catalog.providers.find((provider) => provider.connected);
-	if (!firstConnected) return undefined;
-	const defaultModelID = catalog.defaults[firstConnected.id];
+function offeredDefault(catalog: KiloModelCatalog, providerID: string): KiloModelRef | undefined {
+	const provider = catalog.providers.find((entry) => entry.id === providerID);
+	if (!provider?.connected) return undefined;
+	const defaultModelID = catalog.defaults[providerID];
 	const offered = catalog.models.filter(
-		(candidate) => candidate.providerID === firstConnected.id && !candidate.disabled,
+		(candidate) => candidate.providerID === providerID && !candidate.disabled,
 	);
 	const model =
 		offered.find((candidate) => candidate.modelID === defaultModelID) ??
 		offered.toSorted(byRecommendation)[0];
 	return model ? { providerID: model.providerID, modelID: model.modelID } : undefined;
+}
+
+/**
+ * The model a chat starts with when nothing was picked: a connected local
+ * GGUF, else the first connected provider that is not the Kilo gateway.
+ */
+export function pickDefaultModel(catalog: KiloModelCatalog | undefined): KiloModelRef | undefined {
+	if (!catalog) return undefined;
+	const local = offeredDefault(catalog, LOCAL_MODEL_SERVER_PROVIDER_ID);
+	if (local) return local;
+	for (const provider of catalog.providers) {
+		if (!provider.connected || provider.id === KILO_GATEWAY_PROVIDER_ID) continue;
+		const model = offeredDefault(catalog, provider.id);
+		if (model) return model;
+	}
+	return undefined;
 }

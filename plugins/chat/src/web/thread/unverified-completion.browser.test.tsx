@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { PluginEntry } from "@kilo-desktop/kernel";
+import type { PluginEntry } from "@semafour/kernel";
 
 import { CHAT_TELEMETRY_EVENTS, chatPaneObject, ModelSource } from "../../contracts";
 import { agentPane, chatSummary } from "../../test/chat-host";
@@ -20,7 +20,7 @@ afterEach(() => {
 const NOTE = "kilo-turn-unverified-completion";
 const CLAIM = "Feature added; tests passing.";
 
-const LOCAL = "kilo-desktop-model-server";
+const LOCAL = "semafour-model-server";
 
 /** A model source serving `chatOnlyModelIds` without tools. */
 function chatOnlySource(chatOnlyModelIds: string[]) {

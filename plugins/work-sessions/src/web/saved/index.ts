@@ -1,5 +1,5 @@
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { countBucket } from "@kilo-desktop/ui/lib/reading/buckets";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { countBucket } from "@semafour/ui/lib/reading/buckets";
 
 import { SavedItems, WorkSessionsView, WorkSessionsWindow } from "../../contracts";
 import { trackerFor } from "../shared/telemetry";

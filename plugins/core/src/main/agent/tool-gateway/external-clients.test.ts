@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import {
 	echoTool,

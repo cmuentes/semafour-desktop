@@ -1,18 +1,18 @@
 import { LinkIcon } from "lucide-react";
 import { useId, useState } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { useDomainObject } from "@semafour/kernel/web";
 import type {
 	WorkspaceSourceImplementation,
 	WorkspaceSourceProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { Clone } from "../../contracts";
 import { gitUnavailable } from "./clone-errors";
-import { FILLED_INPUT_CLASS } from "@kilo-desktop/ui/lib/filled-styles";
+import { FILLED_INPUT_CLASS } from "@semafour/ui/lib/filled-styles";
 import { isGitUrl, repositoryNameFromGitUrl } from "./git-url";
 
 /** Clones any Git remote: the URL first, then the usual name, colour and location. */

@@ -2,15 +2,15 @@ import { useState } from "react";
 
 import { useQuery } from "@tanstack/react-query";
 
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	Empty,
 	EmptyContent,
@@ -18,17 +18,13 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@semafour/ui/components/input-group";
 import {
 	SUMMARY_CARD_EMPTY,
 	SUMMARY_CARD_SURFACE,
 	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/summary-card";
 import {
 	BoxIcon,
 	BoxesIcon,

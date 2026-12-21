@@ -13,9 +13,9 @@ import {
 	KernelOs,
 	KernelTrash,
 	KernelUpdater,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createTestHost, createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createTestHost, createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
 
 import { provideHostPrimitives, type HostPrimitiveDeps } from "./host-primitives.js";
 

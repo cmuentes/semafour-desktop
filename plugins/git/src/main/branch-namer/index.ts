@@ -1,10 +1,10 @@
-import { mainHost, type DomainObjectHandle, type PluginSdk } from "@kilo-desktop/kernel";
-import { Chats, Generation } from "@kilo-desktop/plugin-core/contracts";
+import { mainHost, type DomainObjectHandle, type PluginSdk } from "@semafour/kernel";
+import { Chats, Generation } from "@semafour/plugin-core/contracts";
 import {
 	isOrphanedCopySession,
 	WorkSessions,
 	type VcsImplementation,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { BranchNamer } from "../../contracts";
 import {

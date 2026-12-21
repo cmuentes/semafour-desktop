@@ -4,8 +4,8 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
-import type { Authorization } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
+import type { Authorization } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	HTML_RENDER_DOCUMENT_PATH,
@@ -79,7 +79,7 @@ describe("the html_render tool", () => {
 		const input = implementation!.input.parse({ title: "Chart", html: "<p>x</p>" });
 
 		expect(await implementation!.run(input, context(null))).toEqual({
-			error: expect.stringContaining("Kilo Desktop chat"),
+			error: expect.stringContaining("Semafour chat"),
 		});
 	});
 

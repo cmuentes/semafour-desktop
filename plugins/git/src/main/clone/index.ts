@@ -1,5 +1,5 @@
-import { environmentReady, mainHost, type PluginSdk } from "@kilo-desktop/kernel";
-import { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { environmentReady, mainHost, type PluginSdk } from "@semafour/kernel";
+import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import { Clone, GithubRepositories } from "../../contracts";
 import { afterEnvironment, type GitClientSlice } from "../shared/git-client";

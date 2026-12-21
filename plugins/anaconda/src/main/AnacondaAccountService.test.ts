@@ -38,7 +38,7 @@ function fakeCredentials(
 		getOAuthSettings: vi.fn(async () => ({
 			domain: "anaconda.test",
 			clientId: "client",
-			userAgent: "kilo-desktop/1.2.3",
+			userAgent: "semafour/1.2.3",
 		})),
 		saveApiKey: vi.fn(async (key: string) => {
 			apiKey = key;
@@ -207,7 +207,7 @@ describe("AnacondaAccountService login", () => {
 			"anaconda.test",
 			"access-token",
 			expect.any(Function),
-			"kilo-desktop/1.2.3",
+			"semafour/1.2.3",
 		);
 		expect(credentials.saveApiKey).toHaveBeenCalledWith("new-key");
 		expect(listener).toHaveBeenCalledWith(SIGNED_IN);
@@ -408,7 +408,7 @@ describe("AnacondaAccountService login", () => {
 						resolve({
 							domain: "anaconda.test",
 							clientId: "client",
-							userAgent: "kilo-desktop/1.2.3",
+							userAgent: "semafour/1.2.3",
 						});
 				}),
 		);

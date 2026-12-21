@@ -51,20 +51,20 @@ jobs:
         if: matrix.native
         shell: bash
         run: |
-          pnpm --filter @kilo-desktop/plugin-core run prepare-assets
-          pnpm --filter @kilo-desktop/plugin-notebook run prepare-assets
+          pnpm --filter @semafour/plugin-core run prepare-assets
+          pnpm --filter @semafour/plugin-notebook run prepare-assets
       # The Electron download test-linux and run-e2e restore, and the
       # browser cache test-linux restores.
       - uses: ./.github/actions/install-test-runtime
         with:
           runtime: electron
-          package-name: "@kilo-desktop/desktop"
+          package-name: "@semafour/desktop"
           save-cache: "true"
       - if: runner.os == 'Linux'
         uses: ./.github/actions/install-test-runtime
         with:
           runtime: playwright
-          package-name: "@kilo-desktop/web"
+          package-name: "@semafour/web"
           save-cache: "true"
       # The Turbo cache the typecheck job restores, so a PR's first push and the
       # merge queue re-check only what changed since main. Each run restores the

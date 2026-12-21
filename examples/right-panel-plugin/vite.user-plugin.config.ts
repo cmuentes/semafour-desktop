@@ -26,9 +26,9 @@ export const SHARED = [
 	"react-dom",
 	"react-dom/client",
 	"zod",
-	"@kilo-desktop/kernel",
-	"@kilo-desktop/kernel/web",
-	"@kilo-desktop/ui/lib/utils",
+	"@semafour/kernel",
+	"@semafour/kernel/web",
+	"@semafour/ui/lib/utils",
 	...[
 		"alert",
 		"badge",
@@ -50,7 +50,7 @@ export const SHARED = [
 		"tabs",
 		"textarea",
 		"tooltip",
-	].map((component) => `@kilo-desktop/ui/components/${component}`),
+	].map((component) => `@semafour/ui/components/${component}`),
 ];
 
 /** Writes the manifest next to the bundle, pointing at it. */
@@ -75,10 +75,7 @@ export default defineConfig({
 	plugins: [userPluginManifest()],
 	resolve: {
 		alias: {
-			"@kilo-desktop/plugin-shell/contracts": path.join(
-				root,
-				"src/web/shell-points.user-plugin.ts",
-			),
+			"@semafour/plugin-shell/contracts": path.join(root, "src/web/shell-points.user-plugin.ts"),
 		},
 	},
 	oxc: { jsx: { runtime: "automatic" } },

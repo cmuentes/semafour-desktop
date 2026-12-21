@@ -2,8 +2,8 @@ import { TerminalIcon } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { flattenPanes, parseLayoutJson } from "@kilo-desktop/pane-layout";
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import { flattenPanes, parseLayoutJson } from "@semafour/pane-layout";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
 
 import {
 	CHAT_LAYOUTS_FLAG,

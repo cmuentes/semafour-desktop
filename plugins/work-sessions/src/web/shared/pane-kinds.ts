@@ -1,9 +1,9 @@
 import { PuzzleIcon } from "lucide-react";
 import { useSyncExternalStore, type ComponentType } from "react";
 
-import type { Contribution, WhenExpression } from "@kilo-desktop/kernel";
-import { useExtensions, useSdk } from "@kilo-desktop/kernel/web";
-import type { PaneKind as LayoutKind } from "@kilo-desktop/pane-layout";
+import type { Contribution, WhenExpression } from "@semafour/kernel";
+import { useExtensions, useSdk } from "@semafour/kernel/web";
+import type { PaneKind as LayoutKind } from "@semafour/pane-layout";
 
 import { PaneKind, type PaneImplementation } from "../../contracts";
 

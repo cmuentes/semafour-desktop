@@ -5,7 +5,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 	createTooltipHandle,
-} from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/tooltip";
 
 const PaneTabTooltipContext = createContext<ReturnType<
 	typeof createTooltipHandle<ReactNode>

@@ -1,4 +1,4 @@
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 
 import { WorkSessionAction } from "../../contracts";
 import { SessionPaneControls } from "../panes/SessionPaneControls";

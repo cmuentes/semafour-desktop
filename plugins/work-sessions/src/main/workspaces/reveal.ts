@@ -1,7 +1,7 @@
 import { lstat } from "node:fs/promises";
 import path from "node:path";
 
-import { KernelError, KernelOs, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, KernelOs, type PluginSdk } from "@semafour/kernel";
 
 import type { Workspace } from "../../contracts/model";
 import { authorizePath } from "./authorize";

@@ -7,17 +7,17 @@ import {
 	SlidersHorizontalIcon,
 } from "lucide-react";
 
-import { KernelClipboard, KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelClipboard, KernelOs } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	Chats,
 	KiloConfigInspection,
 	type ConfigInspectionSnapshot,
-} from "@kilo-desktop/plugin-core/contracts";
-import { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kilo-desktop/ui/components/tabs";
+} from "@semafour/plugin-core/contracts";
+import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
+import { Badge } from "@semafour/ui/components/badge";
+import { toast } from "@semafour/ui/components/sonner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@semafour/ui/components/tabs";
 
 import { ConfigExplorerInspector } from "../contracts";
 import {

@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import { RenderContribution } from "@kilo-desktop/kernel/web";
+import { KernelError } from "@semafour/kernel";
+import { RenderContribution } from "@semafour/kernel/web";
 import {
 	WorkSessionAction,
 	WorkSessionDecoration,
 	type WorkSession,
 	type WorkSessionActionProps,
 	type WorkSessionDecorationProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { CHANGES_PANE_KIND, type GitStatus, type PullRequest } from "../../contracts";
 import { actionCollaborators, PREFERRED_MODEL } from "../../test/actions-host";

@@ -1,4 +1,4 @@
-import type { GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
+import type { GuestPlugin } from "@semafour/plugin-shell/testing";
 
 import manifest from "../../plugin.json";
 import { DEVELOPER_DEFINITIONS } from "../contracts";

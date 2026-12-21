@@ -11,7 +11,7 @@
  * Strategy: run forge normally. If it fails and the failure output matches the
  * detach-ENOENT signature, force-detach any leftover `/Volumes/<title>` mounts
  * (so a retry starts from a clean slate rather than colliding with the stale
- * mount and appdmg allocating a suffixed volume name such as `Kilo Preview 1`) and re-run. Give up
+ * mount and appdmg allocating a suffixed volume name such as `Semafour Preview 1`) and re-run. Give up
  * after a small number of attempts so a real, non-flaky failure still fails
  * the job.
  *
@@ -88,14 +88,16 @@ export async function runForgeMakeWithDetachRetry(
 		if (!isHdiutilDetachEnoent(outcome)) return outcome;
 		if (attempt === maxAttempts) return outcome;
 
-		for (const title of options.volumeTitles) {
-			try {
-				await options.forceDetach(`/Volumes/${title}`);
-			} catch {
-				// Missing mount == happy path; a throwing implementation must
-				// not stop us from detaching the remaining titles or retrying.
-			}
-		}
+		await Promise.all(
+			options.volumeTitles.map(async (title) => {
+				try {
+					await options.forceDetach(`/Volumes/${title}`);
+				} catch {
+					// Missing mount == happy path; a throwing implementation must
+					// not stop us from detaching the remaining titles or retrying.
+				}
+			}),
+		);
 		if (retryDelayMs > 0) await sleep(retryDelayMs);
 	}
 	// Unreachable — the loop always returns — but TypeScript needs this.

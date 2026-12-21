@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ColorSwatchPicker } from "@kilo-desktop/ui/components/color-swatch-picker";
+import { ColorSwatchPicker } from "@semafour/ui/components/color-swatch-picker";
 
 import { normalizeWorkspaceIdentityColor, WORKSPACE_IDENTITY_COLORS } from "../../contracts";
 

@@ -8,9 +8,9 @@ import {
 	type RefObject,
 } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
+import { cn } from "@semafour/ui/lib/utils";
 import { PaneTabTooltipScope } from "./PaneTabTooltip";
 
 function sameIds(previous: readonly string[], next: readonly string[]): boolean {

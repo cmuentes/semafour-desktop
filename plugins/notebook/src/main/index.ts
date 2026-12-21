@@ -11,7 +11,7 @@ export { createNotebookMainEntry } from "./entry.js";
 async function openNativeTrustSession(notebookId: string, socketPath: string) {
 	// Loaded on demand: the native addon is only needed while the setting is on.
 	const { openNotebook } = await import("@runtimed/node");
-	return openNotebook(notebookId, { socketPath, peerLabel: "kilo-desktop:trust" });
+	return openNotebook(notebookId, { socketPath, peerLabel: "semafour:trust" });
 }
 
 const openNativeTelemetryRegistration: OpenTelemetryRegistration = async (options) => {

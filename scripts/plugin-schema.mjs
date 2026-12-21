@@ -35,7 +35,7 @@ const shellArgs = (args) =>
 function bundledPlugins() {
 	const names = Object.keys(
 		readJson(path.join(root, "packages/bundled-plugins/package.json")).dependencies ?? {},
-	).filter((name) => name.startsWith("@kilo-desktop/plugin-"));
+	).filter((name) => name.startsWith("@semafour/plugin-"));
 	const pluginsDir = path.join(root, "plugins");
 	const byName = new Map(
 		(existsSync(pluginsDir) ? readdirSync(pluginsDir) : []).flatMap((folder) => {
@@ -93,7 +93,7 @@ function table(header, rows) {
 
 async function schema() {
 	const plugins = bundledPlugins();
-	const kernel = await tsImport("@kilo-desktop/kernel", import.meta.url);
+	const kernel = await tsImport("@semafour/kernel", import.meta.url);
 
 	const contributors = new Map();
 	const dependents = new Map();

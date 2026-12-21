@@ -2,7 +2,7 @@ import { act, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { TerminalPalette } from "@kilo-desktop/ui/themes/appearance-types";
+import type { TerminalPalette } from "@semafour/ui/themes/appearance-types";
 
 import { terminalFrameConnectSchema } from "../contracts/frame";
 import { TERMINAL_PROTOCOL_VERSION } from "../contracts/session";

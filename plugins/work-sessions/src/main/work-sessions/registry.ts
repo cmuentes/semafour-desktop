@@ -1,4 +1,4 @@
-import { KernelError, type DomainObjectProvider, type KvStore } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectProvider, type KvStore } from "@semafour/kernel";
 
 import {
 	WORK_SESSION_ISOLATION_KINDS,

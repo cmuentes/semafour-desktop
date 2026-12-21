@@ -1,5 +1,5 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { modelKey, Models, type ModelRef } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { modelKey, Models, type ModelRef } from "@semafour/plugin-core/contracts";
 
 import { AutoApprove, type ApprovalMode } from "../contracts";
 

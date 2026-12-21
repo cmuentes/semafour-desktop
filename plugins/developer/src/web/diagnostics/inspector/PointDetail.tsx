@@ -1,6 +1,6 @@
-import { KernelPlugins, type DomainObjectState, type ExtensionKind } from "@kilo-desktop/kernel";
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { Badge } from "@kilo-desktop/ui/components/badge";
+import { KernelPlugins, type DomainObjectState, type ExtensionKind } from "@semafour/kernel";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { Badge } from "@semafour/ui/components/badge";
 
 import { describeCondition, item, type DetailItem, type DetailValue } from "../diagnostics-summary";
 import {

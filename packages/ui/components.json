@@ -13,10 +13,10 @@
 	"iconLibrary": "lucide",
 	"rtl": false,
 	"aliases": {
-		"components": "@kilo-desktop/ui/components",
-		"utils": "@kilo-desktop/ui/lib/utils",
-		"ui": "@kilo-desktop/ui/components",
-		"lib": "@kilo-desktop/ui/lib",
-		"hooks": "@kilo-desktop/ui/hooks"
+		"components": "@semafour/ui/components",
+		"utils": "@semafour/ui/lib/utils",
+		"ui": "@semafour/ui/components",
+		"lib": "@semafour/ui/lib",
+		"hooks": "@semafour/ui/hooks"
 	}
 }

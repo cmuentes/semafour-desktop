@@ -1,15 +1,15 @@
 import { FolderIcon, MessageSquareIcon, RefreshCwIcon, UserCogIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { SUMMARY_CARD_FILL } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/select";
+import { SUMMARY_CARD_FILL } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 export interface WorkspaceOption {
 	readonly id: string;

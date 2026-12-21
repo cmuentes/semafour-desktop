@@ -1,4 +1,4 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 import { TERMINAL_PROTOCOL_VERSION } from "../contracts/session";
 
@@ -16,7 +16,7 @@ function focusedTerminalFrame(): HTMLIFrameElement | null {
 export function clearFocusedTerminal(): void {
 	const frame = focusedTerminalFrame();
 	if (!frame?.contentWindow) return;
-	// URL.origin is "null" for custom schemes like kilo-desktop://terminal.
+	// URL.origin is "null" for custom schemes like semafour://terminal.
 	const { protocol, host } = new URL(frame.src);
 	frame.contentWindow.postMessage(
 		{ type: "terminal:clear", protocolVersion: TERMINAL_PROTOCOL_VERSION },

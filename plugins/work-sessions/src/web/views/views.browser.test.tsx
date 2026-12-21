@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, KernelWindowView, type PluginSdk } from "@kilo-desktop/kernel";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
+import { definePlugin, KernelWindowView, type PluginSdk } from "@semafour/kernel";
+import { testManifest } from "@semafour/kernel/testing";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
 
 import { WorkSessionsView, type WorkSessionsViewProps } from "../../contracts";
 import { renderWorkSessions, workSession as session, workspace } from "../../testing";

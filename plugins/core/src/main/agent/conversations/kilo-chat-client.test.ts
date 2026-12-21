@@ -17,7 +17,7 @@ const chat = {
 	id: "ses_a",
 	title: "Fix login",
 	directory: "/projects/app",
-	metadata: { "kilo-desktop": {} },
+	metadata: { semafour: {} },
 	time: { created: 1, updated: 2 },
 };
 
@@ -189,7 +189,7 @@ describe("the Kilo chat client", () => {
 
 		const created = await kilo.createChat("/projects/app", {
 			title: "New",
-			metadata: { "kilo-desktop": {} },
+			metadata: { semafour: {} },
 			permission: [{ permission: "desktop_x", pattern: "*", action: "deny" }],
 		});
 		await kilo.updateChat("/projects/app", "ses_a", { title: "Renamed" });
@@ -205,7 +205,7 @@ describe("the Kilo chat client", () => {
 			directory: "/projects/app",
 			body: {
 				title: "New",
-				metadata: { "kilo-desktop": {} },
+				metadata: { semafour: {} },
 				permission: [{ permission: "desktop_x", pattern: "*", action: "deny" }],
 			},
 		});

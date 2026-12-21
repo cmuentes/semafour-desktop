@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
-import { ToolApproval } from "@kilo-desktop/plugin-core/contracts";
-import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { createMemoryStorage } from "@semafour/kernel/testing";
+import { ToolApproval } from "@semafour/plugin-core/contracts";
+import { PERMISSION_AUTO_ANSWER_TIMEOUT_MS } from "@semafour/plugin-work-sessions/contracts";
 
 import { AutoApprove } from "../../contracts";
 import { bootChatMain, chat, request, settle, signInToolPlugin } from "../test-boot";

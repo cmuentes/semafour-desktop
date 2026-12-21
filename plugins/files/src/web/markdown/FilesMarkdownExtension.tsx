@@ -6,13 +6,13 @@ import {
 } from "@tanstack/react-query";
 import { createContext, useContext, useState, type ComponentType } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 import type {
 	ChatMarkdownContext,
 	MarkdownExtensionImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
-import type { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/plugin-chat/contracts";
+import type { Panes } from "@semafour/plugin-work-sessions/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { absoluteFilePath } from "../../contracts/panes.js";
 import { openFile } from "../../shared/open-file.js";

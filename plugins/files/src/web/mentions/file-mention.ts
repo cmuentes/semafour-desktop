@@ -1,7 +1,7 @@
 import {
 	resolvePathInFolders,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 /** The mention source's key, as `kilo.chat/composer`'s `insertMention` takes it. */
 export const FILE_MENTION_SOURCE = "kilo.files/files";

@@ -1,8 +1,8 @@
 import { motion, useTransform } from "motion/react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution } from "@kilo-desktop/kernel/web";
-import { SidebarTrigger, useSidebar } from "@kilo-desktop/ui/components/sidebar";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution } from "@semafour/kernel/web";
+import { SidebarTrigger, useSidebar } from "@semafour/ui/components/sidebar";
 
 import type { TopBarAction, TopBarTitle } from "../../contracts";
 

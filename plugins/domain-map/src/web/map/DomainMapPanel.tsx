@@ -8,13 +8,13 @@ import {
 	type LucideIcon,
 } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Label } from "@kilo-desktop/ui/components/label";
-import { ResizableHandle } from "@kilo-desktop/ui/components/resizable";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kilo-desktop/ui/components/tabs";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Label } from "@semafour/ui/components/label";
+import { ResizableHandle } from "@semafour/ui/components/resizable";
+import { Switch } from "@semafour/ui/components/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@semafour/ui/components/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { ActivityEntry } from "./activity-log";
 import { MAP_COLORS } from "./DomainMapScene";

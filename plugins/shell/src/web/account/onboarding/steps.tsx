@@ -1,11 +1,9 @@
 import { useState } from "react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { KILO_TERMS_VERSION, KiloTerms } from "@kilo-desktop/plugin-core/contracts";
+import { useDomainObject } from "@semafour/kernel/web";
+import { KILO_TERMS_VERSION, KiloTerms } from "@semafour/plugin-core/contracts";
 
 import type { OnboardingStepImplementation, OnboardingStepProps } from "../../../contracts";
-import { useKiloAccount } from "../use-kilo-account";
-import { SignInShowcase, SignInStep } from "./SignInStep";
 import { WelcomeStep } from "./WelcomeStep";
 
 /**
@@ -45,23 +43,5 @@ function WelcomeOnboardingStep({ next, children }: OnboardingStepProps) {
 				onContinue={() => void accept()}
 			/>
 		),
-	});
-}
-
-export const signInStep: OnboardingStepImplementation = { Step: SignInOnboardingStep };
-
-function SignInOnboardingStep({ next, children }: OnboardingStepProps) {
-	const auth = useKiloAccount();
-	const signedIn = auth.signedIn === true && !auth.signOutError;
-	return children({
-		title: signedIn ? "Signed in to Kilo" : "Sign in to Kilo",
-		subtitle: signedIn
-			? "Frontier models, credits, and your team's settings are ready to use."
-			: "One account for frontier models, credits, and your team's settings. You can skip this and connect later from Settings → AI Providers.",
-		body: <SignInStep auth={auth} onCopy={auth.copyText} />,
-		aside: <SignInShowcase />,
-		// One way forward: Continue once signed in, otherwise Skip.
-		primary: signedIn ? { label: "Continue", onClick: next } : null,
-		skippable: !signedIn,
 	});
 }

@@ -6,15 +6,15 @@ import {
 	TriangleAlertIcon,
 } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 import {
 	useWorkspacePicker,
 	useWorkspacePickerSource,
 	workspaceGlyphColor,
 	WorkspacePickerRoot,
 	WorkspacePickerTrigger,
-} from "@kilo-desktop/ui/components/workspace-picker";
+} from "@semafour/ui/components/workspace-picker";
 
 const EMPTY_LABEL = "All workspaces";
 

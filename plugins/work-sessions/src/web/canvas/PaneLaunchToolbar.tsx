@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { Button } from "@semafour/ui/components/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import { PaneAddTab } from "./PaneAddTab";
 import type { CanvasPaneKind } from "../shared/pane-kinds";

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { Contribution } from "@kilo-desktop/kernel";
+import type { Contribution } from "@semafour/kernel";
 
 import type { Tool, ToolCallContext, ToolImplementation } from "../../contracts";
 import type { ToolSource } from "../../main/agent/tool-gateway/tool-catalog";

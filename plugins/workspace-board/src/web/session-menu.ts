@@ -1,7 +1,4 @@
-import type {
-	WorkSession,
-	WorkSessionMenuItem,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { WorkSession, WorkSessionMenuItem } from "@semafour/plugin-work-sessions/contracts";
 
 import { BOARD_TELEMETRY_EVENTS, findSessionPlacement } from "../contracts";
 import { boardStore } from "./board-store";

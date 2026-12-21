@@ -11,21 +11,17 @@ import path from "node:path";
 
 import { vi } from "vitest";
 
-import { definePlugin, type KernelLogger, type PluginRegistration } from "@kilo-desktop/kernel";
-import {
-	createMemoryStorage,
-	createTestKernelPair,
-	testPlugin,
-} from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+import { definePlugin, type KernelLogger, type PluginRegistration } from "@semafour/kernel";
+import { createMemoryStorage, createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	AiProviderPoint,
 	CORE_DEFINITIONS,
 	Tool,
 	type ToolCallContext,
-} from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { Navigation, SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { Navigation, SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
 
 import manifest from "../../plugin.json";
 import {

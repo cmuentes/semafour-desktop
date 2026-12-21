@@ -4,8 +4,8 @@ import {
 	parseChord,
 	type KeyboardPlatform,
 	type KeyChord,
-} from "@kilo-desktop/kernel";
-import { useExtensions, useKernel, type RendererKernel } from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel";
+import { useExtensions, useKernel, type RendererKernel } from "@semafour/kernel/web";
 import {
 	Command,
 	CommandDialog,
@@ -15,7 +15,7 @@ import {
 	CommandItem,
 	CommandList,
 	CommandShortcut,
-} from "@kilo-desktop/ui/components/command";
+} from "@semafour/ui/components/command";
 
 import { usePaletteOpen } from "./ui-state";
 

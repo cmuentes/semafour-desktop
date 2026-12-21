@@ -1,4 +1,4 @@
-import type { AnyDomainObject, DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
+import type { AnyDomainObject, DomainObjectHandle, PluginSdk } from "@semafour/kernel";
 import {
 	WorkSessions,
 	WorkSessionsWindow,
@@ -7,7 +7,7 @@ import {
 	type WorkSessionFacetSource,
 	type WorkSessionPullRequestState,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { PullRequests } from "../../contracts";
 import { workSessionDirectory } from "./select";

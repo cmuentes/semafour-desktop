@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelCommand, KernelKeybindings } from "@kilo-desktop/kernel";
+import { KernelCommand, KernelKeybindings } from "@semafour/kernel";
 
 import { ShortcutsPanel } from "../../contracts";
 import { contributor, renderShell } from "../../testing";

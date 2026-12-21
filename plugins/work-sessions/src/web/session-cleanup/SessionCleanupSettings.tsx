@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useExtensions } from "@kilo-desktop/kernel/web";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { SettingsTarget } from "@kilo-desktop/ui/components/settings-page-header";
+import type { Contribution } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useExtensions } from "@semafour/kernel/web";
+import { FieldError } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { SettingsTarget } from "@semafour/ui/components/settings-page-header";
 import {
 	Select,
 	SelectContent,
@@ -12,9 +12,9 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+} from "@semafour/ui/components/select";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
 
 import {
 	INACTIVE_SESSION_CLEANUP_RULE,

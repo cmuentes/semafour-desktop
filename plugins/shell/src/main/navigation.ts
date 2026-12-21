@@ -3,7 +3,7 @@ import {
 	KernelWindows,
 	type DomainObjectCaller,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { Navigation, SHELL_PLUGIN_ID } from "../contracts";
 import { createWindowTarget } from "./window-target";

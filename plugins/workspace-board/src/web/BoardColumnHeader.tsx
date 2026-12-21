@@ -10,16 +10,16 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/ui/components/alert-dialog";
+import { Button } from "@semafour/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/dropdown-menu";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { BoardColumnView } from "./board-columns";
 import { ColumnNameInput } from "./ColumnNameInput";

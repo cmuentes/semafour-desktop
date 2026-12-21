@@ -5,7 +5,7 @@ import {
 	modelContextLengthSchema,
 	modelSamplingSettingsSchema,
 	type ModelLaunchRecipe,
-} from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/plugin-local-inference/contracts";
 
 import { parseHfFileUrl, type HfFileRef } from "../hf/hf-url";
 import type { Recipe } from "./recipe-catalog";

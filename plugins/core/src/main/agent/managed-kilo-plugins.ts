@@ -27,7 +27,7 @@ export async function listManagedKiloPluginFiles(directory: string): Promise<str
 		.map((filename) => path.join(directory, filename));
 }
 
-const LEGACY_MANAGED_PLUGIN_MARKER = "// Kilo Desktop managed plugin: ";
+const LEGACY_MANAGED_PLUGIN_MARKER = "// Semafour managed plugin: ";
 const LEGACY_CALLER_CONTEXT_FILENAME = "anaconda-desktop-caller-context.js";
 
 /**

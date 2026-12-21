@@ -1,5 +1,5 @@
-import type { CommandHandler } from "@kilo-desktop/kernel";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import type { CommandHandler } from "@semafour/kernel";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { slashCommandHandler } from "../../contracts";
 import type { ChatServices } from "../runtime/chat-services";

@@ -1,4 +1,4 @@
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObjectState } from "@semafour/kernel/web";
 
 import {
 	EMPTY_WORK_SESSION_PANES,

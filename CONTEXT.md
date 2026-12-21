@@ -2,7 +2,7 @@
 describing what it IS, not a feature list. Feature detail belongs in the
 plugin's own docs and code comments, not here. -->
 
-# CONTEXT.md — Kilo Desktop
+# CONTEXT.md — Semafour
 
 ## What is this project?
 
@@ -12,43 +12,43 @@ An Electron desktop app (React renderer) built as plugins on a product-agnostic 
 
 ```
 apps/
-├── desktop/   @kilo-desktop/desktop   Electron main + preload: the kernel host and its platform services
-└── web/       @kilo-desktop/web       Renderer entry: boots a window kernel (in Electron or a standalone browser)
+├── desktop/   @semafour/desktop   Electron main + preload: the kernel host and its platform services
+└── web/       @semafour/web       Renderer entry: boots a window kernel (in Electron or a standalone browser)
 
 packages/
-├── kernel/       @kilo-desktop/kernel       Plugin kernel: extension + domain registries, lifecycle, commands, daemons, React root
-├── bundled-plugins/ @kilo-desktop/bundled-plugins The one list of plugins that ship, shared by main and renderer
-├── ui/           @kilo-desktop/ui           Anaconda Design System primitives (shadcn) — shell-owned, ONE set shared by apps and plugins; never vendor copies
-├── git-client/   @kilo-desktop/git-client   Node-only git client over the system git binary (resolved via `which` — no embedded binary); typed operations and error normalization ported from GitHub Desktop
-├── pane-layout/  @kilo-desktop/pane-layout  Pane layout model shared by kilo.work-sessions and its windows
-├── oxlint-plugin/ @kilo-desktop/oxlint-plugin Kilo Desktop's own oxlint rules that keep renderer code compilable by React Compiler
+├── kernel/       @semafour/kernel       Plugin kernel: extension + domain registries, lifecycle, commands, daemons, React root
+├── bundled-plugins/ @semafour/bundled-plugins The one list of plugins that ship, shared by main and renderer
+├── ui/           @semafour/ui           Anaconda Design System primitives (shadcn) — shell-owned, ONE set shared by apps and plugins; never vendor copies
+├── git-client/   @semafour/git-client   Node-only git client over the system git binary (resolved via `which` — no embedded binary); typed operations and error normalization ported from GitHub Desktop
+├── pane-layout/  @semafour/pane-layout  Pane layout model shared by kilo.work-sessions and its windows
+├── oxlint-plugin/ @semafour/oxlint-plugin Semafour's own oxlint rules that keep renderer code compilable by React Compiler
 └── vite-plugin-externalize-deps/            Vite plugin that keeps native/runtime deps out of the main bundle
 
-e2e/              @kilo-desktop/e2e          Playwright/Electron e2e (plugin-aware; kernel, kilo.core, kilo.shell, kilo.developer, kilo.config-explorer, kilo.domain-map, kilo.work-sessions, kilo.chat, kilo.git, kilo.files, kilo.terminal, kilo.browser, kilo.notebook, kilo.marketplace, kilo.local-inference, kilo.environments, kilo.anaconda, kilo.nvidia, kilo.pages and kilo.workspace-board specs)
+e2e/              @semafour/e2e          Playwright/Electron e2e (plugin-aware; kernel, kilo.core, kilo.shell, kilo.developer, kilo.config-explorer, kilo.domain-map, kilo.work-sessions, kilo.chat, kilo.git, kilo.files, kilo.terminal, kilo.browser, kilo.notebook, kilo.marketplace, kilo.local-inference, kilo.environments, kilo.anaconda, kilo.nvidia, kilo.pages and kilo.workspace-board specs)
 examples/
-├── hello-plugin/ @kilo-desktop/example-hello example.hello: the example plugin for authors — workspace-built and tested, never bundled
-├── right-panel-plugin/ @kilo-desktop/example-right-panel example.right-panel: example panels in the shell's right sidebar rail — never bundled
+├── hello-plugin/ @semafour/example-hello example.hello: the example plugin for authors — workspace-built and tested, never bundled
+├── right-panel-plugin/ @semafour/example-right-panel example.right-panel: example panels in the shell's right sidebar rail — never bundled
 └── user-plugin/ example.user-hello: a user plugin in plain JavaScript, loaded from the user's plugins folder (not a workspace package)
 plugins/          Bundled plugins, in layers: kernel → kilo.core → kilo.shell → kilo.work-sessions → kilo.chat → features
-├── anaconda/     @kilo-desktop/plugin-anaconda kilo.anaconda: the Anaconda account — browser sign-in, the Anaconda API key in the shared Anaconda keyring, its Account settings row — and Anaconda's model catalog for the Local Model Server
-├── browser/      @kilo-desktop/plugin-browser kilo.browser: Browser panes — web pages, and a workspace's HTML files, in an embedded guest driven through the host's browser
-├── chat/         @kilo-desktop/plugin-chat  kilo.chat: the chat pane — a work session's chats with the agent, drawn from kilo.core
-├── config-explorer/ @kilo-desktop/plugin-config-explorer kilo.config-explorer: Config Explorer panel in the shell's right sidebar inspecting Kilo's config & permission precedence, behind the `developer` flag
-├── core/         @kilo-desktop/plugin-core  kilo.core: the Kilo CLI server and everything it knows (data only, no UI)
-├── developer/    @kilo-desktop/plugin-developer kilo.developer: the Developer settings category and the Diagnostics panel in the shell's right sidebar, behind the `developer` flag
-├── domain-map/   @kilo-desktop/plugin-domain-map kilo.domain-map: the app's domain objects in 3D, live, in the shell's right sidebar, behind the `developer` flag
-├── environments/ @kilo-desktop/plugin-environments kilo.environments: conda environments and packages through the bundled conda bridge, for the person and the agent
-├── files/        @kilo-desktop/plugin-files kilo.files: the Files pane — browse, edit, rename, trash and mention the files in a work session's workspace folders
-├── git/          @kilo-desktop/plugin-git   kilo.git: git for workspace folders — work sessions' isolation (`kilo.work-sessions/vcs`), the Changes pane, branches, repository actions, pull requests (and the automatic archive rules built on them) and cloning a repository into a new workspace
-├── local-inference/ @kilo-desktop/plugin-local-inference kilo.local-inference: the Local Model Server — GGUF models on this device through a managed llama.cpp router, offered to Kilo as an AI provider and to the composer's model picker
-├── marketplace/  @kilo-desktop/plugin-marketplace kilo.marketplace: Kilo's Marketplace of agents, skills and MCP servers — the Agent Behavior settings section
-├── nvidia/       @kilo-desktop/plugin-nvidia kilo.nvidia: NVIDIA's recommended GGUF models as a Local Model Server catalog, launched with NVIDIA's local inference recipes (behind the `nvidia-models` flag)
-├── notebook/     @kilo-desktop/plugin-notebook kilo.notebook: Notebook panes — nteract notebooks over the runtimed daemon, the `*.ipynb` opener, notebook agent tools and Kilo plugin
-├── pages/        @kilo-desktop/plugin-pages kilo.pages: Pages MCP tool-call rendering in chat — shows which Pages were read or updated, with external links to open them in the system browser
-├── shell/        @kilo-desktop/plugin-shell kilo.shell: the window and everything the user sees of kilo.core
-├── terminal/     @kilo-desktop/plugin-terminal kilo.terminal: terminal panes — interactive shells (node-pty) in a work session's folder, drawn in an embedded frame
-├── work-sessions/ @kilo-desktop/plugin-work-sessions kilo.work-sessions: workspaces, work sessions and their panes (including automatic archiving), and everything the user sees of them
-└── workspace-board/ @kilo-desktop/plugin-workspace-board kilo.workspace-board: the workspace board — work sessions organised into named columns, a detachable work sessions view of kilo.work-sessions
+├── anaconda/     @semafour/plugin-anaconda kilo.anaconda: the Anaconda account — browser sign-in, the Anaconda API key in the shared Anaconda keyring, its Account settings row — and Anaconda's model catalog for the Local Model Server
+├── browser/      @semafour/plugin-browser kilo.browser: Browser panes — web pages, and a workspace's HTML files, in an embedded guest driven through the host's browser
+├── chat/         @semafour/plugin-chat  kilo.chat: the chat pane — a work session's chats with the agent, drawn from kilo.core
+├── config-explorer/ @semafour/plugin-config-explorer kilo.config-explorer: Config Explorer panel in the shell's right sidebar inspecting Kilo's config & permission precedence, behind the `developer` flag
+├── core/         @semafour/plugin-core  kilo.core: the Kilo CLI server and everything it knows (data only, no UI)
+├── developer/    @semafour/plugin-developer kilo.developer: the Developer settings category and the Diagnostics panel in the shell's right sidebar, behind the `developer` flag
+├── domain-map/   @semafour/plugin-domain-map kilo.domain-map: the app's domain objects in 3D, live, in the shell's right sidebar, behind the `developer` flag
+├── environments/ @semafour/plugin-environments kilo.environments: conda environments and packages through the bundled conda bridge, for the person and the agent
+├── files/        @semafour/plugin-files kilo.files: the Files pane — browse, edit, rename, trash and mention the files in a work session's workspace folders
+├── git/          @semafour/plugin-git   kilo.git: git for workspace folders — work sessions' isolation (`kilo.work-sessions/vcs`), the Changes pane, branches, repository actions, pull requests (and the automatic archive rules built on them) and cloning a repository into a new workspace
+├── local-inference/ @semafour/plugin-local-inference kilo.local-inference: the Local Model Server — GGUF models on this device through a managed llama.cpp router, offered to Kilo as an AI provider and to the composer's model picker
+├── marketplace/  @semafour/plugin-marketplace kilo.marketplace: Kilo's Marketplace of agents, skills and MCP servers — the Agent Behavior settings section
+├── nvidia/       @semafour/plugin-nvidia kilo.nvidia: NVIDIA's recommended GGUF models as a Local Model Server catalog, launched with NVIDIA's local inference recipes (behind the `nvidia-models` flag)
+├── notebook/     @semafour/plugin-notebook kilo.notebook: Notebook panes — nteract notebooks over the runtimed daemon, the `*.ipynb` opener, notebook agent tools and Kilo plugin
+├── pages/        @semafour/plugin-pages kilo.pages: Pages MCP tool-call rendering in chat — shows which Pages were read or updated, with external links to open them in the system browser
+├── shell/        @semafour/plugin-shell kilo.shell: the window and everything the user sees of kilo.core
+├── terminal/     @semafour/plugin-terminal kilo.terminal: terminal panes — interactive shells (node-pty) in a work session's folder, drawn in an embedded frame
+├── work-sessions/ @semafour/plugin-work-sessions kilo.work-sessions: workspaces, work sessions and their panes (including automatic archiving), and everything the user sees of them
+└── workspace-board/ @semafour/plugin-workspace-board kilo.workspace-board: the workspace board — work sessions organised into named columns, a detachable work sessions view of kilo.work-sessions
 ```
 
 ## Key architectural decisions
@@ -65,11 +65,11 @@ The design is [docs/plugin-architecture.md](./docs/plugin-architecture.md); in s
 
 ### Dependency ownership (host vs plugin)
 
-**Tier 1 — Shared runtime set (host-owned singletons):** `react` / `react-dom`, `@kilo-desktop/kernel`, `@kilo-desktop/ui`, `@tanstack/react-query`, `zod` — two copies would break hooks, context or schema identity. Plugins declare them as `peerDependencies`. The Tailwind pipeline and theme token mappings belong to the renderer (`apps/web/src/globals.css` scans `packages/ui` and `packages/kernel`; plugin sources are added as plugins return).
+**Tier 1 — Shared runtime set (host-owned singletons):** `react` / `react-dom`, `@semafour/kernel`, `@semafour/ui`, `@tanstack/react-query`, `zod` — two copies would break hooks, context or schema identity. Plugins declare them as `peerDependencies`. The Tailwind pipeline and theme token mappings belong to the renderer (`apps/web/src/globals.css` scans `packages/ui` and `packages/kernel`; plugin sources are added as plugins return).
 
 **Tier 2 — Per-plugin runtime deps:** one plugin's implementation details, normal workspace deps.
 
-**Tier 3 — Dev/test tooling:** per-plugin `devDependencies` (vitest, playwright, typescript, `@kilo-desktop/e2e`).
+**Tier 3 — Dev/test tooling:** per-plugin `devDependencies` (vitest, playwright, typescript, `@semafour/e2e`).
 
 ## Terminology
 
@@ -90,16 +90,16 @@ The design is [docs/plugin-architecture.md](./docs/plugin-architecture.md); in s
 - **TypeScript 7**, strict, `verbatimModuleSyntax: true`
 - **ESM** everywhere (`"type": "module"`)
 - **Zod 4** for schemas (workspace catalog `^4.4.3`)
-- **React 19** — function components + hooks only, every one compiled by React Compiler (Oxc, `react({ compiler: true })`). `pnpm lint` enforces it: oxlint's `react/*` compiler rules, the local `@kilo-desktop/oxlint-plugin` (`kilo/no-manual-memo` bans `useMemo`/`useCallback`/`"use no memo"`, `kilo/no-hookless-use-function`, `kilo/no-component-in-factory`) and `scripts/check-react-compiler.mjs` for syntax the compiler cannot lower. Write plain values; for identity use `useStableCallback`/`useStableValue` (`@kilo-desktop/ui/hooks/use-stable`) and `useLatestRef`; extension points take components, never hooks. The only `"use no memo"` wraps TanStack Virtual, allowlisted per file in `.oxlintrc.json`
+- **React 19** — function components + hooks only, every one compiled by React Compiler (Oxc, `react({ compiler: true })`). `pnpm lint` enforces it: oxlint's `react/*` compiler rules, the local `@semafour/oxlint-plugin` (`kilo/no-manual-memo` bans `useMemo`/`useCallback`/`"use no memo"`, `kilo/no-hookless-use-function`, `kilo/no-component-in-factory`) and `scripts/check-react-compiler.mjs` for syntax the compiler cannot lower. Write plain values; for identity use `useStableCallback`/`useStableValue` (`@semafour/ui/hooks/use-stable`) and `useLatestRef`; extension points take components, never hooks. The only `"use no memo"` wraps TanStack Virtual, allowlisted per file in `.oxlintrc.json`
 - **TanStack Router** (file-based, hash history) + **TanStack Query**
-- **shadcn/ui** (`base-nova` style, `lucide-react` icons, `@base-ui/react` primitives) — primitives are owned source: keep them close to stock and edit them directly, marking each deviation with a `// local:` comment (`rg "local:" packages/ui/src/components` lists them). Convention: default child icons are `size-3.5` (stock `size-4`). Upgrade with `npx shadcn@latest add <name> --dry-run --diff -c packages/ui` and merge by hand; re-point stock's `cn` import to `@kilo-desktop/ui/lib/utils`. `packages/ui` is stock primitives plus a few composites shared across plugin boundaries (e.g. `SummaryCard`, `ColorSwatchPicker`, `CopyButton`); consistency comes from using stock parts without visual call-site overrides, not from new wrappers. A look repeated within one plugin is a local component in that plugin.
+- **shadcn/ui** (`base-nova` style, `lucide-react` icons, `@base-ui/react` primitives) — primitives are owned source: keep them close to stock and edit them directly, marking each deviation with a `// local:` comment (`rg "local:" packages/ui/src/components` lists them). Convention: default child icons are `size-3.5` (stock `size-4`). Upgrade with `npx shadcn@latest add <name> --dry-run --diff -c packages/ui` and merge by hand; re-point stock's `cn` import to `@semafour/ui/lib/utils`. `packages/ui` is stock primitives plus a few composites shared across plugin boundaries (e.g. `SummaryCard`, `ColorSwatchPicker`, `CopyButton`); consistency comes from using stock parts without visual call-site overrides, not from new wrappers. A look repeated within one plugin is a local component in that plugin.
 - **App themes** own the design tokens: palettes live in `APP_THEMES` (`packages/ui/src/themes/app-themes.ts`) and are injected as CSS custom properties; `apps/web/src/globals.css` maps them to Tailwind v4 utilities
 - **Vitest** — `*.test.ts` (node unit), `*.integration.test.ts` (serial node), `*.browser.test.tsx` (Chromium component), `*.app.test.tsx` (full app tree)
 - **Playwright e2e** — packaged Electron via `@anaconda/playwright-utils` in the root `e2e/` package; every plugin ships at least one `@smoke` spec
 - **Coverage** — 80% lines/branches/functions/statements (`pnpm coverage`)
 - **oxlint + oxfmt** (not ESLint/Prettier)
 - **peerDependencies** for react, react-dom, zod in publishable packages
-- Tests boot real kernels: `@kilo-desktop/kernel/testing` (`createTestKernelPair`, `createTestHost`), `@kilo-desktop/kernel/testing/plugin-host` (`createPluginHost` → `renderSlot`, `invoke`) and host plugins' `./testing` fixtures
+- Tests boot real kernels: `@semafour/kernel/testing` (`createTestKernelPair`, `createTestHost`), `@semafour/kernel/testing/plugin-host` (`createPluginHost` → `renderSlot`, `invoke`) and host plugins' `./testing` fixtures
 - CI boots the bundled set with each plugin removed and builds every bundled plugin outside the monorepo (`pnpm check:plugin-isolation`): declare every import in the plugin's package.json
 - Interactive elements use stable `data-qa-id` attributes (queried by Vitest browser + Playwright)
 - Ids are qualified by their plugin: `<plugin-id>/<name>` for extension points, domain objects, entities, context keys and commands
@@ -112,7 +112,7 @@ See [docs/TESTING.md](./docs/TESTING.md) for the full tier taxonomy and how to r
 
 - Don't add product features to the host (`apps/*`)
 - Don't import another plugin's source (only its `./contracts`) or anything from `apps/*`
-- Don't copy shadcn/design-system components into plugins — import from `@kilo-desktop/ui`
+- Don't copy shadcn/design-system components into plugins — import from `@semafour/ui`
 - Don't share storage across plugins
 - Don't use React Context for cross-plugin communication — use domain objects and extension points
 - Don't use ESLint/Prettier (use oxlint/oxfmt)

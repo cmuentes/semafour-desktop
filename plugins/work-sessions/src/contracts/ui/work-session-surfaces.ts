@@ -1,7 +1,7 @@
 import type { ComponentType, RefObject } from "react";
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
 
 import type { SavedItem } from "../model/saved";
 import type { WorkSession } from "../model/work-sessions";

@@ -1,9 +1,9 @@
-import { MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
-import type { MarkdownRendererComponents } from "@kilo-desktop/ui/lib/markdown-extension";
-import { createMermaidMarkdownExtension } from "@kilo-desktop/ui/components/mermaid-diagram";
-import { useContextKey } from "@kilo-desktop/kernel/web";
-import { FocusRail } from "@kilo-desktop/ui/components/reading/focus-rail";
-import { blockIndexAt, readingBlocks } from "@kilo-desktop/ui/lib/reading/blocks";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
+import type { MarkdownRendererComponents } from "@semafour/ui/lib/markdown-extension";
+import { createMermaidMarkdownExtension } from "@semafour/ui/components/mermaid-diagram";
+import { useContextKey } from "@semafour/kernel/web";
+import { FocusRail } from "@semafour/ui/components/reading/focus-rail";
+import { blockIndexAt, readingBlocks } from "@semafour/ui/lib/reading/blocks";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 

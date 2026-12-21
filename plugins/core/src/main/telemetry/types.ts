@@ -1,4 +1,4 @@
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 
 export type TelemetryLogger = KernelLogger;
 

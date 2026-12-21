@@ -1,7 +1,7 @@
 import { ArchiveIcon, ArchiveRestoreIcon, PinIcon, PinOffIcon, Trash2Icon } from "lucide-react";
 import { useState, type FC, type ReactNode } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -11,13 +11,13 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
+} from "@semafour/ui/components/alert-dialog";
 import {
 	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 
 import type { WorkSession, WorkSessions } from "../../contracts";
 import { notify } from "../shared/report-failure";

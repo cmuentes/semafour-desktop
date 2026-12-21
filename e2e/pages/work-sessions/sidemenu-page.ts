@@ -440,10 +440,7 @@ export class SidemenuPage {
 	}
 
 	async verifySignedOutAccountVisible(): Promise<void> {
-		await expectElementToBeVisible(
-			this.signIn(),
-			"A signed-out account should show Sign in in the side menu footer",
-		);
+		await expectElementToBeHidden(this.signIn(), "The side menu should not offer Kilo sign-in");
 	}
 
 	/** A newly created account has no sessions: no rows, no Pinned or Archived shelf. */

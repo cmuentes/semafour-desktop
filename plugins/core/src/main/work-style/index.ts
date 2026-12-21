@@ -3,7 +3,7 @@ import {
 	KernelError,
 	type DomainObjectCaller,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { CORE_PLUGIN_ID, KiloServer, KiloWorkStyle } from "../../contracts";
 import {

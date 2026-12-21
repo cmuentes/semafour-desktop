@@ -7,7 +7,7 @@ import {
 	parseLayoutJson,
 	serializeLayout,
 	type PaneLayout,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	type OpenPaneInput,

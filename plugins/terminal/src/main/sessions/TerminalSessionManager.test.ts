@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { KernelPort } from "@kilo-desktop/kernel";
+import type { KernelPort } from "@semafour/kernel";
 
 import { TERMINAL_PROTOCOL_VERSION, type TerminalConnectionArgs } from "../../contracts/session.js";
 import { historyPath } from "./history.js";

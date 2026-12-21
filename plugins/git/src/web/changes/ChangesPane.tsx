@@ -5,8 +5,8 @@ import { FileDiffIcon, FolderGitIcon, GitCompareIcon, RefreshCwIcon } from "luci
 import { useEffect, useRef, useState } from "react";
 import { useLocalStorage } from "react-use";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useExtensions } from "@kilo-desktop/kernel/web";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useExtensions } from "@semafour/kernel/web";
 import {
 	FileEntity,
 	Opener,
@@ -15,9 +15,9 @@ import {
 	Workspaces,
 	type PaneProps,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Button } from "@semafour/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
 import {
 	Empty,
 	EmptyContent,
@@ -25,12 +25,12 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 import {
 	ResizableHandle,
 	ResizablePanel,
 	ResizablePanelGroup,
-} from "@kilo-desktop/ui/components/resizable";
+} from "@semafour/ui/components/resizable";
 
 import { CHANGES_PANE_METADATA, Repository, type DiffMode } from "../../contracts";
 import { repositoryTypeQuery, useInitRepository } from "../shared/repository-queries";

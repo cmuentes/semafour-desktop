@@ -184,7 +184,7 @@ export class AnacondaAccountService {
 				settings.domain,
 				tokens.access_token,
 				this.#fetch,
-				settings.userAgent ?? "kilo-desktop",
+				settings.userAgent ?? "semafour",
 			);
 			await credentials.saveApiKey(apiKey);
 			this.#logger.info("login: API key saved to keyring");

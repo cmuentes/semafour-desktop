@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { ExternalLinkIcon } from "lucide-react";
 
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { KILO_TERMS_URL } from "@kilo-desktop/plugin-core/contracts";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { KILO_TERMS_URL } from "@semafour/plugin-core/contracts";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { SettingsSection } from "@kilo-desktop/ui/components/settings-page-header";
-import { SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+} from "@semafour/ui/components/dialog";
+import { SettingsSection } from "@semafour/ui/components/settings-page-header";
+import { SkeletonText } from "@semafour/ui/components/skeleton";
+import { toast } from "@semafour/ui/components/sonner";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import { Legal } from "../../contracts";
 
@@ -28,7 +28,7 @@ const DOCUMENTS: Readonly<
 > = {
 	"third-party-notices": {
 		title: "Third-party notices",
-		description: "The third-party software Kilo Desktop includes, with its license terms.",
+		description: "The third-party software Semafour includes, with its license terms.",
 		qaId: "about-view-third-party-notices",
 	},
 };
@@ -142,7 +142,7 @@ function ChromiumNoticesRow({ legal }: { readonly legal: LegalDomain }) {
 			<SummaryCard.Content>
 				<SummaryCard.Title>Chromium</SummaryCard.Title>
 				<SummaryCard.Description>
-					Notices for Chromium, which Kilo Desktop is built on.
+					Notices for Chromium, which Semafour is built on.
 				</SummaryCard.Description>
 			</SummaryCard.Content>
 			<SummaryCard.Actions>

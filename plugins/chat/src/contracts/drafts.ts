@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 export const workSessionDraftsSchema = z.object({
 	/** Text for the work session's next agent pane to start with (a new chat prefilled before its pane exists). */

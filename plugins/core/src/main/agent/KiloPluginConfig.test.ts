@@ -33,7 +33,7 @@ describe("KiloPluginConfig", () => {
 		});
 		await expect(
 			readFile(path.join(pluginDirectory, "anaconda-notebooks.js"), "utf8"),
-		).resolves.toMatch(/^\/\/ Kilo Desktop managed plugin: kilo\.notebook\/notebooks\n/);
+		).resolves.toMatch(/^\/\/ Semafour managed plugin: kilo\.notebook\/notebooks\n/);
 		await expect(config.install("kilo.other", "notebooks", sourcePath)).resolves.toMatchObject({
 			kind: "skipped-error",
 		});
@@ -52,8 +52,7 @@ describe("KiloPluginConfig", () => {
 		});
 		const installedPath = path.join(pluginDirectory, "anaconda-notebooks.js");
 		expect(await readFile(installedPath, "utf8")).toBe(
-			"// Kilo Desktop managed plugin: notebook/notebooks\n" +
-				"export default { id: 'notebooks' };\n",
+			"// Semafour managed plugin: notebook/notebooks\n" + "export default { id: 'notebooks' };\n",
 		);
 
 		await expect(config.install("notebook", "notebooks", sourcePath)).resolves.toEqual({

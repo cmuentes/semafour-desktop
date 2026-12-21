@@ -1,4 +1,4 @@
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
+import type { DomainObjectHandle } from "@semafour/kernel";
 import {
 	findPaneGroup,
 	flattenPanes,
@@ -7,7 +7,7 @@ import {
 	type DropPosition,
 	type PaneKind as LayoutKind,
 	type PaneLayout,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
 import {
 	EMPTY_WORK_SESSION_PANES,

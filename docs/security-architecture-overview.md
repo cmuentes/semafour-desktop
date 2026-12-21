@@ -1,4 +1,4 @@
-# Kilo Desktop Security Architecture Overview
+# Semafour Security Architecture Overview
 
 ## Document metadata
 
@@ -34,10 +34,10 @@ Use the following prompt when refreshing this document after repository changes.
 You are a software security engineer updating docs/security-architecture-overview.md for a customer security review.
 
 Goal:
-Refresh the document so it accurately describes the current Kilo Desktop repository's high-level security architecture: application topology, trust boundaries, identity and access model, data categories and local persistence, core data flows, security controls, third-party integrations, privacy handling, and shared responsibility. Keep it customer-facing: enough resolution for clarity and confidence without exposing internal operational detail.
+Refresh the document so it accurately describes the current Semafour repository's high-level security architecture: application topology, trust boundaries, identity and access model, data categories and local persistence, core data flows, security controls, third-party integrations, privacy handling, and shared responsibility. Keep it customer-facing: enough resolution for clarity and confidence without exposing internal operational detail.
 
 Level of detail:
-Kilo Desktop changes quickly, so the document describes boundary classes and control principles rather than individual features. Include a claim only if it would still hold after a typical month of feature work. Describe a new feature through the boundary class it falls under; add a trust-boundary row, data flow, or integration only when a change introduces a new kind of boundary, a new category of data leaving the machine, or a new external service. Leave per-feature mechanisms, tool-by-tool behavior, and feature-flagged or experimental capabilities to the code and plugin documentation.
+Semafour changes quickly, so the document describes boundary classes and control principles rather than individual features. Include a claim only if it would still hold after a typical month of feature work. Describe a new feature through the boundary class it falls under; add a trust-boundary row, data flow, or integration only when a change introduces a new kind of boundary, a new category of data leaving the machine, or a new external service. Leave per-feature mechanisms, tool-by-tool behavior, and feature-flagged or experimental capabilities to the code and plugin documentation.
 
 Required workflow:
 1. Read AGENTS.md, CONTEXT.md, docs/plugin-architecture.md (security sections), docs/agent-tools.md, and the current document.
@@ -61,15 +61,15 @@ Important constraints:
 
 ## 1. Purpose and scope
 
-This document provides a high-level security architecture overview of Kilo Desktop, an Electron desktop application for agentic coding and data science work. It describes the logical application topology, trust boundaries, identity model, major data flows, local persistence, and external integrations represented by the current repository.
+This document provides a high-level security architecture overview of Semafour, an Electron desktop application for agentic coding and data science work. It describes the logical application topology, trust boundaries, identity model, major data flows, local persistence, and external integrations represented by the current repository.
 
-Kilo Desktop is evolving quickly, so the document describes boundary classes and control principles rather than individual features. It does not publish internal routes, ports, resource identifiers, secret names, or low-level runtime settings, and it does not replace a penetration-test report, data processing agreement, subprocessor list, or compliance attestation.
+Semafour is evolving quickly, so the document describes boundary classes and control principles rather than individual features. It does not publish internal routes, ports, resource identifiers, secret names, or low-level runtime settings, and it does not replace a penetration-test report, data processing agreement, subprocessor list, or compliance attestation.
 
 The repository establishes architectural intent and application-level controls. Some properties depend on the build and distribution environment — signing and notarization, the deployed update feed, configured service projects, and live service configuration — and require environment-specific validation (see section 12).
 
 ## 2. Executive overview
 
-Kilo Desktop is a local application. Customer work happens on the customer's machine with the user's own operating-system privileges, and reaches external services through the flows summarized in section 6.3.
+Semafour is a local application. Customer work happens on the customer's machine with the user's own operating-system privileges, and reaches external services through the flows summarized in section 6.3.
 
 - **Electron shell.** A privileged main process hosts the application. Application windows run sandboxed, context-isolated renderers without Node.js access, and reach privileged operations through a narrow bridge that the main process verifies and validates.
 - **Plugin kernel.** Product features are bundled, first-party plugins on a product-agnostic kernel. Plugins interact through the kernel's declared commands, extension points, and shared objects, and reach host capabilities through permissions declared in their manifests. Application plugins are bundled at build time; marketplace items extend the agent, not the application. Users can also run their own user plugins (`Feature-dependent`): trusted code with the application's privileges, off by default and approved by the user one plugin at a time.
@@ -375,7 +375,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  app["Kilo Desktop"]
+  app["Semafour"]
 
   subgraph platform["Platform Services"]
     kiloSvc["Kilo platform"]
@@ -455,7 +455,7 @@ Feature-flag evaluation is separate from analytics and is not governed by the da
 
 ### 10.2 Logging safety
 
-Application logging conventions exclude tokens, credentials, and authentication material. Kilo Desktop's own crash reporting (main and renderer processes) scrubs home paths, operating-system user names, host names, and credentials found in text (API keys, bearer tokens, JWTs, URL credentials, private keys, and values of credential-named fields) before sending; drops console breadcrumbs and stack frame variables; and excludes AI inputs and outputs, request bodies, cookies, and user information. The conda bridge sidecar reports its own errors under its own settings. The Kilo server's startup output stays out of thrown error messages; the app shows it locally, in the failure notice and in Diagnostics. Local logs remain on the user's machine.
+Application logging conventions exclude tokens, credentials, and authentication material. Semafour's own crash reporting (main and renderer processes) scrubs home paths, operating-system user names, host names, and credentials found in text (API keys, bearer tokens, JWTs, URL credentials, private keys, and values of credential-named fields) before sending; drops console breadcrumbs and stack frame variables; and excludes AI inputs and outputs, request bodies, cookies, and user information. The conda bridge sidecar reports its own errors under its own settings. The Kilo server's startup output stays out of thrown error messages; the app shows it locally, in the failure notice and in Diagnostics. Local logs remain on the user's machine.
 
 ### 10.3 Data residency and retention
 
@@ -463,7 +463,7 @@ Local data is retained until the user deletes it or uninstalls the application. 
 
 ## 11. Shared responsibility
 
-Kilo Desktop provides application-level controls for renderer and content isolation, validated IPC, authenticated local channels, workspace path authorization, credential handling, artifact and update integrity, agent approval controls, and consent-gated telemetry. Users remain responsible for decisions that expand their trust boundary, including:
+Semafour provides application-level controls for renderer and content isolation, validated IPC, authenticated local channels, workspace path authorization, credential handling, artifact and update integrity, agent approval controls, and consent-gated telemetry. Users remain responsible for decisions that expand their trust boundary, including:
 
 - Which model providers, gateways, and credentials they configure, and those providers' data policies.
 - Which MCP servers, marketplace items, and integrations they install or connect, and the trustworthiness of their output.

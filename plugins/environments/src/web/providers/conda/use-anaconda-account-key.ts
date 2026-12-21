@@ -1,11 +1,8 @@
 import { queryOptions, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import {
-	AnacondaAccount,
-	type AnacondaAccountState,
-} from "@kilo-desktop/plugin-anaconda/contracts";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { AnacondaAccount, type AnacondaAccountState } from "@semafour/plugin-anaconda/contracts";
 
 import { condaQueryKey, condaQueryOptions, type CondaClient, type CondaMethod } from "../../conda";
 

@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
 
 import type { WorkSessionIsolation } from "../model/work-sessions";
 

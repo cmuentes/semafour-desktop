@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { ref } from "@kilo-desktop/kernel";
-import { Chat } from "@kilo-desktop/plugin-core/contracts";
+import { ref } from "@semafour/kernel";
+import { Chat } from "@semafour/plugin-core/contracts";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
 	WorkSessions,
 	type Pane,
 	type WorkSessionPanes,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	AGENT_PANE_KIND,

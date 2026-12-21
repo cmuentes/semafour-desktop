@@ -6,8 +6,8 @@ import {
 	method,
 	type EntityRef,
 	type PluginDefinitions,
-} from "@kilo-desktop/kernel";
-import { FileEntity, UrlEntity } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { FileEntity, UrlEntity } from "@semafour/plugin-work-sessions/contracts";
 
 import { basename, localFilePath, localFileUrl } from "./urls";
 

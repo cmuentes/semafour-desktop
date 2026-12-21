@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpenIcon } from "lucide-react";
 
-import { Kbd } from "@kilo-desktop/ui/components/kbd";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { Kbd } from "@semafour/ui/components/kbd";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 import {
 	blockBox,
 	blockIndexAt,
 	blockIndexOf,
 	readingBlocks,
 	type ReadingBlock,
-} from "@kilo-desktop/ui/lib/reading/blocks";
+} from "@semafour/ui/lib/reading/blocks";
 
 export interface FocusRailTarget {
 	/** The reading surface (`[data-reading-surface]`) holding the block. */

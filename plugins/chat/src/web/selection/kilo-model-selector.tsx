@@ -29,9 +29,9 @@ import {
 	type RefObject,
 } from "react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button, buttonVariants } from "@kilo-desktop/ui/components/button";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button, buttonVariants } from "@semafour/ui/components/button";
+import { ExternalLink } from "@semafour/ui/components/external-link";
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -43,7 +43,7 @@ import {
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	Empty,
 	EmptyContent,
@@ -51,8 +51,8 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
+} from "@semafour/ui/components/empty";
+import { Skeleton } from "@semafour/ui/components/skeleton";
 import {
 	Popover,
 	PopoverContent,
@@ -60,13 +60,12 @@ import {
 	PopoverHeader,
 	PopoverTitle,
 	PopoverTrigger,
-} from "@kilo-desktop/ui/components/popover";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { CommandItem } from "@kilo-desktop/ui/components/command";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/ui/components/popover";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
+import { KernelOs } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import type {
 	ComposerActionPopoverProps,
@@ -86,8 +85,7 @@ import {
 } from "./model-catalog";
 import { sortModelsWithFavoritesFirst } from "./model-favorites";
 import { filterModelsBySearchQuery } from "./model-search";
-import { ProviderIcon } from "@kilo-desktop/ui/components/provider-icon";
-import { useKiloSignIn } from "./use-kilo-sign-in";
+import { ProviderIcon } from "@semafour/ui/components/provider-icon";
 import { useModelFavorites } from "./use-model-favorites";
 import { effortsForOptimisticTrigger } from "./model-selection-utils";
 import type { ModelCostTier } from "./model-cost";
@@ -101,13 +99,10 @@ import {
 	ModelSelectorRoot,
 	ModelSelectorSearch,
 	ModelSelectorValue,
-	useModelSelectorContext,
 	type ModelSelectorEffortOption,
 } from "./model-selector";
 
 type RailSelection = "favorites" | (string & {});
-
-const SIGN_IN_ITEM_ID = "kilo-sign-in";
 
 /** Approximate row heights (title, optional cost line, padding); measureElement corrects drift. */
 const MODEL_ROW_ESTIMATE_PX = 28;
@@ -620,7 +615,6 @@ function useCatalogView(
 		readonly selectedPublishers: ReadonlySet<string>;
 		readonly isStartingLocalProvider: boolean;
 		readonly localServerStarting: boolean;
-		readonly needsSignIn: boolean;
 	},
 ) {
 	const { favoriteIds, toggleFavorite, hasFavorites } = useModelFavorites();
@@ -667,7 +661,6 @@ function useCatalogView(
 				: undefined
 		: undefined;
 	const displayedModels = modelSections?.flatMap((section) => section.models) ?? visibleModels;
-	const showSignInItem = view.needsSignIn && !isCatalogPending && !isSearching && kiloRailSelected;
 	const sourceRailSelected = sourceProviderId !== undefined && activeRail === sourceProviderId;
 	const catalogHasLocalModels = models.some((entry) => entry.providerID === sourceProviderId);
 	const awaitingLocalCatalog =
@@ -692,7 +685,6 @@ function useCatalogView(
 		modelSections,
 		displayedModels,
 		showModelProviderIcons: isSearching || activeRail === "favorites" || activeRail === undefined,
-		showSignInItem,
 		showLocalModelLoading,
 		showLocalModelEmptyState:
 			!isCatalogPending &&
@@ -702,9 +694,7 @@ function useCatalogView(
 			!catalogHasLocalModels,
 		showLocalModelActions:
 			!isCatalogPending && !showLocalModelLoading && !isSearching && sourceRailSelected,
-		navIds: showSignInItem
-			? [SIGN_IN_ITEM_ID, ...displayedModels.map((entry) => entry.id)]
-			: displayedModels.map((entry) => entry.id),
+		navIds: displayedModels.map((entry) => entry.id),
 		selectedId,
 		// ModelSelectorValue reads `selectedModel.icon` for the trigger — attach an icon
 		// only for the selected row so we don't rebuild JSX for the whole catalog.
@@ -723,7 +713,6 @@ export const KiloModelSelectorContent: FC<Pick<ComposerActionPopoverProps, "open
 	close,
 }) => {
 	const navigation = useDomainObject(Navigation);
-	const { needsSignIn, signIn } = useKiloSignIn();
 	const selection = useChatModelSelection();
 	const { setModel, effort, setEffort, refreshCatalog, modelSource } = selection;
 	const isCatalogPending = selection.isCatalogPending;
@@ -773,7 +762,6 @@ export const KiloModelSelectorContent: FC<Pick<ComposerActionPopoverProps, "open
 		modelSections,
 		displayedModels,
 		showModelProviderIcons,
-		showSignInItem,
 		showLocalModelLoading,
 		showLocalModelEmptyState,
 		showLocalModelActions,
@@ -788,7 +776,6 @@ export const KiloModelSelectorContent: FC<Pick<ComposerActionPopoverProps, "open
 		selectedPublishers,
 		isStartingLocalProvider,
 		localServerStarting,
-		needsSignIn,
 	});
 
 	const selectRail = (nextRail: RailSelection) => {
@@ -954,8 +941,6 @@ export const KiloModelSelectorContent: FC<Pick<ComposerActionPopoverProps, "open
 								{...(modelSections ? { sections: modelSections } : {})}
 								favoriteIds={favoriteIds}
 								showProviderIcons={showModelProviderIcons}
-								showSignInItem={showSignInItem}
-								onSignIn={signIn}
 								emptyContent={
 									showLocalModelEmptyState ? (
 										<LocalModelServerEmptyState onAddModel={openLocalModelServerSettings} />
@@ -1118,35 +1103,6 @@ const GatewayModelFilter: FC<{
 	);
 };
 
-function GatewaySignInItem({ onSignIn }: { onSignIn: () => void }) {
-	const { setOpen } = useModelSelectorContext();
-
-	return (
-		<CommandItem
-			ref={suppressCmdkScrollIntoView}
-			value={SIGN_IN_ITEM_ID}
-			keywords={["connect", "login", "kilo"]}
-			data-qa-id="kilo-model-selector-signin"
-			onSelect={() => {
-				setOpen(false);
-				onSignIn();
-			}}
-			className="group/model-item items-start gap-2 rounded-md py-1 ps-1.5 pe-1.5 [&>svg:last-child]:hidden"
-		>
-			<span className="flex h-5 shrink-0 items-center [&_svg]:size-3.5">
-				<ProviderIcon provider="kilo" variant="color" size={14} fallbackLabel="Kilo" />
-			</span>
-			<span className="flex min-w-0 flex-1 flex-col">
-				<span className="truncate font-medium">Connect to Kilo</span>
-				<span className="text-muted-foreground truncate text-xs">Use your models and credits</span>
-			</span>
-			<span className="mt-0.5 flex size-6 shrink-0 items-center justify-center">
-				<ArrowRightIcon className="text-muted-foreground size-3.5" />
-			</span>
-		</CommandItem>
-	);
-}
-
 const MODEL_CATALOG_SKELETON_ROWS = 5;
 const MODEL_CATALOG_SKELETON_RAIL_SLOTS = 4;
 const MODEL_LIST_SKELETON_NAME_WIDTHS = ["7.5rem", "9rem", "6.5rem", "8.25rem", "7rem"] as const;
@@ -1203,8 +1159,6 @@ interface CatalogListProps {
 	currentModelId: string | undefined;
 	favoriteIds: ReadonlySet<string>;
 	showProviderIcons: boolean;
-	showSignInItem: boolean;
-	onSignIn: () => void;
 	emptyContent: ReactNode;
 	scrollToHighlightedRef: MutableRefObject<(id: string) => void>;
 	isListScrollingRef: MutableRefObject<boolean>;
@@ -1238,8 +1192,6 @@ const VirtualizedCatalogRows: FC<
 	currentModelId,
 	favoriteIds,
 	showProviderIcons,
-	showSignInItem,
-	onSignIn,
 	emptyContent,
 	scrollToHighlightedRef,
 	isListScrollingRef,
@@ -1274,10 +1226,6 @@ const VirtualizedCatalogRows: FC<
 	// Only keyboard handlers call this, after commit, so the committed rows are the ones to scroll.
 	useLayoutEffect(() => {
 		scrollToHighlightedRef.current = (id) => {
-			if (id === SIGN_IN_ITEM_ID) {
-				listRef.current?.scrollTo({ top: 0 });
-				return;
-			}
 			const index = listEntries.findIndex(
 				(entry) => entry.kind === "model" && entry.model.id === id,
 			);
@@ -1302,7 +1250,6 @@ const VirtualizedCatalogRows: FC<
 				isListScrollingRef.current = true;
 			}}
 		>
-			{showSignInItem ? <GatewaySignInItem onSignIn={onSignIn} /> : null}
 			{models.length === 0 ? (
 				<ModelSelectorEmpty className="flex h-full items-center justify-center p-0">
 					{emptyContent}

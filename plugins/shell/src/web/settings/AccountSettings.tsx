@@ -1,5 +1,5 @@
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
 
 import { AccountPanel } from "../../contracts";
 

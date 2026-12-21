@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import type { Contribution, WhenExpression } from "@kilo-desktop/kernel";
+import type { Contribution, WhenExpression } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useContextKey,
@@ -8,7 +8,7 @@ import {
 	useDomainObjectState,
 	useExtensions,
 	useKernel,
-} from "@kilo-desktop/kernel/web";
+} from "@semafour/kernel/web";
 
 import {
 	isOnboardingFinished,

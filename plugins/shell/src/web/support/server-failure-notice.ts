@@ -1,5 +1,5 @@
-import type { DomainObjectAccess, PluginSdk } from "@kilo-desktop/kernel";
-import { KiloServer, type ServerStatus } from "@kilo-desktop/plugin-core/contracts";
+import type { DomainObjectAccess, PluginSdk } from "@semafour/kernel";
+import { KiloServer, type ServerStatus } from "@semafour/plugin-core/contracts";
 
 import { Notifications } from "../../contracts";
 

@@ -5,7 +5,7 @@ import path from "node:path";
 import Database from "better-sqlite3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { NotificationContent } from "@kilo-desktop/plugin-shell/contracts";
+import type { NotificationContent } from "@semafour/plugin-shell/contracts";
 
 import type { WorkSession } from "../../contracts";
 import {

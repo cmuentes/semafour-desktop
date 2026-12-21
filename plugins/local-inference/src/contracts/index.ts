@@ -7,7 +7,7 @@ import {
 	implementation,
 	method,
 	type PluginDefinitions,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	isAppManagedLlamaFlag,
@@ -56,7 +56,7 @@ export type { LocalServerSettings } from "../shared/settings/server-settings";
 /**
  * kilo.local-inference's public surface: the Local Model Server — GGUF
  * models served by a managed llama.cpp router behind an OpenAI-compatible
- * proxy, offered to Kilo as the `kilo-desktop-model-server` AI provider. Its
+ * proxy, offered to Kilo as the `semafour-model-server` AI provider. Its
  * installed models are `local-models`; the server, its settings and catalog
  * downloads are `model-server`. Where models can be downloaded from
  * (`model-catalog`), how a model is launched (`launch-recipe`) and where
@@ -66,7 +66,7 @@ export type { LocalServerSettings } from "../shared/settings/server-settings";
 export const LOCAL_INFERENCE_PLUGIN_ID = "kilo.local-inference";
 
 /** The AI provider's id in Kilo's config (origin's), so chats keep their local models. */
-export const LOCAL_AI_PROVIDER_ID = "kilo-desktop-model-server";
+export const LOCAL_AI_PROVIDER_ID = "semafour-model-server";
 
 /** Its `kilo.core/ai-provider` and `kilo.chat/model-source` contribution id. */
 export const LOCAL_MODEL_SERVER_CONTRIBUTION = "local-model-server";
@@ -120,7 +120,7 @@ export const LOCAL_INFERENCE_TELEMETRY_EVENTS = {
 
 /**
  * Its `kilo.shell/deep-link` contribution: web catalog model install links
- * (`kilo-desktop://models/install?model=<id>[&file=…][&source=…]`), opened on
+ * (`semafour://models/install?model=<id>[&file=…][&source=…]`), opened on
  * the settings page with the action as `modelAction`.
  */
 export const MODEL_INSTALL_DEEP_LINK = {

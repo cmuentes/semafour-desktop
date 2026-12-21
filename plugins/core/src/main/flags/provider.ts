@@ -7,7 +7,7 @@ import {
 	type LDLogger,
 } from "@launchdarkly/node-client-sdk";
 
-import type { KernelLogger as Logger } from "@kilo-desktop/kernel";
+import type { KernelLogger as Logger } from "@semafour/kernel";
 
 import type {
 	FeatureFlagContext,

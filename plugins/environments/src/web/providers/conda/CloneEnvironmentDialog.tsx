@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogClose,
@@ -9,10 +9,10 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { Field, FieldError, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/dialog";
+import { Field, FieldError, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import type { CondaEnv } from "../../../contracts/providers/conda";
 import { useConda, useCondaMutation } from "../../conda";

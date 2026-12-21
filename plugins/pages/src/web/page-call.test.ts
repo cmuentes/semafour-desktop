@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ToolCallProps } from "@kilo-desktop/plugin-chat/contracts";
+import type { ToolCallProps } from "@semafour/plugin-chat/contracts";
 
 import { parsePagesToolCall } from "./page-call";
 
@@ -241,9 +241,7 @@ describe("parsePagesToolCall", () => {
 			parsePagesToolCall(
 				call("gitlab_list_projects", {
 					result: JSON.stringify({
-						projects: [
-							{ project_id: "123", name: "kilo-desktop", web_url: "https://gitlab.com/a/b" },
-						],
+						projects: [{ project_id: "123", name: "semafour", web_url: "https://gitlab.com/a/b" }],
 					}),
 				}),
 			),

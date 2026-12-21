@@ -6,12 +6,12 @@ import {
 	FieldError,
 	FieldGroup,
 	FieldLabel,
-} from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { DEFAULT_WORKSPACE_IDENTITY_COLOR, type NewFolderFormProps } from "../../contracts";
-import { FILLED_INPUT_CLASS, FILLED_SWATCH_CLASS } from "@kilo-desktop/ui/lib/filled-styles";
+import { FILLED_INPUT_CLASS, FILLED_SWATCH_CLASS } from "@semafour/ui/lib/filled-styles";
 import { folderNameProblem, joinFolderPath } from "./folder-path";
 import { LocationPicker } from "./LocationPicker";
 import { useNewFolderServices } from "./new-folder-context";

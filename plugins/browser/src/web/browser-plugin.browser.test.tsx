@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { PaneImplementation } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { PaneImplementation } from "@semafour/plugin-work-sessions/contracts";
 
 import { BROWSER_PANE_KIND } from "../contracts/index.js";
 import { bootBrowserHost } from "../test/browser-host.js";

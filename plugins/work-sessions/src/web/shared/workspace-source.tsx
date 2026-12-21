@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-import { useDomainObject, useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState, useKernel } from "@semafour/kernel/web";
 import {
 	WorkspacePickerSourceProvider,
 	type WorkspacePickerSource,
-} from "@kilo-desktop/ui/components/workspace-picker";
+} from "@semafour/ui/components/workspace-picker";
 
 import {
 	ADD_WORKSPACE_COMMAND,

@@ -1,4 +1,4 @@
-import type { RendererWindow } from "@kilo-desktop/kernel";
+import type { RendererWindow } from "@semafour/kernel";
 
 /** Command-line switches main passes to each window's preload (`additionalArguments`). */
 export const WINDOW_ARGUMENTS = {

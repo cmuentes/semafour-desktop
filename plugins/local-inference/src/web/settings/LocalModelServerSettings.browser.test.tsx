@@ -2,7 +2,7 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import { SIGNED_OUT } from "../../test/local-inference-host";
 

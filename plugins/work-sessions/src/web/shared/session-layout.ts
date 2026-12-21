@@ -9,7 +9,7 @@ import {
 	setActivePane,
 	type PaneKind as LayoutKind,
 	type PaneLayout,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
 import type { Pane, WorkSessionPanes } from "../../contracts";
 

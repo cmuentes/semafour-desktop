@@ -50,7 +50,7 @@ it("launches the candidate without the runner's OIDC request credentials", async
 describe("release update artifact selection", () => {
 	it("selects the macOS ZIP consumed by Squirrel.Mac", async () => {
 		const makeDirectory = await temporaryMakeDirectory();
-		const artifact = path.join(makeDirectory, "zip", "darwin", "arm64", "Kilo Preview.zip");
+		const artifact = path.join(makeDirectory, "zip", "darwin", "arm64", "Semafour Preview.zip");
 		await mkdir(path.dirname(artifact), { recursive: true });
 		await writeFile(artifact, "zip");
 
@@ -59,11 +59,16 @@ describe("release update artifact selection", () => {
 
 	it("selects the full Windows NuGet package consumed by Squirrel", async () => {
 		const makeDirectory = await temporaryMakeDirectory();
-		const artifact = path.join(makeDirectory, "squirrel.windows", "x64", "Kilo-1.2.3-full.nupkg");
+		const artifact = path.join(
+			makeDirectory,
+			"squirrel.windows",
+			"x64",
+			"Semafour-1.2.3-full.nupkg",
+		);
 		await mkdir(path.dirname(artifact), { recursive: true });
 		await Promise.all([
 			writeFile(artifact, "full"),
-			writeFile(path.join(path.dirname(artifact), "Kilo-1.2.3-delta.nupkg"), "delta"),
+			writeFile(path.join(path.dirname(artifact), "Semafour-1.2.3-delta.nupkg"), "delta"),
 		]);
 
 		await expect(findReleaseUpdateArtifact(makeDirectory, "win32")).resolves.toBe(artifact);
@@ -110,10 +115,10 @@ describe("Windows smoke app termination", () => {
 
 describe("Windows Authenticode smoke check", () => {
 	it("verifies signatures with PowerShell 7 instead of Windows PowerShell 5.1", () => {
-		const check = windowsAuthenticodeCheck("C:\\Kilo Preview.exe");
+		const check = windowsAuthenticodeCheck("C:\\Semafour Preview.exe");
 
 		expect(check.file).toBe("pwsh");
-		expect(check.env.KILO_RELEASE_SMOKE_EXECUTABLE).toBe("C:\\Kilo Preview.exe");
+		expect(check.env.KILO_RELEASE_SMOKE_EXECUTABLE).toBe("C:\\Semafour Preview.exe");
 		expect(check.env.PSModulePath).toBeUndefined();
 	});
 

@@ -6,8 +6,8 @@ import {
 	KernelTrash,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Panes, Vcs, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { Panes, Vcs, Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import { Documents } from "../contracts";
 import type { ExternalEditorId } from "../contracts/models";

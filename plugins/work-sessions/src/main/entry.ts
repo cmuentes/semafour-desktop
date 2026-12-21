@@ -1,4 +1,4 @@
-import { definePlugin, type PluginEntry, type PluginSdk } from "@kilo-desktop/kernel";
+import { definePlugin, type PluginEntry, type PluginSdk } from "@semafour/kernel";
 
 import {
 	activateFileWatcher,

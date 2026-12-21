@@ -50,11 +50,11 @@ import {
 	mainHost,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { AnacondaAccount } from "@kilo-desktop/plugin-anaconda/contracts";
-import { ChatConfigPoint, Tool } from "@kilo-desktop/plugin-core/contracts";
-import { LlamaRuntime } from "@kilo-desktop/plugin-local-inference/contracts";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/kernel";
+import { AnacondaAccount } from "@semafour/plugin-anaconda/contracts";
+import { ChatConfigPoint, Tool } from "@semafour/plugin-core/contracts";
+import { LlamaRuntime } from "@semafour/plugin-local-inference/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import {
 	BRIDGE_DAEMON_KEY,
@@ -97,7 +97,7 @@ export interface EnvironmentsMainOptions {
 	) => CondaBridge;
 	readonly platform?: NodeJS.Platform;
 	readonly arch?: NodeJS.Architecture;
-	/** Where plugin-owned environments live; defaults to `~/.kilo-desktop/conda`. */
+	/** Where plugin-owned environments live; defaults to `~/.semafour/conda`. */
 	readonly condaFilesRoot?: string;
 	/**
 	 * The bridge's own Sentry DSN (`BRIDGE_SENTRY_DSN`), a build-time constant

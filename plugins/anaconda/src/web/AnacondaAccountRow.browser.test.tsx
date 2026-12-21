@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import type { ShellHost } from "@kilo-desktop/plugin-shell/testing";
+import type { ShellHost } from "@semafour/plugin-shell/testing";
 
 import {
 	openAccountPage as openPage,
@@ -141,10 +141,7 @@ describe("the Anaconda panel on the Account page", () => {
 	it("is absent while the model catalog flag is off", async () => {
 		await openAccountPage({ catalog: false });
 
-		// v2's kilo.shell always frames its own Kilo account, so the page is never empty ("account-none").
-		await expect
-			.element(page.getByTestId("account-panel-kilo.shell/kilo"), WAIT)
-			.toBeInTheDocument();
+		await expect.element(page.getByTestId("account-none"), WAIT).toBeInTheDocument();
 		expect(page.getByTestId("account-anaconda-row").query()).toBeNull();
 		expect(page.getByTestId("account-panel-kilo.anaconda/anaconda").query()).toBeNull();
 	});

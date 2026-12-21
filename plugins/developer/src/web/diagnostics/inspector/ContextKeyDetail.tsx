@@ -1,5 +1,5 @@
-import { useKernel } from "@kilo-desktop/kernel/web";
-import { Badge } from "@kilo-desktop/ui/components/badge";
+import { useKernel } from "@semafour/kernel/web";
+import { Badge } from "@semafour/ui/components/badge";
 
 import { describeContextKey, usesOf } from "../domain-model";
 import { DetailHeader, Details, Panel, StatusBadge } from "../parts";

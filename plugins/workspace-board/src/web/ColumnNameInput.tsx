@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { Input } from "@kilo-desktop/ui/components/input";
+import { Input } from "@semafour/ui/components/input";
 
 import { BOARD_COLUMN_LABEL_MAX } from "../contracts";
 

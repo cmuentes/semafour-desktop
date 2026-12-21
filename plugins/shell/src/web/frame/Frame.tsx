@@ -3,16 +3,16 @@ import { createPortal } from "react-dom";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SettingsIcon } from "lucide-react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
+import type { Contribution } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useContextKey,
 	useDomainObjectState,
 	useExclusive,
 	useExtensions,
-} from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { RESIZE_EDGE_INDICATOR_CLASS } from "@kilo-desktop/ui/components/resizable";
+} from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { RESIZE_EDGE_INDICATOR_CLASS } from "@semafour/ui/components/resizable";
 import {
 	Sidebar,
 	SidebarContent,
@@ -22,8 +22,8 @@ import {
 	SidebarProvider,
 	SidebarRail,
 	useSidebar,
-} from "@kilo-desktop/ui/components/sidebar";
-import { Toaster } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/ui/components/sidebar";
+import { Toaster } from "@semafour/ui/components/sonner";
 
 import {
 	LeftSidebar,
@@ -33,8 +33,7 @@ import {
 	TopBarAction,
 	TopBarTitle,
 } from "../../contracts";
-// Other areas' UI the frame places: the account entry, onboarding, the survey prompt, shortcut search sync and the moved-to-v2 gate.
-import { SidebarAccount } from "../account/SidebarAccount";
+// Other areas' UI the frame places: onboarding, the survey prompt, shortcut search sync and the moved-to-v2 gate.
 import { SurveyPromptHost } from "../feedback";
 import { OnboardingHost } from "../onboarding";
 import { ShortcutSettingsBridge } from "../settings";
@@ -181,10 +180,7 @@ export function Frame({ children }: { readonly children: ReactNode }) {
 						{notices.map((notice) => (
 							<RenderContribution key={notice.key} contribution={notice} />
 						))}
-						<div className="flex min-w-0 items-center">
-							<div className="flex min-w-0 flex-1 items-center">
-								<SidebarAccount />
-							</div>
+						<div className="flex min-w-0 items-center justify-end">
 							<SettingsButton />
 						</div>
 					</section>

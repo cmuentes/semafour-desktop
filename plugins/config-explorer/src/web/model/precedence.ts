@@ -3,7 +3,7 @@ import type {
 	DesktopToolInfo,
 	InspectedAgent,
 	PermissionRule,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 export type PermissionAction = PermissionRule["action"];
 
@@ -1739,7 +1739,7 @@ export function resolveConfigExplorerModel(
 		{
 			...LAYER_META["config-dir"],
 			description:
-				"Desktop's app-owned kilo.jsonc, annotated with plugin ownership from .kilo-desktop-ownership.json.",
+				"Desktop's app-owned kilo.jsonc, annotated with plugin ownership from .semafour-ownership.json.",
 			status: fileLayerStatus(snapshot.configDir, configDirPermCount, configDirSections.length),
 			path: snapshot.configDir.path,
 			canReveal: snapshot.configDir.exists,

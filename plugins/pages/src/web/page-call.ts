@@ -1,4 +1,4 @@
-import { toolResultText, type ToolCallProps } from "@kilo-desktop/plugin-chat/contracts";
+import { toolResultText, type ToolCallProps } from "@semafour/plugin-chat/contracts";
 
 import { PAGES_MCP_TOOLS, type PagesMcpToolName } from "../contracts";
 

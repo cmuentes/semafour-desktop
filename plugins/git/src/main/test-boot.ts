@@ -13,10 +13,10 @@ import {
 	type PluginEntry,
 	type PluginRegistration,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost } from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost } from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
 import {
 	Chats,
 	CORE_DEFINITIONS,
@@ -24,8 +24,8 @@ import {
 	type ChatActivity,
 	type ChatSummary,
 	type GenerateBranchNameInput,
-} from "@kilo-desktop/plugin-core/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-core/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	Panes,
@@ -37,7 +37,7 @@ import {
 	type Pane,
 	type WorkSession,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { GIT_DEFINITIONS, GIT_PLUGIN_ID } from "../contracts";

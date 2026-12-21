@@ -1,6 +1,6 @@
 import { useReducer, useRef } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import type { FileReadResult } from "../../contracts/models.js";
 import type { ReadFile, WriteFile } from "../documents.js";

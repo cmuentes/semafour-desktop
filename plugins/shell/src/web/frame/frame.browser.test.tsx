@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 import { ListIcon } from "lucide-react";
 
-import { KernelCommand } from "@kilo-desktop/kernel";
-import type { RendererKernel } from "@kilo-desktop/kernel/web";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelCommand } from "@semafour/kernel";
+import type { RendererKernel } from "@semafour/kernel/web";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	Dialog,

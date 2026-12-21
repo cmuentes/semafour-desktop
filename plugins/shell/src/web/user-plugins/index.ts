@@ -1,6 +1,6 @@
 import { PuzzleIcon } from "lucide-react";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 import { SettingsSection } from "../../contracts";
 import { UserPluginsSettings } from "./UserPluginsSettings";

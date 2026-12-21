@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 
-import { lengthBucket } from "@kilo-desktop/ui/lib/reading/buckets";
-import { matchExcerpt } from "@kilo-desktop/ui/lib/reading/excerpts";
+import { lengthBucket } from "@semafour/ui/lib/reading/buckets";
+import { matchExcerpt } from "@semafour/ui/lib/reading/excerpts";
 
 import type { ChatReading } from "./chat-reading";
 

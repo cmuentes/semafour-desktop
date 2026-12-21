@@ -1,5 +1,5 @@
-import { KernelError, type PluginSdk } from "@kilo-desktop/kernel";
-import { WorkSessions } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelError, type PluginSdk } from "@semafour/kernel";
+import { WorkSessions } from "@semafour/plugin-work-sessions/contracts";
 
 import { CHAT_PLUGIN_ID, Drafts, type WorkSessionDrafts } from "../../contracts";
 

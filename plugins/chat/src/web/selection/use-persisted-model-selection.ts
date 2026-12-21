@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { ModelPreferences } from "@kilo-desktop/plugin-core/contracts";
+import type { ModelPreferences } from "@semafour/plugin-core/contracts";
 
 import {
 	ChatSelections,
@@ -9,7 +9,6 @@ import {
 	type ModelSelectionState as SelectionState,
 } from "./chat-selections";
 import {
-	AUTO_FREE_MODEL_ID,
 	modelRefToId,
 	pickDefaultModel,
 	toKiloModelRef,
@@ -148,59 +147,18 @@ function resolvePreference(
 const listsKiloModels = (catalog: KiloModelCatalog) =>
 	catalog.models.some((model) => model.providerID === "kilo");
 
-/** A Kilo model for a new chat while the sign-in is expired: never another provider's. */
-function expiredSignInDefault(catalog: KiloModelCatalog): KiloModelRef {
-	const recommended = catalog.defaults.kilo
-		? { providerID: "kilo", modelID: catalog.defaults.kilo }
-		: undefined;
-	const firstKilo = catalog.models.find((model) => model.providerID === "kilo");
-	if (!firstKilo) return recommended ?? { providerID: "kilo", modelID: AUTO_FREE_MODEL_ID };
-	const listed = resolveCatalogModel(catalog, recommended) ?? firstKilo;
-	return { providerID: listed.providerID, modelID: listed.modelID };
-}
-
 function automaticDefault(
 	catalog: KiloModelCatalog | undefined,
 	recentModels: readonly KiloModelRef[],
 ): KiloModelRef | undefined {
 	if (!catalog) return undefined;
-	if (catalog.kiloSignInExpired) return expiredSignInDefault(catalog);
-	if (catalog.providerReady === undefined) return pickDefaultModel(catalog);
-	if (catalog.providerReady === false) {
+	if (catalog.providerReady !== undefined && !catalog.kiloSignInExpired) {
 		for (const recent of recentModels) {
 			const resolved = resolveCatalogModel(catalog, recent);
 			if (resolved && resolved.providerID !== "kilo") return resolved;
 		}
-		for (const provider of catalog.providers) {
-			if (!provider.connected || provider.id === "kilo") continue;
-			const defaultModelID = catalog.defaults[provider.id];
-			const model = catalog.models.find(
-				(candidate) =>
-					candidate.providerID === provider.id &&
-					!candidate.disabled &&
-					(defaultModelID ? candidate.modelID === defaultModelID : true),
-			);
-			if (model) return { providerID: model.providerID, modelID: model.modelID };
-		}
-		return undefined;
 	}
-	if (catalog.organizationId) {
-		const recommended = resolveCatalogModel(
-			catalog,
-			catalog.defaults.kilo ? { providerID: "kilo", modelID: catalog.defaults.kilo } : undefined,
-		);
-		if (recommended) return recommended;
-		const firstKilo = catalog.models.find((model) => model.providerID === "kilo");
-		return firstKilo ? { providerID: firstKilo.providerID, modelID: firstKilo.modelID } : undefined;
-	}
-	for (const recent of recentModels) {
-		const resolved = resolveCatalogModel(catalog, recent);
-		if (resolved) return resolved;
-	}
-	return (
-		resolveCatalogModel(catalog, { providerID: "kilo", modelID: AUTO_FREE_MODEL_ID }) ??
-		pickDefaultModel(catalog)
-	);
+	return pickDefaultModel(catalog);
 }
 
 /**
@@ -212,9 +170,8 @@ function automaticDefault(
  * A chat never borrows the "remembered for new chats" default (another
  * session's draft may have just changed it): until Kilo's session is read it
  * has no model, so a prompt sent meanwhile lets Kilo use the session's own.
- * Falls back to Auto Free (then another Kilo Auto model, then the catalog
- * default for non-Kilo providers) when the session has no model or its model
- * is no longer in the catalog; only a draft considers recent models there.
+ * Falls back to a connected local model, then another connected provider,
+ * when the session has no model or its model is no longer in the catalog.
  */
 export function usePersistedModelSelection(
 	catalog: KiloModelCatalog | undefined,

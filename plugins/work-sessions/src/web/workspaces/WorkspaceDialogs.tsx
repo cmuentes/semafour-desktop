@@ -1,8 +1,8 @@
 import { FolderIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import type { DialogProps } from "@kilo-desktop/plugin-shell/contracts";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import type { DialogProps } from "@semafour/plugin-shell/contracts";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -12,25 +12,25 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/ui/components/alert-dialog";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { FieldError } from "@kilo-desktop/ui/components/field";
+} from "@semafour/ui/components/empty";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { FieldError } from "@semafour/ui/components/field";
 
 import {
 	Workspaces,

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
+import { FieldError } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
 import {
 	Select,
 	SelectContent,
@@ -11,8 +11,8 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+} from "@semafour/ui/components/select";
+import { Switch } from "@semafour/ui/components/switch";
 
 import type {
 	LocalModelLoadMode,

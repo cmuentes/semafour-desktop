@@ -1,10 +1,10 @@
 import { CheckIcon, FilePenIcon, InfoIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { WORK_STYLES, type WorkStyle } from "@kilo-desktop/plugin-core/contracts";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { RadioGroup, RadioGroupItem } from "@kilo-desktop/ui/components/radio-group";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { WORK_STYLES, type WorkStyle } from "@semafour/plugin-core/contracts";
+import { FieldError } from "@semafour/ui/components/field";
+import { RadioGroup, RadioGroupItem } from "@semafour/ui/components/radio-group";
+import { cn } from "@semafour/ui/lib/utils";
 
 // Wording copied from the Kilo VS Code extension (webview-ui/src/i18n/en.ts,
 // `workStyle.choice.*`). Its "visibility" bullets are dropped: they describe

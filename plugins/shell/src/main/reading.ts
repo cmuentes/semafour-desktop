@@ -3,19 +3,19 @@ import {
 	mainHost,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	DEFAULT_READING_SETTINGS,
 	isDefaultReadingSettings,
 	normalizeReadingSettings,
 	type ReadingSettings,
-} from "@kilo-desktop/ui/lib/reading/settings";
+} from "@semafour/ui/lib/reading/settings";
 import {
 	EMPTY_READING_PRESETS,
 	latestModifiedPreset,
 	normalizeReadingPresets,
 	type ReadingPresetsState,
-} from "@kilo-desktop/ui/lib/reading/presets";
+} from "@semafour/ui/lib/reading/presets";
 
 import { Reading, ReadingUsage, type ReadingPatch, type ReadingUsageState } from "../contracts";
 import { provideReadingPresets } from "./reading-presets";

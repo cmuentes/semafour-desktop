@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Tool } from "@kilo-desktop/plugin-core/contracts";
+import { Tool } from "@semafour/plugin-core/contracts";
 
 import { FILE_ENTITY, FILES_PANE_KIND } from "../contracts/panes";
 import {

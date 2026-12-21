@@ -1,5 +1,5 @@
-import { isRef, ref, type EntityRef } from "@kilo-desktop/kernel";
-import { Chat } from "@kilo-desktop/plugin-core/contracts";
+import { isRef, ref, type EntityRef } from "@semafour/kernel";
+import { Chat } from "@semafour/plugin-core/contracts";
 
 import type { Pane, WorkSession } from "../../contracts";
 import type { ChatsById } from "../attention/session-chats";

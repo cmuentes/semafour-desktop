@@ -1,6 +1,6 @@
 # Architecture
 
-How Kilo Desktop is put together: the tech stack, the repository layout, and how the
+How Semafour is put together: the tech stack, the repository layout, and how the
 Electron shell is hardened. Every feature is a plugin on a product-agnostic kernel:
 
 - [CONTEXT.md](../CONTEXT.md) lists every package and plugin.
@@ -88,9 +88,9 @@ The renderer is sandboxed and has no Node.js access. The preload exposes only th
 bridge (`kernelBridge`); every request crosses one kernel transport in main, which checks
 the sender and validates payloads against the target's declared contract.
 
-Production navigation uses `kilo-desktop://app/#/`; development uses
-`kilo-desktop-dev://app/#/`. OS deep links use the same scheme with a dedicated host (for
-example, `kilo-desktop://models/install?model={modelId}` opens the Local Model Catalog). The
+Production navigation uses `semafour://app/#/`; development uses
+`semafour-dev://app/#/`. OS deep links use the same scheme with a dedicated host (for
+example, `semafour://models/install?model={modelId}` opens the Local Model Catalog). The
 custom protocol serves the independently built web `dist` — staged into
 `.vite/renderer/main_window` during packaging — or proxies the web Vite server in
 development, with a strict Content Security Policy.

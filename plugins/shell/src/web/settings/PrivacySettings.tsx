@@ -1,25 +1,12 @@
 import { useState } from "react";
-import { TriangleAlertIcon } from "lucide-react";
 
-import { KernelDataCollection, KernelOs } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import {
-	SettingsPageHeader,
-	SettingsTarget,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import {
-	SUMMARY_CARD_FILL,
-	SUMMARY_CARD_SURFACE,
-	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-
-const FREE_MODELS_DATA_HANDLING_URL = "https://kilo.ai/docs/getting-started/using-kilo-for-free";
+import { KernelDataCollection } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { FieldError } from "@semafour/ui/components/field";
+import { SettingsPageHeader, SettingsTarget } from "@semafour/ui/components/settings-page-header";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
 
 const selectChoice = (state: { choice: boolean }) => state.choice;
 
@@ -30,7 +17,6 @@ const selectChoice = (state: { choice: boolean }) => state.choice;
 export function PrivacySettings() {
 	const dataCollection = useDomainObject(KernelDataCollection);
 	const choice = useDomainObjectState(KernelDataCollection, selectChoice);
-	const os = useDomainObject(KernelOs);
 	const [pending, setPending] = useState<boolean | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
@@ -98,25 +84,6 @@ export function PrivacySettings() {
 						</>
 					)}
 				</div>
-				<Alert
-					className={cn(SUMMARY_CARD_FILL, "rounded-lg border-0 px-4 py-3")}
-					data-qa-id="privacy-free-models-note"
-				>
-					<TriangleAlertIcon aria-hidden="true" className="text-warning" />
-					<AlertTitle>Data handling for free models</AlertTitle>
-					<AlertDescription className="text-xs">
-						Free models may route your requests to providers that log prompts and outputs and use
-						them to improve their services. Do not submit personal or confidential data when using
-						free models. Learn more about data handling for free models{" "}
-						<ExternalLink
-							href={FREE_MODELS_DATA_HANDLING_URL}
-							onOpen={(url) => void os?.methods.openExternal({ url }).catch(() => undefined)}
-						>
-							here
-						</ExternalLink>
-						. You can use the chat model picker filter to exclude free models.
-					</AlertDescription>
-				</Alert>
 			</div>
 		</div>
 	);

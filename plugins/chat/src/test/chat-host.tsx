@@ -8,12 +8,12 @@ import { render } from "@testing-library/react";
 import { useState } from "react";
 import { vi } from "vitest";
 
-import { KernelClipboard, type DomainObjectState, type PluginEntry } from "@kilo-desktop/kernel";
-import type { MainKernelHost } from "@kilo-desktop/kernel/main";
-import { KernelProvider, RenderContribution, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import type { AccountState, ChatSummary, ModelsState } from "@kilo-desktop/plugin-core/contracts";
-import { renderShell, type GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+import { KernelClipboard, type DomainObjectState, type PluginEntry } from "@semafour/kernel";
+import type { MainKernelHost } from "@semafour/kernel/main";
+import { KernelProvider, RenderContribution, useDomainObjectState } from "@semafour/kernel/web";
+import type { AccountState, ChatSummary, ModelsState } from "@semafour/plugin-core/contracts";
+import { renderShell, type GuestPlugin } from "@semafour/plugin-shell/testing";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	PaneKind,
@@ -30,7 +30,7 @@ import {
 	type WorkSessionIsolation,
 	type WorkSessionPanes,
 	type WorkSessionStarterProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import {
@@ -68,7 +68,7 @@ export interface ChatHostOptions {
 	readonly chatWeb?: PluginEntry;
 	/**
 	 * kilo.work-sessions' window entry: its real one (`testWebEntry` from
-	 * `@kilo-desktop/plugin-work-sessions/testing`, which renders the canvas
+	 * `@semafour/plugin-work-sessions/testing`, which renders the canvas
 	 * itself; the host opens the work session in it), or by default a `window`
 	 * object with the work session open and kilo.chat's panes rendered by this
 	 * host.

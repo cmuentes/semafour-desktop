@@ -1,5 +1,5 @@
-import type { Contribution } from "@kilo-desktop/kernel";
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import type { Contribution } from "@semafour/kernel";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 
 import { AiProviderPanel } from "../../contracts";
 // The provider list is the ai-providers area's; this page only frames it.

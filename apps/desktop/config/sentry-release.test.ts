@@ -4,9 +4,9 @@ import { sentryReleaseName } from "./sentry-release.js";
 
 describe("sentryReleaseName", () => {
 	it("names the release after the app version, the same on every track", () => {
-		expect(sentryReleaseName("1.0.0")).toBe("kilo-desktop@1.0.0");
+		expect(sentryReleaseName("1.0.0")).toBe("semafour@1.0.0");
 		expect(sentryReleaseName("1.0.1-preview-261120-21051")).toBe(
-			"kilo-desktop@1.0.1-preview-261120-21051",
+			"semafour@1.0.1-preview-261120-21051",
 		);
 	});
 

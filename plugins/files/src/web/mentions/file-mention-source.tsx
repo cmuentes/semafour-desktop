@@ -6,7 +6,7 @@ import type {
 	IconComponent,
 	MentionItem,
 	MentionSearchContext,
-} from "@kilo-desktop/plugin-chat/contracts";
+} from "@semafour/plugin-chat/contracts";
 
 import type { DocumentsHandle } from "../documents.js";
 import { PierreFileIcon } from "../file-icons/PierreFileIcon.js";

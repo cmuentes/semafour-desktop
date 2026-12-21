@@ -1,5 +1,5 @@
-import type { KernelLogger } from "@kilo-desktop/kernel";
-import type { ServerEnvSource } from "@kilo-desktop/plugin-core/contracts";
+import type { KernelLogger } from "@semafour/kernel";
+import type { ServerEnvSource } from "@semafour/plugin-core/contracts";
 
 import { NOTEBOOK_SERVER_ENV } from "../contracts/index.js";
 

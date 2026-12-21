@@ -120,7 +120,7 @@ Derived from [Pierre diffshub](https://github.com/pierrecomputer/pierre/tree/mai
 - `src/web/changes/lib/diff-data-accumulator.test.ts` (the file/directory path collision suite) ← `apps/diffshub/test/diffsHubDataAccumulator.test.ts`
 - `src/web/changes/GitDiffSidebar.tsx` ← `apps/diffshub/components/DiffsHubFileTree.tsx`
 
-License: Apache-2.0. Copyright 2025 Pierre Computer Company. Each derived file carries a notice that it was modified for Kilo Desktop. diffshub's `NOTICE.md` only covers a font subset that Kilo Desktop does not use, so it has nothing to reproduce here.
+License: Apache-2.0. Copyright 2025 Pierre Computer Company. Each derived file carries a notice that it was modified for Semafour. diffshub's `NOTICE.md` only covers a font subset that Semafour does not use, so it has nothing to reproduce here.
 
 ```text
                                  Apache License

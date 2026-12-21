@@ -65,7 +65,7 @@ export function terminalEnvironment(env: NodeJS.ProcessEnv): Record<string, stri
 	}
 	result["TERM"] = "xterm-256color";
 	result["COLORTERM"] = "truecolor";
-	result["TERM_PROGRAM"] = "Kilo Desktop";
+	result["TERM_PROGRAM"] = "Semafour";
 	return result;
 }
 

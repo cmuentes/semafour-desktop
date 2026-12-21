@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { KvStore } from "@kilo-desktop/kernel";
+import type { KvStore } from "@semafour/kernel";
 
 import { LocalModelRegistry, type PersistedLocalModels } from "./LocalModelRegistry";
 import type { LocalModel } from "../../contracts";

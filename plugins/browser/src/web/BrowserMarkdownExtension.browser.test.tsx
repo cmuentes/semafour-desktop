@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
 
 import { BROWSER_PANE_KIND, URL_ENTITY } from "../contracts/index.js";
 import { bootBrowserHost, type BrowserHostOptions } from "../test/browser-host.js";

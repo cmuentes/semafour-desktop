@@ -29,7 +29,7 @@ export function packagedExecutable(): string {
 		case "darwin":
 			return path.join(
 				packageDirectory,
-				`${identity.productName}.app/Contents/MacOS/${identity.productName}`,
+				`${identity.productName}.app/Contents/MacOS/${identity.executableName}`,
 			);
 		case "win32":
 			return path.join(packageDirectory, `${identity.executableName}.exe`);

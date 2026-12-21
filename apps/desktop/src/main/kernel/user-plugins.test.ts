@@ -19,7 +19,7 @@ import { strToU8, zipSync, type Zippable } from "fflate";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { KvStore } from "@kilo-desktop/kernel";
+import type { KvStore } from "@semafour/kernel";
 
 import {
 	approvalPrompt,
@@ -77,7 +77,7 @@ function manifest(id: string, overrides: Record<string, unknown> = {}) {
 		id,
 		displayName: `Plugin ${id}`,
 		version: "0.1.0",
-		engines: { "kilo-desktop": "^1.0" },
+		engines: { semafour: "^1.0" },
 		main: "./main.js",
 		...overrides,
 	};
@@ -229,7 +229,7 @@ describe("UserPlugins — scanning", () => {
 		["no engines", manifest("acme.old", { engines: undefined }), /engines/],
 		[
 			"an unsupported engine",
-			manifest("acme.future", { engines: { "kilo-desktop": "^2.0" } }),
+			manifest("acme.future", { engines: { semafour: "^2.0" } }),
 			/\^2\.0.*1\.0\.0/,
 		],
 		["no entry", manifest("acme.empty", { main: undefined }), /neither a main nor a web entry/],

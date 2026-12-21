@@ -3,16 +3,16 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { BUNDLED_PLUGINS } from "@kilo-desktop/bundled-plugins";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import environmentsManifest from "@kilo-desktop/plugin-environments/plugin.json";
-import filesManifest from "@kilo-desktop/plugin-files/plugin.json";
-import gitManifest from "@kilo-desktop/plugin-git/plugin.json";
-import notebookManifest from "@kilo-desktop/plugin-notebook/plugin.json";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import terminalManifest from "@kilo-desktop/plugin-terminal/plugin.json";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+import { BUNDLED_PLUGINS } from "@semafour/bundled-plugins";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import environmentsManifest from "@semafour/plugin-environments/plugin.json";
+import filesManifest from "@semafour/plugin-files/plugin.json";
+import gitManifest from "@semafour/plugin-git/plugin.json";
+import notebookManifest from "@semafour/plugin-notebook/plugin.json";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import terminalManifest from "@semafour/plugin-terminal/plugin.json";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 
 import { bundledPluginRoot, bundledWebPluginIds, mainRegistrations } from "./plugins.js";
 

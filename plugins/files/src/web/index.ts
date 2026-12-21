@@ -1,7 +1,7 @@
-import { definePlugin, KernelCommand, type DomainObjectAccess } from "@kilo-desktop/kernel";
-import { ComposerMention, MarkdownExtension } from "@kilo-desktop/plugin-chat/contracts";
-import { Takeover } from "@kilo-desktop/plugin-shell/contracts";
-import { PaneKind, Panes, WorkSessionsWindow } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { definePlugin, KernelCommand, type DomainObjectAccess } from "@semafour/kernel";
+import { ComposerMention, MarkdownExtension } from "@semafour/plugin-chat/contracts";
+import { Takeover } from "@semafour/plugin-shell/contracts";
+import { PaneKind, Panes, WorkSessionsWindow } from "@semafour/plugin-work-sessions/contracts";
 
 import { Documents, FILES_PANE_KIND, filePanePath, OpenFiles } from "../contracts/index.js";
 import { OpenDocuments } from "./open-documents.js";

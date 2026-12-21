@@ -1,4 +1,4 @@
-import { KERNEL_OWNER, KernelError, type DomainObjectCaller } from "@kilo-desktop/kernel";
+import { KERNEL_OWNER, KernelError, type DomainObjectCaller } from "@semafour/kernel";
 
 import { CORE_PLUGIN_ID } from "../../contracts";
 

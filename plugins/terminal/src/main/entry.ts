@@ -8,8 +8,8 @@ import {
 	type MainHostServices,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Panes, WorkSessions, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { Panes, WorkSessions, Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	DEFAULT_TERMINAL_READ_LINES,

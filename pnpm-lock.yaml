@@ -284,15 +284,15 @@ importers:
       '@interfere/landmines':
         specifier: ^0.4.0
         version: 0.4.0(oxlint@1.98.0)
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:packages/ui
       '@opencode-ai/sdk':
         specifier: workspace:*
         version: link:plugins/chat/opencode-sdk-compat
       '@oxlint/plugins':
         specifier: ^1.98.0
         version: 1.98.0
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:packages/ui
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -350,69 +350,69 @@ importers:
       '@github/keytar':
         specifier: ^7.10.6
         version: 7.10.6
-      '@kilo-desktop/bundled-plugins':
-        specifier: workspace:*
-        version: link:../../packages/bundled-plugins
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
-      '@kilo-desktop/plugin-anaconda':
-        specifier: workspace:*
-        version: link:../../plugins/anaconda
-      '@kilo-desktop/plugin-browser':
-        specifier: workspace:*
-        version: link:../../plugins/browser
-      '@kilo-desktop/plugin-chat':
-        specifier: workspace:*
-        version: link:../../plugins/chat
-      '@kilo-desktop/plugin-config-explorer':
-        specifier: workspace:*
-        version: link:../../plugins/config-explorer
-      '@kilo-desktop/plugin-core':
-        specifier: workspace:*
-        version: link:../../plugins/core
-      '@kilo-desktop/plugin-environments':
-        specifier: workspace:*
-        version: link:../../plugins/environments
-      '@kilo-desktop/plugin-files':
-        specifier: workspace:*
-        version: link:../../plugins/files
-      '@kilo-desktop/plugin-git':
-        specifier: workspace:*
-        version: link:../../plugins/git
-      '@kilo-desktop/plugin-local-inference':
-        specifier: workspace:*
-        version: link:../../plugins/local-inference
-      '@kilo-desktop/plugin-marketplace':
-        specifier: workspace:*
-        version: link:../../plugins/marketplace
-      '@kilo-desktop/plugin-notebook':
-        specifier: workspace:*
-        version: link:../../plugins/notebook
-      '@kilo-desktop/plugin-nvidia':
-        specifier: workspace:*
-        version: link:../../plugins/nvidia
-      '@kilo-desktop/plugin-shell':
-        specifier: workspace:*
-        version: link:../../plugins/shell
-      '@kilo-desktop/plugin-terminal':
-        specifier: workspace:*
-        version: link:../../plugins/terminal
-      '@kilo-desktop/plugin-work-sessions':
-        specifier: workspace:*
-        version: link:../../plugins/work-sessions
-      '@kilo-desktop/plugin-workspace-board':
-        specifier: workspace:*
-        version: link:../../plugins/workspace-board
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@parcel/watcher':
         specifier: ^2.6.0
         version: 2.6.0
       '@runtimed/node':
         specifier: 0.9.0
         version: 0.9.0
+      '@semafour/bundled-plugins':
+        specifier: workspace:*
+        version: link:../../packages/bundled-plugins
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
+      '@semafour/plugin-anaconda':
+        specifier: workspace:*
+        version: link:../../plugins/anaconda
+      '@semafour/plugin-browser':
+        specifier: workspace:*
+        version: link:../../plugins/browser
+      '@semafour/plugin-chat':
+        specifier: workspace:*
+        version: link:../../plugins/chat
+      '@semafour/plugin-config-explorer':
+        specifier: workspace:*
+        version: link:../../plugins/config-explorer
+      '@semafour/plugin-core':
+        specifier: workspace:*
+        version: link:../../plugins/core
+      '@semafour/plugin-environments':
+        specifier: workspace:*
+        version: link:../../plugins/environments
+      '@semafour/plugin-files':
+        specifier: workspace:*
+        version: link:../../plugins/files
+      '@semafour/plugin-git':
+        specifier: workspace:*
+        version: link:../../plugins/git
+      '@semafour/plugin-local-inference':
+        specifier: workspace:*
+        version: link:../../plugins/local-inference
+      '@semafour/plugin-marketplace':
+        specifier: workspace:*
+        version: link:../../plugins/marketplace
+      '@semafour/plugin-notebook':
+        specifier: workspace:*
+        version: link:../../plugins/notebook
+      '@semafour/plugin-nvidia':
+        specifier: workspace:*
+        version: link:../../plugins/nvidia
+      '@semafour/plugin-shell':
+        specifier: workspace:*
+        version: link:../../plugins/shell
+      '@semafour/plugin-terminal':
+        specifier: workspace:*
+        version: link:../../plugins/terminal
+      '@semafour/plugin-work-sessions':
+        specifier: workspace:*
+        version: link:../../plugins/work-sessions
+      '@semafour/plugin-workspace-board':
+        specifier: workspace:*
+        version: link:../../plugins/workspace-board
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@sentry/electron':
         specifier: 'catalog:'
         version: 8.5.0
@@ -486,12 +486,12 @@ importers:
       '@electron/fuses':
         specifier: ^2.0.0
         version: 2.1.3
-      '@kilo-desktop/vite-plugin-externalize-deps':
-        specifier: workspace:*
-        version: link:../../packages/vite-plugin-externalize-deps
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.0
+      '@semafour/vite-plugin-externalize-deps':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-externalize-deps
       '@sentry/vite-plugin':
         specifier: 'catalog:'
         version: 11.16.0
@@ -562,64 +562,64 @@ importers:
       '@fontsource-variable/source-code-pro':
         specifier: ^5.3.2
         version: 5.3.2
-      '@kilo-desktop/bundled-plugins':
+      '@semafour/bundled-plugins':
         specifier: workspace:*
         version: link:../../packages/bundled-plugins
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-anaconda':
+      '@semafour/plugin-anaconda':
         specifier: workspace:*
         version: link:../../plugins/anaconda
-      '@kilo-desktop/plugin-browser':
+      '@semafour/plugin-browser':
         specifier: workspace:*
         version: link:../../plugins/browser
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../../plugins/chat
-      '@kilo-desktop/plugin-config-explorer':
+      '@semafour/plugin-config-explorer':
         specifier: workspace:*
         version: link:../../plugins/config-explorer
-      '@kilo-desktop/plugin-developer':
+      '@semafour/plugin-developer':
         specifier: workspace:*
         version: link:../../plugins/developer
-      '@kilo-desktop/plugin-domain-map':
+      '@semafour/plugin-domain-map':
         specifier: workspace:*
         version: link:../../plugins/domain-map
-      '@kilo-desktop/plugin-environments':
+      '@semafour/plugin-environments':
         specifier: workspace:*
         version: link:../../plugins/environments
-      '@kilo-desktop/plugin-files':
+      '@semafour/plugin-files':
         specifier: workspace:*
         version: link:../../plugins/files
-      '@kilo-desktop/plugin-git':
+      '@semafour/plugin-git':
         specifier: workspace:*
         version: link:../../plugins/git
-      '@kilo-desktop/plugin-local-inference':
+      '@semafour/plugin-local-inference':
         specifier: workspace:*
         version: link:../../plugins/local-inference
-      '@kilo-desktop/plugin-marketplace':
+      '@semafour/plugin-marketplace':
         specifier: workspace:*
         version: link:../../plugins/marketplace
-      '@kilo-desktop/plugin-notebook':
+      '@semafour/plugin-notebook':
         specifier: workspace:*
         version: link:../../plugins/notebook
-      '@kilo-desktop/plugin-pages':
+      '@semafour/plugin-pages':
         specifier: workspace:*
         version: link:../../plugins/pages
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../../plugins/shell
-      '@kilo-desktop/plugin-terminal':
+      '@semafour/plugin-terminal':
         specifier: workspace:*
         version: link:../../plugins/terminal
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../../plugins/work-sessions
-      '@kilo-desktop/plugin-workspace-board':
+      '@semafour/plugin-workspace-board':
         specifier: workspace:*
         version: link:../../plugins/workspace-board
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sentry/electron':
@@ -731,14 +731,14 @@ importers:
 
   examples/hello-plugin:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
       zod:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@types/node':
@@ -774,17 +774,17 @@ importers:
 
   examples/right-panel-plugin:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../../plugins/shell
       lucide-react:
         specifier: 'catalog:'
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
     devDependencies:
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -841,64 +841,64 @@ importers:
 
   packages/bundled-plugins:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../kernel
-      '@kilo-desktop/plugin-anaconda':
+      '@semafour/plugin-anaconda':
         specifier: workspace:*
         version: link:../../plugins/anaconda
-      '@kilo-desktop/plugin-browser':
+      '@semafour/plugin-browser':
         specifier: workspace:*
         version: link:../../plugins/browser
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../../plugins/chat
-      '@kilo-desktop/plugin-config-explorer':
+      '@semafour/plugin-config-explorer':
         specifier: workspace:*
         version: link:../../plugins/config-explorer
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../../plugins/core
-      '@kilo-desktop/plugin-developer':
+      '@semafour/plugin-developer':
         specifier: workspace:*
         version: link:../../plugins/developer
-      '@kilo-desktop/plugin-domain-map':
+      '@semafour/plugin-domain-map':
         specifier: workspace:*
         version: link:../../plugins/domain-map
-      '@kilo-desktop/plugin-environments':
+      '@semafour/plugin-environments':
         specifier: workspace:*
         version: link:../../plugins/environments
-      '@kilo-desktop/plugin-files':
+      '@semafour/plugin-files':
         specifier: workspace:*
         version: link:../../plugins/files
-      '@kilo-desktop/plugin-git':
+      '@semafour/plugin-git':
         specifier: workspace:*
         version: link:../../plugins/git
-      '@kilo-desktop/plugin-local-inference':
+      '@semafour/plugin-local-inference':
         specifier: workspace:*
         version: link:../../plugins/local-inference
-      '@kilo-desktop/plugin-marketplace':
+      '@semafour/plugin-marketplace':
         specifier: workspace:*
         version: link:../../plugins/marketplace
-      '@kilo-desktop/plugin-notebook':
+      '@semafour/plugin-notebook':
         specifier: workspace:*
         version: link:../../plugins/notebook
-      '@kilo-desktop/plugin-nvidia':
+      '@semafour/plugin-nvidia':
         specifier: workspace:*
         version: link:../../plugins/nvidia
-      '@kilo-desktop/plugin-pages':
+      '@semafour/plugin-pages':
         specifier: workspace:*
         version: link:../../plugins/pages
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../../plugins/shell
-      '@kilo-desktop/plugin-terminal':
+      '@semafour/plugin-terminal':
         specifier: workspace:*
         version: link:../../plugins/terminal
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../../plugins/work-sessions
-      '@kilo-desktop/plugin-workspace-board':
+      '@semafour/plugin-workspace-board':
         specifier: workspace:*
         version: link:../../plugins/workspace-board
     devDependencies:
@@ -942,7 +942,7 @@ importers:
 
   packages/kernel:
     devDependencies:
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../ui
       '@tailwindcss/vite':
@@ -1165,13 +1165,13 @@ importers:
       '@github/keytar':
         specifier: ^7.10.6
         version: 7.10.6
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-local-inference':
+      '@semafour/plugin-local-inference':
         specifier: workspace:*
         version: link:../local-inference
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
       atomically:
@@ -1196,16 +1196,16 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../chat
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -1265,19 +1265,19 @@ importers:
 
   plugins/browser:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../chat
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -1293,7 +1293,7 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
       '@tailwindcss/vite':
@@ -1362,21 +1362,6 @@ importers:
       '@assistant-ui/tap':
         specifier: 0.9.25
         version: 0.9.25(@types/react@19.3.4)(react@19.3.1)
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
-      '@kilo-desktop/plugin-core':
-        specifier: workspace:*
-        version: link:../core
-      '@kilo-desktop/plugin-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
-        specifier: workspace:*
-        version: link:../work-sessions
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@kilocode/sdk':
         specifier: 7.10.0
         version: 7.10.0(patch_hash=59d8f79112617078b22b09f079ecda9c7ed8c0d57d63acf5380131dcec03f77d)
@@ -1398,6 +1383,21 @@ importers:
       '@pierre/diffs':
         specifier: 'catalog:'
         version: 1.7.3(@shikijs/themes@4.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
+      '@semafour/plugin-core':
+        specifier: workspace:*
+        version: link:../core
+      '@semafour/plugin-shell':
+        specifier: workspace:*
+        version: link:../shell
+      '@semafour/plugin-work-sessions':
+        specifier: workspace:*
+        version: link:../work-sessions
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: ^5.108.7
         version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
@@ -1435,7 +1435,7 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
-      '@kilo-desktop/pane-layout':
+      '@semafour/pane-layout':
         specifier: workspace:*
         version: link:../../packages/pane-layout
       '@tailwindcss/vite':
@@ -1496,19 +1496,19 @@ importers:
 
   plugins/config-explorer:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-developer':
+      '@semafour/plugin-developer':
         specifier: workspace:*
         version: link:../developer
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
       lucide-react:
@@ -1518,7 +1518,7 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -1575,9 +1575,6 @@ importers:
 
   plugins/core:
     dependencies:
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
       '@kilocode/sdk':
         specifier: 7.10.0
         version: 7.10.0(patch_hash=59d8f79112617078b22b09f079ecda9c7ed8c0d57d63acf5380131dcec03f77d)
@@ -1587,6 +1584,9 @@ importers:
       '@modelcontextprotocol/server':
         specifier: 2.5.0
         version: 2.5.0
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
       atomically:
         specifier: 'catalog:'
         version: 2.1.1
@@ -1630,36 +1630,20 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-    optionalDependencies:
-      '@kilocode/cli-darwin-arm64':
-        specifier: 7.10.0
-        version: 7.10.0
-      '@kilocode/cli-linux-arm64':
-        specifier: 7.10.0
-        version: 7.10.0
-      '@kilocode/cli-linux-x64-baseline':
-        specifier: 7.10.0
-        version: 7.10.0
-      '@kilocode/cli-windows-arm64':
-        specifier: 7.10.0
-        version: 7.10.0
-      '@kilocode/cli-windows-x64-baseline':
-        specifier: 7.10.0
-        version: 7.10.0
 
   plugins/developer:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
       lucide-react:
         specifier: 'catalog:'
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
     devDependencies:
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -1719,13 +1703,13 @@ importers:
 
   plugins/domain-map:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-developer':
+      '@semafour/plugin-developer':
         specifier: workspace:*
         version: link:../developer
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
       lucide-react:
@@ -1735,7 +1719,7 @@ importers:
         specifier: 1.16.0
         version: 1.16.0
     devDependencies:
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -1795,25 +1779,25 @@ importers:
 
   plugins/environments:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-anaconda':
+      '@semafour/plugin-anaconda':
         specifier: workspace:*
         version: link:../anaconda
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../chat
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-local-inference':
+      '@semafour/plugin-local-inference':
         specifier: workspace:*
         version: link:../local-inference
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -1841,7 +1825,7 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
       '@tailwindcss/vite':
@@ -1914,24 +1898,6 @@ importers:
       '@chenglou/pretext':
         specifier: ^1.0.0
         version: 1.0.0
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
-        specifier: workspace:*
-        version: link:../chat
-      '@kilo-desktop/plugin-core':
-        specifier: workspace:*
-        version: link:../core
-      '@kilo-desktop/plugin-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
-        specifier: workspace:*
-        version: link:../work-sessions
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@nteract/sift':
         specifier: 0.8.0
         version: 0.8.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1944,6 +1910,24 @@ importers:
       '@pierre/trees':
         specifier: 'catalog:'
         version: 1.4.0(@pierre/theme@2.1.0)(@shikijs/themes@4.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.0)
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
+      '@semafour/plugin-chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@semafour/plugin-core':
+        specifier: workspace:*
+        version: link:../core
+      '@semafour/plugin-shell':
+        specifier: workspace:*
+        version: link:../shell
+      '@semafour/plugin-work-sessions':
+        specifier: workspace:*
+        version: link:../work-sessions
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: ^5.108.7
         version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
@@ -2029,33 +2013,33 @@ importers:
 
   plugins/git:
     dependencies:
-      '@kilo-desktop/git-client':
-        specifier: workspace:*
-        version: link:../../packages/git-client
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
-        specifier: workspace:*
-        version: link:../chat
-      '@kilo-desktop/plugin-core':
-        specifier: workspace:*
-        version: link:../core
-      '@kilo-desktop/plugin-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
-        specifier: workspace:*
-        version: link:../work-sessions
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@pierre/diffs':
         specifier: 'catalog:'
         version: 1.7.3(@shikijs/themes@4.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@pierre/trees':
         specifier: 'catalog:'
         version: 1.4.0(@pierre/theme@2.1.0)(@shikijs/themes@4.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.0)
+      '@semafour/git-client':
+        specifier: workspace:*
+        version: link:../../packages/git-client
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
+      '@semafour/plugin-chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@semafour/plugin-core':
+        specifier: workspace:*
+        version: link:../core
+      '@semafour/plugin-shell':
+        specifier: workspace:*
+        version: link:../shell
+      '@semafour/plugin-work-sessions':
+        specifier: workspace:*
+        version: link:../work-sessions
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: ^5.108.7
         version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
@@ -2141,24 +2125,24 @@ importers:
 
   plugins/local-inference:
     dependencies:
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
-        specifier: workspace:*
-        version: link:../chat
-      '@kilo-desktop/plugin-core':
-        specifier: workspace:*
-        version: link:../core
-      '@kilo-desktop/plugin-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@lobehub/icons':
         specifier: ^6.21.0
         version: 6.21.0(lucide-react@1.94.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
+      '@semafour/plugin-chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@semafour/plugin-core':
+        specifier: workspace:*
+        version: link:../core
+      '@semafour/plugin-shell':
+        specifier: workspace:*
+        version: link:../shell
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: ^5.108.7
         version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
@@ -2181,7 +2165,7 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
       '@tailwindcss/vite':
@@ -2232,22 +2216,22 @@ importers:
 
   plugins/marketplace:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../chat
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -2323,22 +2307,22 @@ importers:
 
   plugins/notebook:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../chat
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       koffi:
@@ -2420,10 +2404,10 @@ importers:
 
   plugins/nvidia:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-local-inference':
+      '@semafour/plugin-local-inference':
         specifier: workspace:*
         version: link:../local-inference
       zod:
@@ -2448,26 +2432,26 @@ importers:
 
   plugins/pages:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-chat':
+      '@semafour/plugin-chat':
         specifier: workspace:*
         version: link:../chat
       lucide-react:
         specifier: 'catalog:'
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
     devDependencies:
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -2530,13 +2514,13 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -2564,12 +2548,12 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/e2e':
-        specifier: workspace:*
-        version: link:../../e2e
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.0
+      '@semafour/e2e':
+        specifier: workspace:*
+        version: link:../../e2e
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -2618,19 +2602,19 @@ importers:
 
   plugins/terminal:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       atomically:
@@ -2706,24 +2690,24 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@kilo-desktop/kernel':
-        specifier: workspace:*
-        version: link:../../packages/kernel
-      '@kilo-desktop/pane-layout':
-        specifier: workspace:*
-        version: link:../../packages/pane-layout
-      '@kilo-desktop/plugin-core':
-        specifier: workspace:*
-        version: link:../core
-      '@kilo-desktop/plugin-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@kilo-desktop/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@parcel/watcher':
         specifier: ^2.6.0
         version: 2.6.0
+      '@semafour/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
+      '@semafour/pane-layout':
+        specifier: workspace:*
+        version: link:../../packages/pane-layout
+      '@semafour/plugin-core':
+        specifier: workspace:*
+        version: link:../core
+      '@semafour/plugin-shell':
+        specifier: workspace:*
+        version: link:../shell
+      '@semafour/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@tanstack/react-virtual':
         specifier: ^3.15.3
         version: 3.15.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2815,13 +2799,13 @@ importers:
 
   plugins/workspace-board:
     dependencies:
-      '@kilo-desktop/kernel':
+      '@semafour/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@kilo-desktop/plugin-shell':
+      '@semafour/plugin-shell':
         specifier: workspace:*
         version: link:../shell
-      '@kilo-desktop/plugin-work-sessions':
+      '@semafour/plugin-work-sessions':
         specifier: workspace:*
         version: link:../work-sessions
       lucide-react:
@@ -2831,10 +2815,10 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@kilo-desktop/plugin-core':
+      '@semafour/plugin-core':
         specifier: workspace:*
         version: link:../core
-      '@kilo-desktop/ui':
+      '@semafour/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -3737,31 +3721,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@kilocode/cli-darwin-arm64@7.10.0':
-    resolution: {integrity: sha512-SlhCGXtr2++cPkvQwp7IgRLyxdSMhVnm+lXeLRiwggP4qbRx3sn2kJYaAc9SV0C1VzuIKwI1xq623o4f4becig==}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@kilocode/cli-linux-arm64@7.10.0':
-    resolution: {integrity: sha512-M1EN7eSDDrTukLiy80JoaMZdFX/IX0c7NhRV+NHvAMu2MxMrWiPJJdygbQURdsXYZZv5Mw4z3WMmpFv5+VvaFw==}
-    cpu: [arm64]
-    os: [linux]
-
-  '@kilocode/cli-linux-x64-baseline@7.10.0':
-    resolution: {integrity: sha512-3Gvvc5YZpYintYpyRkITFvXRGyuchDxiA4u2cVRizHjbUtIw4ugD0U4LhqfRouMRA9wm5ib1URd8DCR2PIAy3g==}
-    cpu: [x64]
-    os: [linux]
-
-  '@kilocode/cli-windows-arm64@7.10.0':
-    resolution: {integrity: sha512-XY3Ql5ZjxmCFdXD5bM+KXH09MmmSp4uD21DDREcHHHm2Ryp4XWmwZe52yjleguFTzDXu5hLjMZN3FdDVj15IsA==}
-    cpu: [arm64]
-    os: [win32]
-
-  '@kilocode/cli-windows-x64-baseline@7.10.0':
-    resolution: {integrity: sha512-3z2NA0vfPkFrSu4pd3APp+Y7ur44LQeexkIWzo00kBAIhmbCdavv745FR7tYqFdi0r+ripyNU1PagSbrTEHGmg==}
-    cpu: [x64]
-    os: [win32]
 
   '@kilocode/sdk@7.10.0':
     resolution: {integrity: sha512-7+jb73LKBArjOQ/BvGmfeH1Tt//XZ/t0mHfgvaQ712hmsaDqVu3F5pf6xsFZQ8ahH8gpSLBQzrQkA7pDJpAd/w==}
@@ -11443,21 +11402,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  '@kilocode/cli-darwin-arm64@7.10.0':
-    optional: true
-
-  '@kilocode/cli-linux-arm64@7.10.0':
-    optional: true
-
-  '@kilocode/cli-linux-x64-baseline@7.10.0':
-    optional: true
-
-  '@kilocode/cli-windows-arm64@7.10.0':
-    optional: true
-
-  '@kilocode/cli-windows-x64-baseline@7.10.0':
-    optional: true
 
   '@kilocode/sdk@7.10.0(patch_hash=59d8f79112617078b22b09f079ecda9c7ed8c0d57d63acf5380131dcec03f77d)':
     dependencies:

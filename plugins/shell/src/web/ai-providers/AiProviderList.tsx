@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { CircleAlertIcon, PlusIcon, RefreshCwIcon, Trash2Icon } from "lucide-react";
 
-import type { AiProvider, CustomAiProvider } from "@kilo-desktop/plugin-core/contracts";
-import { Alert, AlertAction, AlertTitle } from "@kilo-desktop/ui/components/alert";
+import type { AiProvider, CustomAiProvider } from "@semafour/plugin-core/contracts";
+import { Alert, AlertAction, AlertTitle } from "@semafour/ui/components/alert";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -12,25 +12,22 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ButtonSkeleton } from "@kilo-desktop/ui/components/button-skeleton";
-import { Collapsible, CollapsibleContent } from "@kilo-desktop/ui/components/collapsible";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { ProviderIcon } from "@kilo-desktop/ui/components/provider-icon";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/alert-dialog";
+import { Button } from "@semafour/ui/components/button";
+import { ButtonSkeleton } from "@semafour/ui/components/button-skeleton";
+import { Collapsible, CollapsibleContent } from "@semafour/ui/components/collapsible";
+import { FieldError } from "@semafour/ui/components/field";
+import { ProviderIcon } from "@semafour/ui/components/provider-icon";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { Spinner } from "@semafour/ui/components/spinner";
 import {
 	SUMMARY_CARD_DETAIL,
 	SUMMARY_CARD_SURFACE,
 	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
-import {
-	SettingsPageHeader,
-	SettingsTarget,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/summary-card";
+import { SettingsPageHeader, SettingsTarget } from "@semafour/ui/components/settings-page-header";
+import { cn } from "@semafour/ui/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import { AddProviderDialog } from "./AddProviderDialog";
 import {
@@ -97,7 +94,7 @@ export function AiProviderList({ hiddenAiProviderIds, featured }: AiProviderList
 			<ListShell state="unavailable">
 				<SettingsTarget setting="kilo.shell/add-ai-provider">
 					<p className="text-muted-foreground text-sm" data-qa-id="kilo-providers-unavailable">
-						Provider management is available in Kilo Desktop.
+						Provider management is available in Semafour.
 					</p>
 				</SettingsTarget>
 			</ListShell>

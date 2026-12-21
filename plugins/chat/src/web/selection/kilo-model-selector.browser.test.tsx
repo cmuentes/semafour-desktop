@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { AccountState } from "@kilo-desktop/plugin-core/contracts";
-import type { GatewayModelDetails } from "@kilo-desktop/plugin-core/contracts";
+import type { AccountState } from "@semafour/plugin-core/contracts";
+import type { GatewayModelDetails } from "@semafour/plugin-core/contracts";
 
 import { renderInKernel, SIGNED_IN, SIGNED_OUT } from "../../test/kernel-harness";
 import { ComposerActionView } from "../composer/composer-actions";
@@ -126,7 +126,7 @@ async function renderSelector({
 
 function localSource(overrides: Partial<ActiveModelSource>): ActiveModelSource {
 	return {
-		providerId: "kilo-desktop-model-server",
+		providerId: "semafour-model-server",
 		title: "Local Model Server",
 		settingsSection: "local-model-server",
 		status: null,
@@ -214,13 +214,9 @@ describe("KiloModelSelector", () => {
 			.toHaveAttribute("aria-label", "Loading models");
 	});
 
-	it("offers sign-in from the Kilo Gateway list when signed out", async () => {
-		const login = vi.fn();
-		const navigate = vi.fn();
+	it("does not offer Kilo sign-in from the model list", async () => {
 		const screen = await renderSelector({
 			auth: signedOutAuth,
-			login,
-			navigate,
 			selection: {
 				model: { providerID: "kilo", modelID: "auto-frontier" },
 				name: "Auto Frontier",
@@ -228,18 +224,11 @@ describe("KiloModelSelector", () => {
 				isCatalogPending: false,
 			},
 		});
-		const trigger = screen.getByTestId("kilo-model-selector-trigger");
 
-		await expect.element(trigger).toHaveAttribute("aria-label", "Select model");
-		await expect.element(screen.getByTestId("kilo-model-selector-warning")).not.toBeInTheDocument();
-
-		await trigger.click();
-		await expect.element(screen.getByTestId("kilo-model-selector-signin")).toBeVisible();
-		await expect.element(screen.getByText("Connect to Kilo")).toBeVisible();
-
-		await screen.getByTestId("kilo-model-selector-signin").click();
-		expect(login).toHaveBeenCalledOnce();
-		expect(navigate).toHaveBeenCalledWith("/settings/kilo.shell/account", undefined);
+		await screen.getByTestId("kilo-model-selector-trigger").click();
+		await expect.element(screen.getByTestId("kilo-model-selector-content")).toBeVisible();
+		await expect.element(screen.getByTestId("kilo-model-selector-signin")).not.toBeInTheDocument();
+		await expect.element(screen.getByText("Connect to Kilo")).not.toBeInTheDocument();
 	});
 
 	it("hides the sign-in row unless the Kilo Gateway rail is selected", async () => {
@@ -281,7 +270,7 @@ describe("KiloModelSelector", () => {
 		await expect.element(screen.getByTestId("kilo-model-selector-signin")).not.toBeInTheDocument();
 
 		await screen.getByTestId("kilo-model-selector-rail-kilo").click();
-		await expect.element(screen.getByTestId("kilo-model-selector-signin")).toBeVisible();
+		await expect.element(screen.getByTestId("kilo-model-selector-signin")).not.toBeInTheDocument();
 	});
 
 	it("disables the trigger when the catalog has loaded with no models", async () => {
@@ -325,7 +314,7 @@ describe("KiloModelSelector", () => {
 				modelSource: localSource({ status: { status: "idle" }, start: startLocalInference }),
 				catalog: {
 					providers: [
-						{ id: "kilo-desktop-model-server", name: "Local Model Server", connected: true },
+						{ id: "semafour-model-server", name: "Local Model Server", connected: true },
 						{ id: "anthropic", name: "Anthropic", connected: true },
 					],
 					models: [
@@ -343,7 +332,7 @@ describe("KiloModelSelector", () => {
 		});
 
 		await screen.getByTestId("kilo-model-selector-trigger").click();
-		const localProvider = screen.getByTestId("kilo-model-selector-rail-kilo-desktop-model-server");
+		const localProvider = screen.getByTestId("kilo-model-selector-rail-semafour-model-server");
 		await expect.element(localProvider).toBeVisible();
 		await expect.element(localProvider).toBeEnabled();
 		await expect.element(localProvider).toHaveAccessibleName("Local Model Server");
@@ -381,7 +370,7 @@ describe("KiloModelSelector", () => {
 				}),
 				catalog: {
 					providers: [
-						{ id: "kilo-desktop-model-server", name: "Local Model Server", connected: true },
+						{ id: "semafour-model-server", name: "Local Model Server", connected: true },
 						{ id: "anthropic", name: "Anthropic", connected: true },
 					],
 					models: [
@@ -399,7 +388,7 @@ describe("KiloModelSelector", () => {
 		});
 
 		await screen.getByTestId("kilo-model-selector-trigger").click();
-		await screen.getByTestId("kilo-model-selector-rail-kilo-desktop-model-server").click();
+		await screen.getByTestId("kilo-model-selector-rail-semafour-model-server").click();
 		expect(startLocalInference).not.toHaveBeenCalled();
 		await expect.element(screen.getByText("Run AI on your device")).toBeVisible();
 		await expect.element(screen.getByTestId("kilo-local-model-settings")).toBeVisible();
@@ -414,7 +403,7 @@ describe("KiloModelSelector", () => {
 				modelSource: localSource({ status: { status: "ready" }, hasModels: true }),
 				catalog: {
 					providers: [
-						{ id: "kilo-desktop-model-server", name: "Local Model Server", connected: true },
+						{ id: "semafour-model-server", name: "Local Model Server", connected: true },
 						{ id: "anthropic", name: "Anthropic", connected: true },
 					],
 					models: [
@@ -433,7 +422,7 @@ describe("KiloModelSelector", () => {
 		});
 
 		await screen.getByTestId("kilo-model-selector-trigger").click();
-		await screen.getByTestId("kilo-model-selector-rail-kilo-desktop-model-server").click();
+		await screen.getByTestId("kilo-model-selector-rail-semafour-model-server").click();
 		await expect.element(screen.getByTestId("kilo-model-selector-loading")).toBeVisible();
 		await expect.element(screen.getByText("Run AI on your device")).not.toBeInTheDocument();
 	});
@@ -444,18 +433,16 @@ describe("KiloModelSelector", () => {
 		const screen = await renderSelector({
 			navigate,
 			selection: {
-				model: { providerID: "kilo-desktop-model-server", modelID: "qwen-3" },
+				model: { providerID: "semafour-model-server", modelID: "qwen-3" },
 				name: "Qwen 3",
 				modelSource: localSource({ status: { status: "ready" }, start: startLocalInference }),
 				catalog: {
-					providers: [
-						{ id: "kilo-desktop-model-server", name: "Local Model Server", connected: true },
-					],
+					providers: [{ id: "semafour-model-server", name: "Local Model Server", connected: true }],
 					models: [
 						{
-							id: "kilo-desktop-model-server/qwen-3",
+							id: "semafour-model-server/qwen-3",
 							name: "Qwen 3",
-							providerID: "kilo-desktop-model-server",
+							providerID: "semafour-model-server",
 							modelID: "qwen-3",
 						},
 					],
@@ -466,7 +453,7 @@ describe("KiloModelSelector", () => {
 		});
 
 		await screen.getByTestId("kilo-model-selector-trigger").click();
-		await screen.getByTestId("kilo-model-selector-rail-kilo-desktop-model-server").click();
+		await screen.getByTestId("kilo-model-selector-rail-semafour-model-server").click();
 		expect(startLocalInference).not.toHaveBeenCalled();
 		await expect.element(screen.getByTestId("kilo-model-selector-loading")).not.toBeInTheDocument();
 		await expect

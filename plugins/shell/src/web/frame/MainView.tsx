@@ -1,13 +1,13 @@
 import { LayoutPanelLeftIcon } from "lucide-react";
 
-import { RenderContribution, useExclusive } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExclusive } from "@semafour/kernel/web";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
+} from "@semafour/ui/components/empty";
 
 import { Main, type MainImplementation } from "../../contracts";
 

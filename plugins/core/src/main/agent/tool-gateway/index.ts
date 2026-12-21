@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { flagKey, mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { flagKey, mainHost, type PluginSdk } from "@semafour/kernel";
 
 import {
 	EXTERNAL_AI_APPS_FLAG,

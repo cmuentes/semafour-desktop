@@ -24,7 +24,7 @@ const update = (version: string) => ({
 	name: version,
 	notes: "",
 	pub_date: "2026-12-18T18:00:00.000Z",
-	url: `https://stable.example.com/kilo-desktop/latest/darwin/arm64/Kilo-darwin-arm64-${version}.zip`,
+	url: `https://stable.example.com/semafour/latest/darwin/arm64/Kilo-darwin-arm64-${version}.zip`,
 });
 
 describe("MacUpdateFeed", () => {

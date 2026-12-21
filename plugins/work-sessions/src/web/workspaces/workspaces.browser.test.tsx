@@ -8,9 +8,9 @@ import {
 	KernelError,
 	type DomainObjectProvider,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
-import { KiloWorkStyle } from "@kilo-desktop/plugin-core/contracts";
-import { renderShell, type GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
+} from "@semafour/kernel";
+import { KiloWorkStyle } from "@semafour/plugin-core/contracts";
+import { renderShell, type GuestPlugin } from "@semafour/plugin-shell/testing";
 
 import manifest from "../../../plugin.json";
 import {

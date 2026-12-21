@@ -3,7 +3,7 @@ import {
 	KernelError,
 	type DomainObjectAccess,
 	type KernelLogger,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import type { CondaBackend } from "./CondaBackend";
 

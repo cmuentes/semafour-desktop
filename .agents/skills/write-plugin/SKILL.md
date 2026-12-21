@@ -1,7 +1,7 @@
 ---
 name: write-plugin
 description: >-
-  Build or extend a kernel plugin in Kilo Desktop: manifest (plugin.json),
+  Build or extend a kernel plugin in Semafour: manifest (plugin.json),
   contracts, main/web entries, extension points, domain objects, commands,
   panes, agent tools, and their tests. Use when creating a new plugin, adding
   a contribution or extension point to a plugin, or when the user says "new
@@ -32,7 +32,7 @@ Start from [examples/hello-plugin](../../../examples/hello-plugin). Read
    and [Designing a feature](../../../docs/plugin-architecture.md#designing-a-feature).
 
 2. **Scaffold** (new plugin): copy `examples/hello-plugin` to
-   `plugins/<dir>`; rename the package (`@kilo-desktop/plugin-<dir>`), the
+   `plugins/<dir>`; rename the package (`@semafour/plugin-<dir>`), the
    manifest id (`kilo.<name>` for bundled plugins) and every qualified id.
 3. **Contracts first.** Define domain objects (`defineDomainObject`) and any
    points you own (`defineExtensionPoint`) in `src/contracts`, export a
@@ -72,15 +72,15 @@ Start from [examples/hello-plugin](../../../examples/hello-plugin). Read
 
 ## Rules
 
-- Import another plugin only through `@kilo-desktop/plugin-<x>/contracts`
+- Import another plugin only through `@semafour/plugin-<x>/contracts`
   (and `/plugin.json`; `/testing` in tests). Never import `apps/*` or
   Electron.
 - Use local names in manifests; contributions reference fully qualified
   point ids (`kilo.shell/settings-section`).
 - Each plugin owns its storage (`mainHost(sdk).storage`); never share it.
-- UI from `@kilo-desktop/ui`; stable `data-qa-id` on interactive elements.
+- UI from `@semafour/ui`; stable `data-qa-id` on interactive elements.
 - Declare every import in `package.json`; `react`, `react-dom` and
-  `@kilo-desktop/ui` as peers.
+  `@semafour/ui` as peers.
 - Ship your own built-ins through your own points.
 
 ## Verify
@@ -89,5 +89,5 @@ Start from [examples/hello-plugin](../../../examples/hello-plugin). Read
 pnpm check && pnpm lint && pnpm format:check
 pnpm --filter <package> coverage          # 80% gate
 pnpm check:plugin-isolation --build <dir>  # when imports or package.json change
-pnpm --filter @kilo-desktop/e2e check      # e2e types
+pnpm --filter @semafour/e2e check      # e2e types
 ```

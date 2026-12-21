@@ -1,4 +1,4 @@
-import type { SavedRevealResult } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { SavedRevealResult } from "@semafour/plugin-work-sessions/contracts";
 
 /** Where to scroll a chat's transcript: a passage in a reply, or its latest message. */
 export type RevealTarget = { readonly messageId: string; readonly anchor: string } | "latest";

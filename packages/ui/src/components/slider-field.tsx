@@ -1,9 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Label } from "@kilo-desktop/ui/components/label";
-import { Slider } from "@kilo-desktop/ui/components/slider";
+import { cn } from "@semafour/ui/lib/utils";
+import { Input } from "@semafour/ui/components/input";
+import { Label } from "@semafour/ui/components/label";
+import { Slider } from "@semafour/ui/components/slider";
 
 type SliderFieldProps = Omit<ComponentProps<typeof Slider>, "value" | "defaultValue"> & {
 	/** A single-thumb value; stock Slider takes arrays, so it is wrapped here. */

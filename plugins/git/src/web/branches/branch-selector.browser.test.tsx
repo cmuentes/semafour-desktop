@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
-import type { WorkSessionIsolation } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelError } from "@semafour/kernel";
+import type { WorkSessionIsolation } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	bootGitHost,

@@ -4,8 +4,8 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { Toaster } from "@kilo-desktop/ui/components/sonner";
+import { definePlugin } from "@semafour/kernel";
+import { Toaster } from "@semafour/ui/components/sonner";
 
 import {
 	HtmlPages,

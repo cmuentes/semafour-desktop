@@ -1,8 +1,8 @@
 import { ChevronRightIcon } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 export interface Choice {
 	readonly label: string;

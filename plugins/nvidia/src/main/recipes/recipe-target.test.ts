@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { LocalInferenceHardwareProfile } from "@kilo-desktop/plugin-local-inference/contracts";
+import type { LocalInferenceHardwareProfile } from "@semafour/plugin-local-inference/contracts";
 
 import catalogJson from "../../test/fixtures/catalog.json";
 import { parseRecipeCatalog } from "./recipe-catalog";

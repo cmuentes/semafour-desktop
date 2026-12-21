@@ -1,4 +1,4 @@
-import { useContextKey, useDomainObject, useExtensions } from "@kilo-desktop/kernel/web";
+import { useContextKey, useDomainObject, useExtensions } from "@semafour/kernel/web";
 
 import { CHAT_LAYOUTS_FLAG_KEY, LayoutPresets, PaneArrangement, Panes } from "../../contracts";
 import { applyLayoutTemplate, templateArrangementsOf } from "../layouts/layout-template";

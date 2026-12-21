@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
-import type { PluginAssets } from "@kilo-desktop/kernel";
+import type { PluginAssets } from "@semafour/kernel";
 
 import type { LegalResources } from "./legal";
 

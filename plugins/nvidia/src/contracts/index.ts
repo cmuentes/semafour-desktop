@@ -1,4 +1,4 @@
-import type { PluginDefinitions } from "@kilo-desktop/kernel";
+import type { PluginDefinitions } from "@semafour/kernel";
 
 /**
  * kilo.nvidia's public surface. It owns no domain objects or extension

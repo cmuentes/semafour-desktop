@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { KernelError, type KernelPort } from "@kilo-desktop/kernel";
+import { KernelError, type KernelPort } from "@semafour/kernel";
 
 import { TERMINAL_PROTOCOL_VERSION } from "../contracts/session";
 import { createTerminalPortHandler } from "./port";

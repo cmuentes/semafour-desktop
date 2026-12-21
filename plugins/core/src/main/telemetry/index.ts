@@ -4,7 +4,7 @@ import {
 	KernelTelemetrySink,
 	type PluginSdk,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import type { TelemetryEntry, TelemetryProvider } from "./types";
 import { calculatePeriodId } from "./utils";

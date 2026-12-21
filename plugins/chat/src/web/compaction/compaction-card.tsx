@@ -2,16 +2,16 @@ import { useAuiState } from "@assistant-ui/react";
 import { ChevronRightIcon, FoldVerticalIcon, TriangleAlertIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { MarkdownContent } from "@kilo-desktop/ui/components/markdown-content";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useIsInTurnWorkFold } from "../tools/turn-work-fold-context";
 

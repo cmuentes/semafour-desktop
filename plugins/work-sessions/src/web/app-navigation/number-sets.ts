@@ -6,8 +6,8 @@ import {
 	type KeybindingCommand,
 	type KeyboardPlatform,
 	type KeyChord,
-} from "@kilo-desktop/kernel";
-import type { ShortcutsListRow } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/kernel";
+import type { ShortcutsListRow } from "@semafour/plugin-shell/contracts";
 
 import { WORK_SESSIONS_PLUGIN_ID } from "../../contracts";
 import { NUMBERED_SLOTS } from "../shared/numbered";

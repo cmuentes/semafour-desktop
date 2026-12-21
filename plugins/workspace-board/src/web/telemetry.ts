@@ -1,4 +1,4 @@
-import { KernelTelemetry, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelTelemetry, type PluginSdk } from "@semafour/kernel";
 
 import type { BOARD_TELEMETRY_EVENTS } from "../contracts";
 

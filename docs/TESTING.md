@@ -128,11 +128,11 @@ pnpm test:e2e:smoke
 pnpm test:e2e
 
 # Package once for Playwright, then reuse
-pnpm --filter @kilo-desktop/desktop run package:e2e
+pnpm --filter @semafour/desktop run package:e2e
 SKIP_BUILD=true pnpm test:e2e:smoke
 
 # Headed e2e for debugging
-pnpm --filter @kilo-desktop/e2e run test:e2e:headed
+pnpm --filter @semafour/e2e run test:e2e:headed
 ```
 
 `package:e2e` sets `ELECTRON_ENABLE_INSPECT=true` so the Electron fuse
@@ -146,8 +146,8 @@ Package-scoped:
 ```bash
 pnpm test:web
 pnpm test:desktop
-pnpm --filter @kilo-desktop/kernel test
-pnpm --filter @kilo-desktop/plugin-<dir> test
+pnpm --filter @semafour/kernel test
+pnpm --filter @semafour/plugin-<dir> test
 ```
 
 ## Layout
@@ -169,7 +169,7 @@ plugins/<dir>/e2e/specs/                   # optional plugin-local e2e (none tod
 
 ## Debugging a failing e2e
 
-1. Re-run headed: `pnpm --filter @kilo-desktop/e2e run test:e2e:headed -- --grep "test title"`.
+1. Re-run headed: `pnpm --filter @semafour/e2e run test:e2e:headed -- --grep "test title"`.
 2. On a failed or timed-out attempt the fixture attaches **screenshot**, **page HTML**, **console logs** (renderer), **main-process.log** (Electron main stdout/stderr for that test, including sidecar lifecycle), **kilo-cli.log** (the profile's Kilo CLI log), and **electron-trace** (a Playwright trace of the app window with DOM snapshots and a screencast). Playwright's own `trace` option only records its browser fixtures, so its trace for Electron specs holds test steps only.
 3. When the worker app itself fails to start (for example the Kilo server never reports a listening URL), there is no test to attach files to yet: the error message carries the tail of the main-process output and Kilo CLI log instead, so it appears directly in the CI log.
 4. Open `playwright-report/index.html` (`npx playwright show-report`). CI also uploads JUnit XML and a Playwright blob report for machine-readable diagnostics.
@@ -180,7 +180,7 @@ plugins/<dir>/e2e/specs/                   # optional plugin-local e2e (none tod
 Every new plugin must ship:
 
 1. A unit test for its main-process logic
-2. A component browser test in a booted test kernel (`@kilo-desktop/kernel/testing`)
+2. A component browser test in a booted test kernel (`@semafour/kernel/testing`)
 3. Stable `data-qa-id` attributes on interactive elements
 4. At least one `@smoke` e2e spec with a page object
 

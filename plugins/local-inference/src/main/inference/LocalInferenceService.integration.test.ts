@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { KvStore } from "@kilo-desktop/kernel";
+import type { KvStore } from "@semafour/kernel";
 
 import type { LocalModel } from "../../contracts";
 import { LocalInferenceService } from "./LocalInferenceService";
@@ -261,7 +261,7 @@ describe("LocalInferenceService", () => {
 		expect(ensureProxy).toHaveBeenCalledWith("http://127.0.0.1:43123", undefined, "127.0.0.1");
 		expect(set).toHaveBeenLastCalledWith(
 			"local-inference",
-			"kilo-desktop-model-server",
+			"semafour-model-server",
 			expect.objectContaining({
 				name: "Local",
 				options: expect.objectContaining({ baseURL: "http://127.0.0.1:44123/v1" }),
@@ -272,7 +272,7 @@ describe("LocalInferenceService", () => {
 
 		await expect(service.remove(model.id, "registry-only")).resolves.toBe(true);
 		await service.reconcile();
-		expect(remove).toHaveBeenLastCalledWith("local-inference", "kilo-desktop-model-server");
+		expect(remove).toHaveBeenLastCalledWith("local-inference", "semafour-model-server");
 	});
 
 	it("persists model settings and reconciles them into the router preset", async () => {
@@ -655,7 +655,7 @@ describe("LocalInferenceService", () => {
 		expect(ensureListening).toHaveBeenCalled();
 		expect(set).toHaveBeenCalledWith(
 			"local-inference",
-			"kilo-desktop-model-server",
+			"semafour-model-server",
 			expect.objectContaining({
 				options: expect.objectContaining({ baseURL: "http://127.0.0.1:44123/v1" }),
 			}),
@@ -765,14 +765,14 @@ describe("LocalInferenceService", () => {
 		expect(service.status).toEqual({ status: "disconnected" });
 		expect(close).toHaveBeenCalled();
 		expect(router.ensureRunning).toHaveBeenCalledWith([]);
-		expect(remove).toHaveBeenCalledWith("local-inference", "kilo-desktop-model-server");
+		expect(remove).toHaveBeenCalledWith("local-inference", "semafour-model-server");
 		expect(set).not.toHaveBeenCalled();
 
 		await service.connect();
 		expect(service.status).not.toEqual({ status: "disconnected" });
 		expect(set).toHaveBeenCalledWith(
 			"local-inference",
-			"kilo-desktop-model-server",
+			"semafour-model-server",
 			expect.objectContaining({ name: "Local" }),
 			{ contextWindows: {} },
 		);

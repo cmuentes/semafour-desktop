@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
 
 import {
 	AnacondaAccount,

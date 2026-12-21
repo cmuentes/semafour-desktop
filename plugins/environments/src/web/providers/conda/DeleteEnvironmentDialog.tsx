@@ -7,8 +7,8 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/ui/components/alert-dialog";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { ENVIRONMENTS_TELEMETRY_EVENTS } from "../../../contracts/index";
 import type { CondaEnv } from "../../../contracts/providers/conda";

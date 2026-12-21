@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 /** The longest saved text kept; longer selections are refused. */
 export const SAVED_TEXT_MAX = 10_000;

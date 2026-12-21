@@ -1,17 +1,17 @@
 // Checks the test hosts every kilo.chat area builds on.
 import { describe, expect, it, vi } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats, Models } from "@kilo-desktop/plugin-core/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Chats, Models } from "@semafour/plugin-core/contracts";
 import {
 	PaneKind,
 	WorkSessions,
 	WorkSessionsWindow,
 	type PaneProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
-import { testWebEntry } from "@kilo-desktop/plugin-work-sessions/testing";
+import { testWebEntry } from "@semafour/plugin-work-sessions/testing";
 
 import { paneChatId } from "../contracts";
 import { chatSummary, renderAgentPane, workSession } from "./chat-host";

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-import { KernelCommand } from "@kilo-desktop/kernel";
-import { useKernel, type RendererKernel } from "@kilo-desktop/kernel/web";
+import { KernelCommand } from "@semafour/kernel";
+import { useKernel, type RendererKernel } from "@semafour/kernel/web";
 
 import { Setting, SettingsSection, ShortcutsPanel } from "../../contracts";
 import { claimedCommandKeys } from "../shared/shortcuts/shortcuts-panels";

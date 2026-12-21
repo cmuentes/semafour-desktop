@@ -120,7 +120,8 @@ describe("turnErrorText", () => {
 	});
 
 	it("explains a prompt Kilo had no model for", () => {
-		const noModel = "No model is available. Connect a provider in Settings to send messages.";
+		const noModel =
+			"No model is available. Start the Local Model Server or add a provider in Settings.";
 		expect(
 			turnErrorText({
 				name: "UnknownError",

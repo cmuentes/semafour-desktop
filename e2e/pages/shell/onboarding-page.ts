@@ -3,7 +3,6 @@ import {
 	expectElementToBeEnabled,
 	expectElementToBeHidden,
 	expectElementToBeVisible,
-	expectElementToContainText,
 	getLocatorByTestId,
 } from "@anaconda/playwright-utils";
 
@@ -48,11 +47,11 @@ export class OnboardingPage {
 		});
 	}
 
-	async verifySignedInAsE2eIdentity(): Promise<void> {
-		await expectElementToContainText(this.signedIn(), onboardingData.e2eEmail, {
-			message: `The sign-in step should show the e2e build signed in as ${onboardingData.e2eEmail}`,
-			timeout: onboardingData.signedInTimeoutMs,
+	async verifySignInStepAbsent(): Promise<void> {
+		await expectElementToBeHidden(this.signedIn(), {
+			message: "Onboarding should not ask for a Kilo account",
 		});
+		await expectElementToBeVisible(this.workStyleStep(), "Onboarding should ask for a work style");
 	}
 
 	async continueToNextStep(): Promise<void> {

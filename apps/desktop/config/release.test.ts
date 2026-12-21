@@ -63,10 +63,10 @@ describe("release configuration", () => {
 			arch: "arm64",
 		});
 
-		expect(artifactKey).toBe("kilo-desktop/preview/darwin/arm64/Kilo.zip");
-		expect(feedUrl).toBe("https://cdn.example.com/kilo-desktop/preview/darwin/arm64");
+		expect(artifactKey).toBe("semafour/preview/darwin/arm64/Kilo.zip");
+		expect(feedUrl).toBe("https://cdn.example.com/semafour/preview/darwin/arm64");
 		expect(getReleaseNotesUrl({ publishUrl: "https://cdn.example.com", track: "preview" })).toBe(
-			"https://cdn.example.com/kilo-desktop/preview/release-notes/latest.json",
+			"https://cdn.example.com/semafour/preview/release-notes/latest.json",
 		);
 		expect(
 			getReleaseNotesUrl({
@@ -74,9 +74,9 @@ describe("release configuration", () => {
 				track: "preview",
 				version: "1.2.3-preview.1",
 			}),
-		).toBe("https://cdn.example.com/kilo-desktop/preview/release-notes/1.2.3-preview.1.json");
+		).toBe("https://cdn.example.com/semafour/preview/release-notes/1.2.3-preview.1.json");
 		expect(getTrackManifestUrl({ publishUrl: "https://cdn.example.com/", track: "stable" })).toBe(
-			"https://cdn.example.com/kilo-desktop/latest/latest.json",
+			"https://cdn.example.com/semafour/latest/latest.json",
 		);
 		expect(getTrackManifestUrl({ publishUrl: "", track: "stable" })).toBeUndefined();
 	});
@@ -202,7 +202,7 @@ describe("release configuration", () => {
 				arch: "arm64",
 				fileName: "Kilo.zip",
 			}),
-		).toBe("kilo-desktop/latest/darwin/arm64/Kilo.zip");
+		).toBe("semafour/latest/darwin/arm64/Kilo.zip");
 		expect(
 			getUpdateFeedUrl({
 				publishUrl: "https://cdn.example.com",
@@ -210,7 +210,7 @@ describe("release configuration", () => {
 				platform: "darwin",
 				arch: "arm64",
 			}),
-		).toBe("https://cdn.example.com/kilo-desktop/latest/darwin/arm64");
+		).toBe("https://cdn.example.com/semafour/latest/darwin/arm64");
 	});
 
 	it("does not restamp an already-stamped preview version", () => {

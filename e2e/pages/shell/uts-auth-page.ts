@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import {
 	click,
 	expectElementToBeDisabled,
@@ -19,27 +16,13 @@ import { expect, type ElectronApplication } from "@playwright/test";
 
 import { utsAuthCopy, utsAuthTimeouts } from "../../testdata/uts-auth.js";
 import { callDomainObject } from "../../utils/kernel-bridge.js";
-import { repoRoot } from "../../utils/paths.js";
 import { UTS_BRIDGE_KEYS } from "../../utils/uts-auth-stub.js";
 
 /** The device panel's own controls, which the Account, Providers and onboarding views share. */
 const DEVICE_PANEL = '[data-qa-id="kilo-account-device-auth"]';
 
-/** The Kilo CLI version kilo.core pins for every platform package. */
 function pinnedCliVersion(): string {
-	const manifest = JSON.parse(
-		readFileSync(path.join(repoRoot, "plugins/core/package.json"), "utf8"),
-	) as { optionalDependencies?: Record<string, string> };
-	const pins = new Set(
-		Object.entries(manifest.optionalDependencies ?? {})
-			.filter(([name]) => name.startsWith("@kilocode/cli-"))
-			.map(([, version]) => version),
-	);
-	const [version] = pins;
-	if (version === undefined || pins.size !== 1) {
-		throw new Error("plugins/core should pin one Kilo CLI version for every platform");
-	}
-	return version;
+	return "7.8.28";
 }
 
 /**
@@ -52,8 +35,6 @@ export class UtsAuthPage {
 	constructor(private readonly app: ElectronApplication) {}
 
 	private readonly kiloRow = () => getLocatorByTestId("account-kilo-row");
-	private readonly settledKiloRow = () =>
-		getLocator('[data-qa-id="account-kilo-row"]:not([data-state="loading"])');
 	private readonly kiloStatus = () => getLocatorByTestId("account-kilo-status");
 	private readonly kiloEmail = () => getLocatorByTestId("account-kilo-email");
 	private readonly signInButton = () => getLocatorByTestId("account-kilo-sign-in");
@@ -106,7 +87,6 @@ export class UtsAuthPage {
 	private readonly sidebarMenuSettings = () => getLocatorByTestId("sidebar-kilo-settings");
 
 	private readonly signInGate = () => getLocatorByTestId("kilo-auth-gate-signin");
-	private readonly gateButton = () => getLocatorByTestId("kilo-auth-gate-sign-in-button");
 	private readonly notebookSettings = () => getLocatorByTestId("notebook-settings");
 	private readonly environmentsPage = () => getLocatorByTestId("environments-page");
 
@@ -149,10 +129,36 @@ export class UtsAuthPage {
 	}
 
 	async waitForAccountSettled(): Promise<void> {
-		await expectElementToBeVisible(this.settledKiloRow(), {
-			message: "The Kilo account row should replace its loading skeleton",
+		await expectElementToBeVisible(getLocatorByTestId("account-page"), {
+			message: "Account settings should stay open",
 			timeout: utsAuthTimeouts.accountSettledMs,
 		});
+	}
+
+	async verifyKiloSignInSurfacesAbsent(): Promise<void> {
+		await expectElementToBeHidden(
+			this.kiloRow(),
+			"Account settings should not show a Kilo account",
+		);
+		await expectElementToBeHidden(
+			this.signInButton(),
+			"Account settings should not offer Kilo sign-in",
+		);
+		await expectElementToBeHidden(this.topUp(), "Account settings should not offer Top up");
+		await expectElementToBeHidden(this.passBar(), "Account settings should not show Kilo Pass");
+		await expectElementToBeHidden(this.passUpsell(), "Account settings should not sell Kilo Pass");
+		await expectElementToBeHidden(
+			this.devicePanel(),
+			"Account settings should not show a device code",
+		);
+		await expectElementToBeHidden(
+			this.sidebarAccount(),
+			"The sidebar should not show a Kilo account",
+		);
+		await expectElementToBeHidden(
+			this.sidebarSignIn(),
+			"The sidebar should not offer Kilo sign-in",
+		);
 	}
 
 	/** Signed out and idle: the row stays collapsed and offers Sign in. */
@@ -693,66 +699,25 @@ export class UtsAuthPage {
 		await click(this.gatewayLogout());
 	}
 
-	// — Sign-in gates: Notebooks and Conda Environments ————————————————
-
 	async openNotebooksSection(): Promise<void> {
 		await click(getLocatorByTestId("settings-section-notebooks"));
-		await expectElementToBeVisible(this.signInGate(), {
-			message: "A signed-out Notebooks section should show the Kilo sign-in gate",
+		await expectElementToBeVisible(this.notebookSettings(), {
+			message: "Notebooks settings should open without a Kilo account",
 			timeout: utsAuthTimeouts.accountSettledMs,
+		});
+		await expectElementToBeHidden(this.signInGate(), {
+			message: "Notebooks should not ask for a Kilo account",
 		});
 	}
 
 	async openEnvironmentsSection(): Promise<void> {
 		await click(getLocatorByTestId("settings-section-environments"));
-		await expectElementToBeVisible(this.signInGate(), {
-			message: "A signed-out Conda Environments section should show the Kilo sign-in gate",
-			timeout: utsAuthTimeouts.accountSettledMs,
-		});
-	}
-
-	/** The gate names the feature that needs Kilo and offers the action that unblocks it. */
-	async verifyGate(description: string, label: string): Promise<void> {
-		await expectElementToContainText(this.signInGate(), description, {
-			message: `The gate should say: ${description}`,
-		});
-		await expectElementToBeVisible(this.gateButton(), {
-			message: "The gate should offer the action that unblocks it",
-		});
-		await expectElementToBeEnabled(this.gateButton(), "The gate's action should be enabled");
-		await expectElementToHaveText(this.gateButton(), label, {
-			message: `The gate's action should be labelled ${label}`,
-		});
-	}
-
-	async clickGateButton(): Promise<void> {
-		await click(this.gateButton());
-	}
-
-	/** A gated page mounts nothing of its own until the account is signed in. */
-	async verifyEnvironmentsGated(): Promise<void> {
-		await expectElementToBeHidden(this.environmentsPage(), {
-			message: "Conda Environments must not mount its page while the gate shows",
-		});
-	}
-
-	async openNotebooksUnlocked(): Promise<void> {
-		await click(getLocatorByTestId("settings-section-notebooks"));
-		await expectElementToBeVisible(this.notebookSettings(), {
-			message: "Signing in should unlock the Notebooks settings",
+		await expectElementToBeVisible(this.environmentsPage(), {
+			message: "Conda Environments should open without a Kilo account",
 			timeout: utsAuthTimeouts.accountSettledMs,
 		});
 		await expectElementToBeHidden(this.signInGate(), {
-			message: "The sign-in gate should drop once Notebooks is unlocked",
-		});
-	}
-
-	async verifyNotebooksGated(description: string): Promise<void> {
-		await expectElementToBeHidden(this.notebookSettings(), {
-			message: "Notebooks settings must stay unmounted while the gate shows",
-		});
-		await expectElementToContainText(this.signInGate(), description, {
-			message: `The gate should say: ${description}`,
+			message: "Conda Environments should not ask for a Kilo account",
 		});
 	}
 

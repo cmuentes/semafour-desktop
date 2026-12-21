@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { Kbd, KbdGroup } from "@kilo-desktop/ui/components/kbd";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+import { Kbd, KbdGroup } from "@semafour/ui/components/kbd";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import type { CanvasPaneKind } from "../shared/pane-kinds";
 import { useCommandShortcut } from "../shared/use-command-shortcut";

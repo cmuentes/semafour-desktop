@@ -254,7 +254,7 @@ export function desktopChat(id: string, overrides: Partial<ChatInfo> = {}): Chat
 		title: `Chat ${id}`,
 		parentId: null,
 		directory: "/projects/app",
-		metadata: { "kilo-desktop": { workspaceId: "w1" } },
+		metadata: { semafour: { workspaceId: "w1" } },
 		createdAt: 100,
 		updatedAt: 200,
 		...overrides,

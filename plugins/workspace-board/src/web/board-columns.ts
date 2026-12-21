@@ -1,7 +1,7 @@
 import {
 	UNSCOPED_WORKSPACE_FOCUS,
 	type WorkSession,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { deletedColumnDestination, type BoardState } from "../contracts";
 

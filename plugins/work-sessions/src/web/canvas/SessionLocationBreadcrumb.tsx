@@ -7,8 +7,8 @@ import {
 	BreadcrumbList,
 	BreadcrumbPage,
 	BreadcrumbSeparator,
-} from "@kilo-desktop/ui/components/breadcrumb";
-import { workspaceGlyphColor } from "@kilo-desktop/ui/components/workspace-picker";
+} from "@semafour/ui/components/breadcrumb";
+import { workspaceGlyphColor } from "@semafour/ui/components/workspace-picker";
 
 /** Workspace › title; sessions outside a workspace show only their title. */
 export const SessionLocationBreadcrumb: FC<{

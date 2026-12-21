@@ -5,13 +5,13 @@ hand-rolled fake kernel or sdk. Which tier to use (unit, integration,
 browser, app, e2e) and how to run each is in
 [docs/TESTING.md](../TESTING.md); this page is about the plugin test hosts.
 
-| Helper                                  | Import                                       | Use it for                                                                                |
-| --------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `createPluginHost`                      | `@kilo-desktop/kernel/testing/plugin-host`   | One plugin's contributions and domain objects, without the owner's UI                     |
-| `createTestKernelPair`                  | `@kilo-desktop/kernel/testing`               | A main and a window kernel with any registrations you choose                              |
-| `createTestHost`, `createMemoryStorage` | `@kilo-desktop/kernel/testing`               | Host primitives and in-memory kv for those kernels                                        |
-| `renderShell`, `contributor`            | `@kilo-desktop/plugin-shell/testing`         | The real kilo.shell window around your plugin                                             |
-| `renderWorkSessions`, `paneKindPlugin`  | `@kilo-desktop/plugin-work-sessions/testing` | The shell and kilo.work-sessions' real window (over an in-memory main) around your plugin |
+| Helper                                  | Import                                   | Use it for                                                                                |
+| --------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `createPluginHost`                      | `@semafour/kernel/testing/plugin-host`   | One plugin's contributions and domain objects, without the owner's UI                     |
+| `createTestKernelPair`                  | `@semafour/kernel/testing`               | A main and a window kernel with any registrations you choose                              |
+| `createTestHost`, `createMemoryStorage` | `@semafour/kernel/testing`               | Host primitives and in-memory kv for those kernels                                        |
+| `renderShell`, `contributor`            | `@semafour/plugin-shell/testing`         | The real kilo.shell window around your plugin                                             |
+| `renderWorkSessions`, `paneKindPlugin`  | `@semafour/plugin-work-sessions/testing` | The shell and kilo.work-sessions' real window (over an in-memory main) around your plugin |
 
 A plugin that hosts points may export its own `./testing` fixture (like
 `renderShell`); tests — only tests — may import another plugin's
@@ -23,9 +23,9 @@ Boots just the plugins you name. A point's owner needs only its manifest and
 contract definitions, so you test a contribution on its own:
 
 ```tsx
-import { createPluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS, SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { createPluginHost } from "@semafour/kernel/testing/plugin-host";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS, SettingsSection } from "@semafour/plugin-shell/contracts";
 
 const host = await createPluginHost([
 	{ manifest: shellManifest, definitions: SHELL_DEFINITIONS }, // the point's owner: contracts only

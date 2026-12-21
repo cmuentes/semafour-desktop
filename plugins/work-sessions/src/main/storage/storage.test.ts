@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { createMemoryStorage } from "@kilo-desktop/kernel/testing";
+import { createMemoryStorage } from "@semafour/kernel/testing";
 
 import type { LayoutTemplate } from "../../contracts";
 import { bootWorkSessions, type MemoryStorage } from "../test-boot";

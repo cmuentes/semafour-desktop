@@ -142,8 +142,8 @@ describe("nteract Kilo plugin", () => {
 			attachments: [{ type: "file", mime: "image/png", url: "data:image/png;base64,AAAA" }],
 		});
 		expect(openNotebook).toHaveBeenCalledWith(NOTEBOOK_ID, {
-			description: "Kilo Desktop notebook tools",
-			peerLabel: "Kilo Desktop",
+			description: "Semafour notebook tools",
+			peerLabel: "Semafour",
 		});
 	});
 

@@ -1,6 +1,6 @@
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Theme } from "@kilo-desktop/plugin-shell/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Theme } from "@semafour/plugin-shell/contracts";
 
 export interface FilesTheme {
 	readonly mode: "light" | "dark";

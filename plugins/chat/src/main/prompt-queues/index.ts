@@ -3,8 +3,8 @@ import {
 	type DomainObjectCaller,
 	type DomainObjectHandle,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Chats, type ChatStatus } from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel";
+import { Chats, type ChatStatus } from "@semafour/plugin-core/contracts";
 
 import { CHAT_PLUGIN_ID, PromptQueues, type ChatQueue, type QueuedPrompt } from "../../contracts";
 import { ChatPromptQueue } from "./chat-prompt-queue";

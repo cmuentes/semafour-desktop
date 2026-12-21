@@ -4,14 +4,14 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { definePlugin, KernelError, type PluginRegistration } from "@kilo-desktop/kernel";
+import { definePlugin, KernelError, type PluginRegistration } from "@semafour/kernel";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
 	type TestKernelPair,
-} from "@kilo-desktop/kernel/testing";
-import localInferenceManifest from "@kilo-desktop/plugin-local-inference/plugin.json";
+} from "@semafour/kernel/testing";
+import localInferenceManifest from "@semafour/plugin-local-inference/plugin.json";
 import {
 	LOCAL_INFERENCE_DEFINITIONS,
 	ModelCatalogPoint,
@@ -19,7 +19,7 @@ import {
 	ModelServer,
 	type LocalInferenceHardwareProfile,
 	type LocalModel,
-} from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/plugin-local-inference/contracts";
 
 import manifest from "../../plugin.json";
 import { NVIDIA_DEFINITIONS, NVIDIA_MODEL_CATALOG_SOURCE, NVIDIA_MODELS_FLAG } from "../contracts";

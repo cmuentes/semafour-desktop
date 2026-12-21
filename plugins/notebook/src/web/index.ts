@@ -1,13 +1,13 @@
 import { createElement, type ComponentType } from "react";
 
-import { definePlugin, KernelCommand } from "@kilo-desktop/kernel";
-import { PermissionRenderer } from "@kilo-desktop/plugin-chat/contracts";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin, KernelCommand } from "@semafour/kernel";
+import { PermissionRenderer } from "@semafour/plugin-chat/contracts";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 import {
 	PaneKind,
 	WorkSessionsWindow,
 	type PaneProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 import { NotebookIcon } from "lucide-react";
 
 import { NOTEBOOK_PANE_KIND, notebookFileOf } from "../contracts/index.js";

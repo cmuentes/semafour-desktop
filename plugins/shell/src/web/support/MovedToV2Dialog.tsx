@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { DownloadIcon, InfoIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
 
-import { KernelOs, type UpdaterState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { KiloServer, type ServerStatus } from "@kilo-desktop/plugin-core/contracts";
-import { Alert, AlertDescription } from "@kilo-desktop/ui/components/alert";
-import { Button, buttonVariants } from "@kilo-desktop/ui/components/button";
+import { KernelOs, type UpdaterState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { KiloServer, type ServerStatus } from "@semafour/plugin-core/contracts";
+import { Alert, AlertDescription } from "@semafour/ui/components/alert";
+import { Button, buttonVariants } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
@@ -13,10 +13,10 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/dialog";
+import { ExternalLink } from "@semafour/ui/components/external-link";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { awaitedStableVersion, STABLE_DOWNLOADS_URL } from "../updates/awaitingStable";
 import { InstallUpdateDialog } from "../updates/InstallUpdateDialog";
@@ -32,7 +32,7 @@ const selectStatus = (state: ServerStatus) => state;
 /**
  * Full-window blocking modal shown while the Kilo v1 CLI refuses to run
  * because this computer has moved to Kilo v2 (exit code 78). Blocks the
- * composer and workspace underneath until the user updates Kilo Desktop or
+ * composer and workspace underneath until the user updates Semafour or
  * restores Kilo v1 and retries.
  */
 export function MovedToV2Dialog() {
@@ -140,8 +140,8 @@ export function MovedToV2Dialog() {
 							<DialogTitle>You&apos;ve already started migrating to Kilo V2</DialogTitle>
 						</div>
 						<DialogDescription>
-							This version of Kilo Desktop still runs Kilo V1 and can&apos;t open data migrated to
-							Kilo V2. Update Kilo Desktop to continue with Kilo V2.
+							This version of Semafour still runs Kilo V1 and can&apos;t open data migrated to Kilo
+							V2. Update Semafour to continue with Kilo V2.
 						</DialogDescription>
 					</DialogHeader>
 
@@ -210,7 +210,7 @@ export function MovedToV2Dialog() {
 								onClick={() => void openDownload(downloadUrl)}
 							>
 								<DownloadIcon data-icon="inline-start" aria-hidden="true" />
-								Download Kilo Desktop V2
+								Download Semafour V2
 							</Button>
 						) : manualDownloadFallback ? (
 							<>
@@ -233,7 +233,7 @@ export function MovedToV2Dialog() {
 									data-qa-id="moved-to-v2-update-download"
 								>
 									<DownloadIcon data-icon="inline-start" aria-hidden="true" />
-									Download Kilo Desktop V2
+									Download Semafour V2
 								</ExternalLink>
 							</>
 						) : (

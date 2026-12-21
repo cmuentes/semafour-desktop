@@ -5,7 +5,7 @@ import {
 	type DomainObjectCaller,
 	type DomainObjectContext,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import {
 	AiProviderPoint,

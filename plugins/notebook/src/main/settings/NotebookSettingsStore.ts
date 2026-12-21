@@ -1,4 +1,4 @@
-import type { KvStore, PluginStorage } from "@kilo-desktop/kernel";
+import type { KvStore, PluginStorage } from "@semafour/kernel";
 
 import { DEFAULT_NOTEBOOK_SETTINGS, type NotebookSettings } from "../../contracts";
 

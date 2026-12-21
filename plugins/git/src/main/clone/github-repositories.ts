@@ -1,6 +1,6 @@
 import { execa } from "execa";
 
-import { KernelError, type KvStore } from "@kilo-desktop/kernel";
+import { KernelError, type KvStore } from "@semafour/kernel";
 
 import { githubRepositoryUrl } from "../../contracts/github-remote";
 import type { GithubRepository, GithubRepositoryListing } from "../../contracts/models";

@@ -1,11 +1,11 @@
-import type { HostBrowser, HostBrowserController, HostBrowserState } from "@kilo-desktop/kernel";
+import type { HostBrowser, HostBrowserController, HostBrowserState } from "@semafour/kernel";
 import { app, session, webContents, type Session, type WebContents } from "electron";
 
 import { BROWSER_LOCAL_FILE_SCHEME, isBrowserLocalFileUrl } from "./browser-local-file-url.js";
 import { serveBrowserLocalFile, type LocalFileAuthorizer } from "./browser-local-files.js";
 import { attachContextMenu, type ContextMenuShell } from "./ElectronContextMenu.js";
 
-export const BROWSER_PARTITION = "persist:kilo-desktop-browser";
+export const BROWSER_PARTITION = "persist:semafour-browser";
 
 export type { HostBrowser, HostBrowserController, HostBrowserState };
 

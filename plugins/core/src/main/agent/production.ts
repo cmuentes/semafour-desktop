@@ -1,4 +1,4 @@
-import { mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type PluginSdk } from "@semafour/kernel";
 
 import type { AgentOptions, ServerInput } from "./index";
 import { createKiloChatClient } from "./conversations";

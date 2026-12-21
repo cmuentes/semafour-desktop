@@ -5,8 +5,8 @@ import {
 	type Workspace,
 	type WorkspaceFolderInput,
 } from "../../contracts";
-import { KernelDialogs } from "@kilo-desktop/kernel";
-import { useContextKey, useDomainObject, useKernel } from "@kilo-desktop/kernel/web";
+import { KernelDialogs } from "@semafour/kernel";
+import { useContextKey, useDomainObject, useKernel } from "@semafour/kernel/web";
 
 /** The folder picking a workspace form needs from the host. */
 export interface WorkspaceFormShell {

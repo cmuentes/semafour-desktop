@@ -9,22 +9,22 @@ import type {
 	PluginEntry,
 	PluginRegistration,
 	PluginSdk,
-} from "@kilo-desktop/kernel";
-import type { MainKernel, MainKernelHost } from "@kilo-desktop/kernel/main";
+} from "@semafour/kernel";
+import type { MainKernel, MainKernelHost } from "@semafour/kernel/main";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
 	testManifest,
-} from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel/testing";
 import {
 	KernelProvider,
 	KernelRoot,
 	type RendererKernel,
 	type RendererWindow,
-} from "@kilo-desktop/kernel/web";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel/web";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
 
 import manifest from "../../plugin.json";
 import { expect } from "vitest";

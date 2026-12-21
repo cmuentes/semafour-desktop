@@ -1,6 +1,6 @@
 import { LibraryIcon, SearchXIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Empty,
 	EmptyContent,
@@ -8,9 +8,9 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Skeleton, SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { SUMMARY_CARD_EMPTY, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/empty";
+import { Skeleton, SkeletonText } from "@semafour/ui/components/skeleton";
+import { SUMMARY_CARD_EMPTY, SummaryCard } from "@semafour/ui/components/summary-card";
 
 export function ModelListSkeleton() {
 	return (

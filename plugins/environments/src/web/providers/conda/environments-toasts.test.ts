@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type * as ErrorMessageModule from "./environments-error-message";
 
-vi.mock("@kilo-desktop/ui/components/sonner", () => ({
+vi.mock("@semafour/ui/components/sonner", () => ({
 	toast: {
 		error: vi.fn(),
 		success: vi.fn(),
@@ -17,7 +17,7 @@ vi.mock("./environments-error-message", async (importOriginal) => ({
 	})),
 }));
 
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { friendlyEnvironmentsError } from "./environments-error-message";
 import {

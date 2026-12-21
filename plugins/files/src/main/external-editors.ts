@@ -4,7 +4,7 @@ import path from "node:path";
 import { spawn } from "cross-spawn";
 import which from "which";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { EXTERNAL_EDITORS, type ExternalEditorId } from "../contracts/models";
 

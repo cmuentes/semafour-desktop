@@ -103,7 +103,8 @@ export function messageErrorText(
 	return error === undefined ? undefined : String(error);
 }
 
-const NO_MODEL_ERROR = "No model is available. Connect a provider in Settings to send messages.";
+const NO_MODEL_ERROR =
+	"No model is available. Start the Local Model Server or add a provider in Settings.";
 const NO_MODEL_CAUSES = ["ProviderNoProvidersError", "ProviderNoModelsError"];
 const STACK_FRAME = /\n\s+at\s/;
 

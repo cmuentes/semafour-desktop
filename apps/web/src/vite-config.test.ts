@@ -6,7 +6,7 @@ describe("renderer Vite configuration", () => {
 	it("deduplicates React and the kernel's React context across linked plugins", () => {
 		expect(viteConfig).toMatchObject({
 			resolve: {
-				dedupe: expect.arrayContaining(["react", "react-dom", "@kilo-desktop/kernel"]),
+				dedupe: expect.arrayContaining(["react", "react-dom", "@semafour/kernel"]),
 			},
 		});
 	});

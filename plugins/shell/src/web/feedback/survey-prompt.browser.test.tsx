@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { definePlugin, KernelOs } from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
+import { definePlugin, KernelOs } from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
 
 import { SurveyPrompt } from "../../contracts";
 import { renderShell } from "../../testing";
@@ -59,7 +59,7 @@ describe("survey prompt", () => {
 		await expect
 			.element(
 				page.getByText(
-					"Tell us how Kilo Desktop is working for you. Finish the survey and you're entered to win a $100 gift card.",
+					"Tell us how Semafour is working for you. Finish the survey and you're entered to win a $100 gift card.",
 				),
 			)
 			.toBeVisible();

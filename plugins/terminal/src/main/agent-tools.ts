@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
-import { defineTool, Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
-import type { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectHandle, PluginSdk } from "@semafour/kernel";
+import { defineTool, Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
+import type { Panes } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	DEFAULT_TERMINAL_READ_LINES,

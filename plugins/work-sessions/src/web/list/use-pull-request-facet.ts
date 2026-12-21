@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { useExtensions } from "@kilo-desktop/kernel/web";
+import { useExtensions } from "@semafour/kernel/web";
 
 import { WorkSessionFacet, type WorkSessionPullRequestState } from "../../contracts";
 import type { SessionListPullRequests } from "./session-list-view";

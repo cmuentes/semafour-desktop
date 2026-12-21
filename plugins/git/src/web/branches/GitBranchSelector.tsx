@@ -3,14 +3,14 @@ import { useState, type ReactNode } from "react";
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	WorkSessions,
 	type NewWorkSessionOptionProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/plugin-work-sessions/contracts";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 import { Repository, type GitBranch, type GitBranchesResult } from "../../contracts";
 import {

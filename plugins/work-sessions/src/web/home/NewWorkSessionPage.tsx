@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import type { Contribution } from "@kilo-desktop/kernel";
+import type { Contribution } from "@semafour/kernel";
 import {
 	RenderContribution,
 	useDomainObject,
 	useDomainObjectState,
 	useExtensions,
-} from "@kilo-desktop/kernel/web";
-import { ProgressOverlay } from "@kilo-desktop/ui/components/progress-overlay";
-import { useWorkspacePickerSource } from "@kilo-desktop/ui/components/workspace-picker";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+} from "@semafour/kernel/web";
+import { ProgressOverlay } from "@semafour/ui/components/progress-overlay";
+import { useWorkspacePickerSource } from "@semafour/ui/components/workspace-picker";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import {
 	NewWorkSessionOption,

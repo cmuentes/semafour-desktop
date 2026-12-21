@@ -21,7 +21,7 @@ describe("track release publishing", () => {
 			"v1.2.3-preview-260826-12000",
 		);
 		expect(getTrackReleaseTag("stable", "1.2.3")).toBe("v1.2.3");
-		expect(getTrackReleaseName("stable", "1.2.3")).toBe("Kilo Desktop v1.2.3");
+		expect(getTrackReleaseName("stable", "1.2.3")).toBe("Semafour v1.2.3");
 		expect(getTrackReleaseVersionFromTag("preview", "v1.2.3-preview-260826-12000")).toBe(
 			"1.2.3-preview-260826-12000",
 		);
@@ -220,10 +220,12 @@ describe("track release publishing", () => {
 	});
 
 	it("classifies public downloads and derives latest aliases", () => {
-		const download = classifyReleaseDownload("/tmp/release/mac/out/make/dmg/darwin/arm64/Kilo.dmg");
+		const download = classifyReleaseDownload(
+			"/tmp/release/mac/out/make/dmg/darwin/arm64/Semafour.dmg",
+		);
 		expect(download).toMatchObject({ platform: "macos", arch: "arm64", type: "dmg" });
 		expect(getLatestAliasKey("preview", download!)).toBe(
-			"kilo-desktop/preview/latest/macos/arm64/Kilo.dmg",
+			"semafour/preview/latest/macos/arm64/Semafour.dmg",
 		);
 		expect(
 			getLatestAliasKey("preview", {
@@ -231,61 +233,57 @@ describe("track release publishing", () => {
 				platform: "windows",
 				type: "setup",
 			}),
-		).toBe("kilo-desktop/preview/latest/windows/arm64/Kilo-Setup.exe");
+		).toBe("semafour/preview/latest/windows/arm64/Semafour-Setup.exe");
 		expect(getLatestAliasKey("stable", { ...download!, platform: "linux", type: "deb" })).toBe(
-			"kilo-desktop/latest/latest/linux/arm64/kilo-desktop.deb",
+			"semafour/latest/latest/linux/arm64/semafour.deb",
 		);
 		expect(classifyReleaseDownload("/tmp/RELEASES.json")).toBeNull();
 	});
 
 	it("keeps Windows x64 and ARM64 setup installers on separate latest aliases", () => {
 		const x64 = classifyReleaseDownload(
-			"/tmp/release-artifacts/release-windows/squirrel.windows/x64/Kilo-Setup.exe",
+			"/tmp/release-artifacts/release-windows/squirrel.windows/x64/Semafour-Setup.exe",
 		);
 		const arm64 = classifyReleaseDownload(
-			"/tmp/release-artifacts/release-windows-arm64/squirrel.windows/arm64/Kilo-Setup.exe",
+			"/tmp/release-artifacts/release-windows-arm64/squirrel.windows/arm64/Semafour-Setup.exe",
 		);
 		expect(x64).toMatchObject({ platform: "windows", arch: "x64", type: "setup" });
 		expect(arm64).toMatchObject({ platform: "windows", arch: "arm64", type: "setup" });
 		expect(getLatestAliasKey("stable", x64!)).toBe(
-			"kilo-desktop/latest/latest/windows/x64/Kilo-Setup.exe",
+			"semafour/latest/latest/windows/x64/Semafour-Setup.exe",
 		);
 		expect(getLatestAliasKey("stable", arm64!)).toBe(
-			"kilo-desktop/latest/latest/windows/arm64/Kilo-Setup.exe",
+			"semafour/latest/latest/windows/arm64/Semafour-Setup.exe",
 		);
 	});
 
 	it("keeps x64 and arm64 Linux debs on separate latest aliases", () => {
 		const x64 = classifyReleaseDownload(
-			"/tmp/release-artifacts/release-linux/deb/x64/kilo-desktop_1.2.3_amd64.deb",
+			"/tmp/release-artifacts/release-linux/deb/x64/semafour_1.2.3_amd64.deb",
 		);
 		const arm64 = classifyReleaseDownload(
-			"/tmp/release-artifacts/release-linux-arm64/deb/arm64/kilo-desktop_1.2.3_arm64.deb",
+			"/tmp/release-artifacts/release-linux-arm64/deb/arm64/semafour_1.2.3_arm64.deb",
 		);
 		expect(x64).toMatchObject({ platform: "linux", arch: "x64", type: "deb" });
 		expect(arm64).toMatchObject({ platform: "linux", arch: "arm64", type: "deb" });
-		expect(getLatestAliasKey("stable", x64!)).toBe(
-			"kilo-desktop/latest/latest/linux/x64/kilo-desktop.deb",
-		);
+		expect(getLatestAliasKey("stable", x64!)).toBe("semafour/latest/latest/linux/x64/semafour.deb");
 		expect(getLatestAliasKey("stable", arm64!)).toBe(
-			"kilo-desktop/latest/latest/linux/arm64/kilo-desktop.deb",
+			"semafour/latest/latest/linux/arm64/semafour.deb",
 		);
 	});
 
 	it("publishes x64 and arm64 Linux rpms next to the debs", () => {
 		const x64 = classifyReleaseDownload(
-			"/tmp/release-artifacts/release-linux/rpm/x64/kilo-desktop-1.2.3-1.x86_64.rpm",
+			"/tmp/release-artifacts/release-linux/rpm/x64/semafour-1.2.3-1.x86_64.rpm",
 		);
 		const arm64 = classifyReleaseDownload(
-			"/tmp/release-artifacts/release-linux-arm64/rpm/arm64/kilo-desktop-1.2.3-1.arm64.rpm",
+			"/tmp/release-artifacts/release-linux-arm64/rpm/arm64/semafour-1.2.3-1.arm64.rpm",
 		);
 		expect(x64).toMatchObject({ platform: "linux", arch: "x64", type: "rpm" });
 		expect(arm64).toMatchObject({ platform: "linux", arch: "arm64", type: "rpm" });
-		expect(getLatestAliasKey("stable", x64!)).toBe(
-			"kilo-desktop/latest/latest/linux/x64/kilo-desktop.rpm",
-		);
+		expect(getLatestAliasKey("stable", x64!)).toBe("semafour/latest/latest/linux/x64/semafour.rpm");
 		expect(getLatestAliasKey("preview", arm64!)).toBe(
-			"kilo-desktop/preview/latest/linux/arm64/kilo-desktop.rpm",
+			"semafour/preview/latest/linux/arm64/semafour.rpm",
 		);
 	});
 });

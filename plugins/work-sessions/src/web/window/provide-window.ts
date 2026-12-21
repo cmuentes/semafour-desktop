@@ -4,8 +4,8 @@ import {
 	type DomainObjectProvider,
 	type DomainObjectState,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/kernel";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import {
 	UNSCOPED_WORKSPACE_FOCUS,

@@ -1,5 +1,5 @@
-import type { DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Notifications } from "@kilo-desktop/plugin-shell/contracts";
+import type { DomainObjectHandle } from "@semafour/kernel";
+import type { Notifications } from "@semafour/plugin-shell/contracts";
 
 /** Toasts a failed action; the toast itself failing is dropped. */
 export function toastError(

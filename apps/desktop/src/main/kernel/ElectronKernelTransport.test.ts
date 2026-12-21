@@ -5,7 +5,7 @@ const { isTrustedIpcSender } = vi.hoisted(() => ({ isTrustedIpcSender: vi.fn(() 
 vi.mock("electron", () => ({ ipcMain: {} }));
 vi.mock("../platform/ElectronSecurity.js", () => ({ isTrustedIpcSender }));
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { ElectronKernelTransport, KERNEL_IPC } from "./ElectronKernelTransport.js";
 

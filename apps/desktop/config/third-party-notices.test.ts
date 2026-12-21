@@ -61,7 +61,7 @@ async function fixture(): Promise<{ root: string; options: ThirdPartyNoticesOpti
 	return {
 		root,
 		options: {
-			productName: "Kilo",
+			productName: "Semafour",
 			bundleLicenseFiles: [],
 			packageSearchRoots: [],
 			shippedNodeModules: path.join(root, "shipped/node_modules"),
@@ -228,39 +228,39 @@ describe("renderThirdPartyNotices", () => {
 	it("never lists first-party workspace packages as third-party software", async () => {
 		const { options } = await fixture();
 		await writePackage(options.shippedNodeModules, {
-			name: "@kilo-desktop/plugin-git",
+			name: "@semafour/plugin-git",
 			version: "0.1.0",
 		});
 
 		const notices = await renderThirdPartyNotices({
 			...options,
-			workspacePackageNames: ["@kilo-desktop/plugin-git"],
+			workspacePackageNames: ["@semafour/plugin-git"],
 		});
 
-		expect(notices).not.toContain("@kilo-desktop/plugin-git 0.1.0");
+		expect(notices).not.toContain("@semafour/plugin-git 0.1.0");
 	});
 
 	it("reproduces the notices of every packed workspace package for the code it ported", async () => {
 		const { options } = await fixture();
 		await writePackage(
 			options.shippedNodeModules,
-			{ name: "@kilo-desktop/plugin-git", version: "0.1.0" },
+			{ name: "@semafour/plugin-git", version: "0.1.0" },
 			{ "THIRD_PARTY_NOTICES.md": "# Third-party notices\r\n\r\n## GitHub Desktop\r\n\r\nMIT\r\n" },
 		);
 		await writePackage(options.shippedNodeModules, {
-			name: "@kilo-desktop/kernel",
+			name: "@semafour/kernel",
 			version: "0.1.0",
 		});
 
 		const notices = await renderThirdPartyNotices({
 			...options,
-			workspacePackageNames: ["@kilo-desktop/plugin-git", "@kilo-desktop/kernel"],
+			workspacePackageNames: ["@semafour/plugin-git", "@semafour/kernel"],
 		});
 
-		expect(entryFor(notices, "Ported source code: @kilo-desktop/plugin-git")).toContain(
+		expect(entryFor(notices, "Ported source code: @semafour/plugin-git")).toContain(
 			"# Third-party notices\n\n## GitHub Desktop\n\nMIT",
 		);
-		expect(notices).not.toContain("@kilo-desktop/kernel");
+		expect(notices).not.toContain("@semafour/kernel");
 	});
 
 	it("reproduces a shipped component's own notices after its preamble", async () => {
@@ -343,7 +343,7 @@ describe("writeAppLegalFiles", () => {
 			await writeAppLegalFiles({
 				buildPath,
 				platform,
-				productName: "Kilo",
+				productName: "Semafour",
 				bundleLicenseFiles: [],
 				packageSearchRoots: [],
 				workspacePackageNames: [],

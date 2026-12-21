@@ -4,7 +4,7 @@ import {
 	SIGN_IN_DECLINED_TOOL_ERROR_CODE,
 	SIGN_IN_REQUIRED_TOOL_ERROR_CODE,
 	type ToolSignInPrompt,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import { toolResultText } from "../../contracts";
 

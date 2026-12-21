@@ -16,16 +16,16 @@ import {
 	KernelTelemetrySink,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
+} from "@semafour/kernel";
+import { createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
 import {
 	CHAT_DEFINITIONS,
 	MarkdownExtension,
 	type MarkdownExtensionImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-chat/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	PaneKind,
 	WORK_SESSIONS_DEFINITIONS,
@@ -33,8 +33,8 @@ import {
 	type Pane,
 	type PaneImplementation,
 	type PaneProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/plugin-work-sessions/contracts";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import { BROWSER_DEFINITIONS, BROWSER_PANE_KIND } from "../contracts/index.js";

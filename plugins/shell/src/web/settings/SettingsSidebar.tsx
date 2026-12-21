@@ -8,8 +8,8 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 	SidebarSearch,
-} from "@kilo-desktop/ui/components/sidebar";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/sidebar";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { SETTINGS_CATEGORY, type SettingsSectionImplementation } from "../../contracts";
 import { searchSettings, useSearchableSettings } from "./search";

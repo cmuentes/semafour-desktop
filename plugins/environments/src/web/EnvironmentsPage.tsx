@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 
-import { SettingsPageHeader } from "@kilo-desktop/ui/components/settings-page-header";
+import { SettingsPageHeader } from "@semafour/ui/components/settings-page-header";
 
 import { useCondaStatus } from "./conda";
-import { KiloSignInGate } from "./KiloSignInGate";
 import {
 	EnvironmentsPanel as CondaEnvironmentsPanel,
 	EnvironmentsPanelLoading as CondaEnvironmentsPanelLoading,
@@ -19,7 +18,6 @@ import {
  * 2. **Bridge** — when the flag is on but the bundled bridge is missing, the
  *    page shows an informational placeholder instead of panels whose calls
  *    would fail.
- * 3. **Kilo sign-in** — signed out, the page is replaced by a sign-in prompt.
  *
  * v1 ships a single provider (Conda). Rather than pretending to be a
  * multi-tab strip before there is a second provider, the page renders the
@@ -29,9 +27,6 @@ import {
 export function EnvironmentsPage() {
 	const status = useCondaStatus();
 
-	// The feature flag is checked outside the Kilo gate so a signed-out user
-	// sees "not enabled for your account" without a sign-in prompt they can't
-	// act on (the flag-off state changes nothing with sign-in).
 	if (status === "disabled") {
 		return (
 			<EnvironmentsLayout state="flag-off">
@@ -43,11 +38,7 @@ export function EnvironmentsPage() {
 		);
 	}
 
-	return (
-		<KiloSignInGate featureName="Conda Environments" pendingFallback={<EnvironmentsPageLoading />}>
-			<EnvironmentsPageContent status={status} />
-		</KiloSignInGate>
-	);
+	return <EnvironmentsPageContent status={status} />;
 }
 
 /**

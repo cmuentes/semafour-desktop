@@ -2,7 +2,7 @@
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 // local: shared delay/handoff defaults, theme popover surface, and instant content-swap transitions
 const TOOLTIP_DELAY_MS = 200;

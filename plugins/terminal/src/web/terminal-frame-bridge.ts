@@ -1,4 +1,4 @@
-import type { TerminalPalette } from "@kilo-desktop/ui/themes/appearance-types";
+import type { TerminalPalette } from "@semafour/ui/themes/appearance-types";
 
 import {
 	TERMINAL_HOST,
@@ -7,7 +7,7 @@ import {
 	type TerminalTheme,
 } from "../contracts/frame.js";
 
-const DESKTOP_PROTOCOLS = new Set(["kilo-desktop:", "kilo-desktop-dev:"]);
+const DESKTOP_PROTOCOLS = new Set(["semafour:", "semafour-dev:"]);
 
 export function terminalOriginFrom(appOrigin: string): string | undefined {
 	let url: URL;

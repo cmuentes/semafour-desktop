@@ -18,16 +18,16 @@ import {
 	type PluginEntry,
 	type PluginSdk,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import type { MainKernel, MainKernelHost } from "@kilo-desktop/kernel/main";
-import { testManifest } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import type { MainKernel, MainKernelHost } from "@semafour/kernel/main";
+import { testManifest } from "@semafour/kernel/testing";
 import {
 	Chats,
 	type ChatActivity,
 	type ChatSummary,
 	type PermissionRequest,
-} from "@kilo-desktop/plugin-core/contracts";
-import { renderShell, type GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
+} from "@semafour/plugin-core/contracts";
+import { renderShell, type GuestPlugin } from "@semafour/plugin-shell/testing";
 
 import manifest from "../../plugin.json";
 import {
@@ -59,7 +59,7 @@ import {
 	type Workspace,
 } from "../contracts";
 
-export type { GuestPlugin } from "@kilo-desktop/plugin-shell/testing";
+export type { GuestPlugin } from "@semafour/plugin-shell/testing";
 
 export const NOW = Date.now();
 

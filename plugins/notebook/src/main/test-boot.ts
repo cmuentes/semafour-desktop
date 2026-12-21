@@ -14,17 +14,17 @@ import {
 	type KernelLogger,
 	type PluginAssets,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	createMemoryStorage,
 	createTestHost,
 	createTestKernelPair,
-} from "@kilo-desktop/kernel/testing";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS, Tool, type ToolCallContext } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
-import { SHELL_DEFINITIONS } from "@kilo-desktop/plugin-shell/contracts";
-import { Panes, type Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel/testing";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS, Tool, type ToolCallContext } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
+import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
+import { Panes, type Pane } from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../plugin.json";
 import { NOTEBOOK_DEFINITIONS, Notebooks } from "../contracts/index.js";

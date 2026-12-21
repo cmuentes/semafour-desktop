@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { ActivityIcon, NotebookPenIcon } from "lucide-react";
 
-import { definePlugin } from "@kilo-desktop/kernel";
-import { RightSidebarPanel } from "@kilo-desktop/plugin-shell/contracts";
+import { definePlugin } from "@semafour/kernel";
+import { RightSidebarPanel } from "@semafour/plugin-shell/contracts";
 
 const NOTES_KEY = "example.right-panel.notes";
 const TICK_MS = 2000;

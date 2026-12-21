@@ -9,22 +9,22 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Collapsible, CollapsibleContent } from "@kilo-desktop/ui/components/collapsible";
+import { Button } from "@semafour/ui/components/button";
+import { Collapsible, CollapsibleContent } from "@semafour/ui/components/collapsible";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@kilo-desktop/ui/components/dropdown-menu";
+} from "@semafour/ui/components/dropdown-menu";
 import {
 	SUMMARY_CARD_DETAIL,
 	SUMMARY_CARD_SURFACE,
 	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
-import { revealInFileManagerLabel } from "@kilo-desktop/ui/lib/reveal-in-file-manager";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/summary-card";
+import { revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { LocalModel, ModelCatalogEntry } from "../../contracts/index";
 import { getPublisherDisplayName, ModelPublisherIcon } from "../catalog/ModelPublisherIcon";

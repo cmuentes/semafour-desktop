@@ -1,11 +1,11 @@
 import { FolderIcon, FolderPlusIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { FieldDescription } from "@kilo-desktop/ui/components/field";
+import { Button } from "@semafour/ui/components/button";
+import { FieldDescription } from "@semafour/ui/components/field";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
-import { FILLED_PANEL_CLASS } from "@kilo-desktop/ui/lib/filled-styles";
+import { FILLED_PANEL_CLASS } from "@semafour/ui/lib/filled-styles";
 import { joinFolderPath } from "./folder-path";
 
 /**

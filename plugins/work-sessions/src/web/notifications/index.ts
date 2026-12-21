@@ -1,7 +1,7 @@
 import { BellIcon } from "lucide-react";
 
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import { SettingsSection } from "@kilo-desktop/plugin-shell/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import { SettingsSection } from "@semafour/plugin-shell/contracts";
 
 import { notificationPreferences } from "./notification-preferences";
 import { NotificationSettings } from "./NotificationSettings";

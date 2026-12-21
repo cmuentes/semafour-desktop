@@ -14,14 +14,14 @@ import { basename, dirname, join, resolve } from "node:path";
 import pLimit from "p-limit";
 import type { LimitFunction } from "p-limit";
 
-import { KernelError, type KernelLogger } from "@kilo-desktop/kernel";
+import { KernelError, type KernelLogger } from "@semafour/kernel";
 
 import {
 	GitErrorCode,
 	GitNotDetectedError,
 	UnsupportedGitVersionError,
 	isGitError,
-} from "@kilo-desktop/git-client";
+} from "@semafour/git-client";
 
 import { KILO_WORKTREE_SEGMENTS } from "../../contracts/models";
 import type { GitWorktreeResult } from "../../contracts/models";

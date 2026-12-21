@@ -11,6 +11,7 @@
 		"kilo.core/tool": "optional",
 		"kilo.chat/model-source": "optional",
 		"kilo.shell/navigation": "optional",
+		"kilo.shell/onboarding-step": "optional",
 		"kilo.shell/settings-section": "optional",
 		"kilo.shell/deep-link": "optional",
 		"kilo.shell/status-bar-item": "optional"
@@ -70,7 +71,7 @@
 			"kilo.core/ai-provider": [
 				{
 					"id": "local-model-server",
-					"aiProviderId": "kilo-desktop-model-server"
+					"aiProviderId": "semafour-model-server"
 				}
 			],
 			"kilo.core/tool": [
@@ -84,9 +85,16 @@
 			"kilo.chat/model-source": [
 				{
 					"id": "local-model-server",
-					"aiProviderId": "kilo-desktop-model-server",
+					"aiProviderId": "semafour-model-server",
 					"title": "Local Model Server",
 					"settingsSection": "local-model-server"
+				}
+			],
+			"kilo.shell/onboarding-step": [
+				{
+					"id": "local-model",
+					"label": "Local model",
+					"priority": 850
 				}
 			],
 			"kilo.shell/settings-section": [
@@ -95,7 +103,7 @@
 					"title": "Local Model Server",
 					"description": "Run models on this device",
 					"category": "kilo.shell/ai",
-					"priority": 80
+					"priority": 100
 				}
 			],
 			"kilo.shell/deep-link": [

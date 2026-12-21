@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineDomainObject } from "@kilo-desktop/kernel";
+import { defineDomainObject } from "@semafour/kernel";
 
 export const fileChangeSchema = z.object({
 	path: z.string(),

@@ -4,9 +4,9 @@ import {
 	KernelError,
 	mainHost,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
-import { KiloServer, McpServer } from "@kilo-desktop/plugin-core/contracts";
-import { WorkSessions, Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { KiloServer, McpServer } from "@semafour/plugin-core/contracts";
+import { WorkSessions, Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 import { Marketplace } from "../contracts/index";
 import { createMarketplaceApi, type MarketplaceDependencies } from "./marketplace";

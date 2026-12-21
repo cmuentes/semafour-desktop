@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { bootNotebookHost, SIGNED_OUT } from "../test/notebook-host.js";
 
@@ -23,17 +23,12 @@ describe("Notebooks settings", () => {
 			.not.toBeChecked();
 	});
 
-	it("asks a signed-out person to sign in instead of showing the settings", async () => {
+	it("shows the settings while signed out", async () => {
 		const host = await bootNotebookHost({ account: SIGNED_OUT });
 		host.renderSettings();
 
-		await expect.element(page.getByTestId("kilo-auth-gate-signin")).toBeVisible();
-		await expect
-			.element(page.getByText("Notebooks requires a Kilo account. Sign in to continue."))
-			.toBeVisible();
-		await expect
-			.element(page.getByRole("switch", { name: "Trust new notebooks" }))
-			.not.toBeInTheDocument();
+		await expect.element(page.getByRole("heading", { name: "Notebooks" })).toBeVisible();
+		await expect.element(page.getByRole("switch", { name: "Trust new notebooks" })).toBeVisible();
 	});
 
 	it("saves each toggle as its own setting", async () => {

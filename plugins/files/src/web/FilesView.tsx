@@ -13,15 +13,15 @@ import { type Editor, type EditorOptions } from "@pierre/diffs/edit";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 
-import { KernelTelemetry } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Panes, type Pane } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { FindScope } from "@kilo-desktop/ui/components/find-bar";
-import { MediaViewer, type LightboxItem } from "@kilo-desktop/ui/components/media-lightbox";
-import { Toggle } from "@kilo-desktop/ui/components/toggle";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { KernelTelemetry } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import { Panes, type Pane } from "@semafour/plugin-work-sessions/contracts";
+import { FindScope } from "@semafour/ui/components/find-bar";
+import { MediaViewer, type LightboxItem } from "@semafour/ui/components/media-lightbox";
+import { Toggle } from "@semafour/ui/components/toggle";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -31,7 +31,7 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
+} from "@semafour/ui/components/alert-dialog";
 import {
 	Empty,
 	EmptyContent,
@@ -39,8 +39,8 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/empty";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
 
 import { Documents, FILES_TELEMETRY_EVENTS } from "../contracts/index.js";
 import type { FileReadResult } from "../contracts/models.js";
@@ -53,7 +53,7 @@ import {
 } from "../contracts/panes.js";
 import { openFile } from "../shared/open-file.js";
 import { useOpenDocument, type CloseRequest } from "./open-documents.js";
-import { PaneCloseDialog } from "@kilo-desktop/ui/components/pane-close-dialog";
+import { PaneCloseDialog } from "@semafour/ui/components/pane-close-dialog";
 import { documentsUnavailable, type ReadFile, type WriteFile } from "./documents.js";
 import { useDocumentWatcher } from "./document/document-watcher.js";
 import { FileEditor, FilesEditProvider } from "./document/FileEditor.js";

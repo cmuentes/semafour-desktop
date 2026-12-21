@@ -1,5 +1,5 @@
-import { KernelTelemetry, type PluginSdk } from "@kilo-desktop/kernel";
-import { useSdk } from "@kilo-desktop/kernel/web";
+import { KernelTelemetry, type PluginSdk } from "@semafour/kernel";
+import { useSdk } from "@semafour/kernel/web";
 
 /**
  * kilo.work-sessions' window telemetry events (declared as

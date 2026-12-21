@@ -1,6 +1,6 @@
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
-import { SUMMARY_CARD_FILL } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Skeleton } from "@semafour/ui/components/skeleton";
+import { SUMMARY_CARD_FILL } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { LocalInferenceUsage } from "../../contracts/index";
 

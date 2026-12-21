@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { isChatOnlyModel, type ActiveModelSource } from "./ChatModelSelectionContext";
 
-const LOCAL = "kilo-desktop-model-server";
+const LOCAL = "semafour-model-server";
 
 const source = {
 	providerId: LOCAL,

@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { GitBranchIcon } from "lucide-react";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import type { ComposerContext } from "@kilo-desktop/plugin-chat/contracts";
+import { useDomainObject } from "@semafour/kernel/web";
+import type { ComposerContext } from "@semafour/plugin-chat/contracts";
 
 import { Repository } from "../../contracts";
 import { branchesQuery, repositoryTypeQuery } from "../shared/repository-queries";

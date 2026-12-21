@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-import { KernelFlags } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useKernel, useSdk } from "@kilo-desktop/kernel/web";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelFlags } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useKernel, useSdk } from "@semafour/kernel/web";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { MODEL_CATALOG_FLAG, MODEL_INSTALL_DEEP_LINK } from "../../contracts/index";
 import { useFlag, useTrack } from "../local-inference";

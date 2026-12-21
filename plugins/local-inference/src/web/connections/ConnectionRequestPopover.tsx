@@ -6,15 +6,15 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@kilo-desktop/ui/components/accordion";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/ui/components/accordion";
+import { Button } from "@semafour/ui/components/button";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupButton,
 	InputGroupInput,
 	InputGroupTextarea,
-} from "@kilo-desktop/ui/components/input-group";
+} from "@semafour/ui/components/input-group";
 import {
 	Popover,
 	PopoverContent,
@@ -22,7 +22,7 @@ import {
 	PopoverHeader,
 	PopoverTitle,
 	PopoverTrigger,
-} from "@kilo-desktop/ui/components/popover";
+} from "@semafour/ui/components/popover";
 
 import type { LocalConnectionInfo } from "../../contracts/index";
 import { localConnectionRequests } from "./connection-requests";

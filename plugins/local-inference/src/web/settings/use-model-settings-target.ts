@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { scrollIntoNearestView } from "@kilo-desktop/ui/lib/scroll-into-view";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { scrollIntoNearestView } from "@semafour/ui/lib/scroll-into-view";
 
 import { codingToolsSettingKey, parseCodingToolsSettingKey } from "../../contracts/index";
 

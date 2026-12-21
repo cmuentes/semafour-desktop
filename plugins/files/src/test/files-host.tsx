@@ -21,8 +21,8 @@ import {
 	type DomainObjectState,
 	type PluginEntry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createTestHost, createTestKernelPair, testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createTestHost, createTestKernelPair, testPlugin } from "@semafour/kernel/testing";
 import {
 	KernelProvider,
 	RenderContribution,
@@ -31,12 +31,12 @@ import {
 	useExtensions,
 	useKernel,
 	type RendererKernel,
-} from "@kilo-desktop/kernel/web";
-import chatManifest from "@kilo-desktop/plugin-chat/plugin.json";
-import { CHAT_DEFINITIONS, Composer } from "@kilo-desktop/plugin-chat/contracts";
-import coreManifest from "@kilo-desktop/plugin-core/plugin.json";
-import { CORE_DEFINITIONS } from "@kilo-desktop/plugin-core/contracts";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
+} from "@semafour/kernel/web";
+import chatManifest from "@semafour/plugin-chat/plugin.json";
+import { CHAT_DEFINITIONS, Composer } from "@semafour/plugin-chat/contracts";
+import coreManifest from "@semafour/plugin-core/plugin.json";
+import { CORE_DEFINITIONS } from "@semafour/plugin-core/contracts";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
 import {
 	Navigation,
 	Notifications,
@@ -44,8 +44,8 @@ import {
 	Takeover,
 	Theme,
 	type TakeoverProps,
-} from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	FileWatcher,
@@ -60,9 +60,9 @@ import {
 	type PaneImplementation,
 	type PaneProps,
 	type WorkSession,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { Toaster } from "@kilo-desktop/ui/components/sonner";
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/plugin-work-sessions/contracts";
+import { Toaster } from "@semafour/ui/components/sonner";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import manifest from "../../plugin.json";
 import { Documents, FILES_DEFINITIONS } from "../contracts/index.js";

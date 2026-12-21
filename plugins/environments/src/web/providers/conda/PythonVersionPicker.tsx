@@ -1,4 +1,4 @@
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Combobox,
 	ComboboxContent,
@@ -8,7 +8,7 @@ import {
 	ComboboxList,
 	ComboboxTrigger,
 	ComboboxValue,
-} from "@kilo-desktop/ui/components/combobox";
+} from "@semafour/ui/components/combobox";
 
 /** Sentinel for the "Latest" choice (caller omits an explicit python spec). */
 export const PYTHON_LATEST = "__latest__";

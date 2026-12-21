@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { mainHost, type KvStore, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type KvStore, type PluginSdk } from "@semafour/kernel";
 
 import {
 	readLegacyLayoutPresets,

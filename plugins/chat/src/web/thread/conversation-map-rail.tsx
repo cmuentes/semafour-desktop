@@ -1,9 +1,9 @@
 import { useAuiState, useThreadViewport, type ThreadMessage } from "@assistant-ui/react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useOlderHistoryStatus } from "../runtime/use-optional-opencode-runtime-extras";
 import { ConversationMap, type ConversationMapEntry } from "./conversation-map";

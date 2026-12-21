@@ -46,11 +46,7 @@
 					"keepAlive": true,
 					"layoutKind": "notebook",
 					"order": 50,
-					"openCommand": "kilo.notebook/open",
-					"availableWhen": {
-						"all": ["kilo.core/signedIn"]
-					},
-					"unavailableHint": "Sign in to Kilo to use embedded notebooks."
+					"openCommand": "kilo.notebook/open"
 				}
 			],
 			"kernel/command": [
@@ -60,7 +56,7 @@
 					"category": "Notebooks",
 					"keybinding": "Mod+Shift+J",
 					"when": {
-						"all": ["kilo.work-sessions/paneTargetActive", "kilo.core/signedIn"]
+						"all": ["kilo.work-sessions/paneTargetActive"]
 					}
 				}
 			],
@@ -100,35 +96,17 @@
 				{
 					"id": "list_open",
 					"title": "List open notebooks",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Sign in to use embedded notebooks?",
-						"body": "The agent wants to use Desktop's notebook tools. To use embedded notebooks, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's notebook tools"
-					},
 					"readOnly": true,
 					"external": false
 				},
 				{
 					"id": "open",
 					"title": "Open notebook",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Sign in to use embedded notebooks?",
-						"body": "The agent wants to use Desktop's notebook tools. To use embedded notebooks, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's notebook tools"
-					},
 					"external": false
 				},
 				{
 					"id": "open_file",
 					"title": "Open notebook file",
-					"requiresSignIn": true,
-					"signInPrompt": {
-						"title": "Sign in to use embedded notebooks?",
-						"body": "The agent wants to use Desktop's notebook tools. To use embedded notebooks, you must sign in to a Kilo account. Do you want to sign in?",
-						"toolsLabel": "Desktop's notebook tools"
-					},
 					"external": false
 				}
 			],

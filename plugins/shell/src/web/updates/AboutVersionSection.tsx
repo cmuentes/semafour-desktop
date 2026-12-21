@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { DownloadIcon } from "lucide-react";
 
-import { useContextKey } from "@kilo-desktop/kernel/web";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { ExternalLink } from "@kilo-desktop/ui/components/external-link";
-import { SkeletonText } from "@kilo-desktop/ui/components/skeleton";
-import { FieldLegend, FieldSet } from "@kilo-desktop/ui/components/field";
+import { useContextKey } from "@semafour/kernel/web";
+import { Button } from "@semafour/ui/components/button";
+import { ExternalLink } from "@semafour/ui/components/external-link";
+import { SkeletonText } from "@semafour/ui/components/skeleton";
+import { FieldLegend, FieldSet } from "@semafour/ui/components/field";
 import {
 	SUMMARY_CARD_DETAIL,
 	SUMMARY_CARD_SURFACE,
 	SummaryCard,
-} from "@kilo-desktop/ui/components/summary-card";
+} from "@semafour/ui/components/summary-card";
 import {
 	Select,
 	SelectContent,
@@ -18,11 +18,11 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+} from "@semafour/ui/components/select";
+import { toast } from "@semafour/ui/components/sonner";
+import { Spinner } from "@semafour/ui/components/spinner";
 
-import type { UpdaterState as DesktopUpdateState } from "@kilo-desktop/kernel";
+import type { UpdaterState as DesktopUpdateState } from "@semafour/kernel";
 
 import { UPDATE_TRACK_SWITCHER_FLAG } from "../../contracts";
 import { awaitedStableVersion, STABLE_DOWNLOADS_URL } from "./awaitingStable";

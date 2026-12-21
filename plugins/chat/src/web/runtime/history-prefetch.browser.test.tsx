@@ -4,8 +4,8 @@ import { page } from "vitest/browser";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	WorkSessionsWindow,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { testWebEntry } from "@kilo-desktop/plugin-work-sessions/testing";
+} from "@semafour/plugin-work-sessions/contracts";
+import { testWebEntry } from "@semafour/plugin-work-sessions/testing";
 
 import { chatPaneObject } from "../../contracts";
 import { agentPane, chatSummary, workSession } from "../../test/chat-host";

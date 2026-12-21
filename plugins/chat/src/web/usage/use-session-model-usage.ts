@@ -1,8 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useAuiState } from "@assistant-ui/react";
 
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Chats, type ChatSummary } from "@semafour/plugin-core/contracts";
 
 import { useComposerContext } from "../composer/composer-actions";
 import { useChatConnection } from "../runtime/chat-connection";

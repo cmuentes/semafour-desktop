@@ -1,6 +1,6 @@
-import type { AnyDomainObject, DomainObjectHandle, PluginSdk } from "@kilo-desktop/kernel";
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
-import { Chats } from "@kilo-desktop/plugin-core/contracts";
+import type { AnyDomainObject, DomainObjectHandle, PluginSdk } from "@semafour/kernel";
+import { useDomainObjectState } from "@semafour/kernel/web";
+import { Chats } from "@semafour/plugin-core/contracts";
 import { WorkSessions, type WorkSession } from "../../contracts";
 import { needsAttention, type SessionActivity } from "../list/session-activity";
 import { heldPermissions, useChatsWithoutHeld, withoutHeldPermissions } from "./held-permissions";

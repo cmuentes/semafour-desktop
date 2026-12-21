@@ -14,6 +14,6 @@ never bundled into the app.
 | `src/web/hello.test.ts`      | A node test running the command through both kernels              |
 
 ```bash
-pnpm --filter @kilo-desktop/example-hello test
+pnpm --filter @semafour/example-hello test
 node scripts/check-plugin-isolation.mjs --build hello-plugin   # builds it outside the monorepo
 ```

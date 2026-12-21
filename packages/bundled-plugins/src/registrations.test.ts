@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { definePlugin } from "@kilo-desktop/kernel";
+import { definePlugin } from "@semafour/kernel";
 
 import { protocolSchemes, webPluginIds, withEntries, type BundledPlugin } from "./registrations";
 

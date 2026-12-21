@@ -1,4 +1,4 @@
-import { definePlugin } from "@kilo-desktop/kernel";
+import { definePlugin } from "@semafour/kernel";
 
 import { activateAppNavigation } from "./app-navigation";
 import { activateAttention } from "./attention";

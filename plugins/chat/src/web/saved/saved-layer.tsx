@@ -1,17 +1,17 @@
 import { createContext, use, useEffect, useState, type FC, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
 import {
 	SavedItems,
 	type SavedItem,
 	type SavedItemsState,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import { SavedToast } from "@kilo-desktop/ui/components/reading/saved-toast";
-import { SelectionMenu } from "@kilo-desktop/ui/components/reading/selection-menu";
-import { rememberExcerpt } from "@kilo-desktop/ui/lib/reading/excerpts";
-import { createSavedPainter } from "@kilo-desktop/ui/lib/reading/saved-highlights";
+} from "@semafour/plugin-work-sessions/contracts";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import { SavedToast } from "@semafour/ui/components/reading/saved-toast";
+import { SelectionMenu } from "@semafour/ui/components/reading/selection-menu";
+import { rememberExcerpt } from "@semafour/ui/lib/reading/excerpts";
+import { createSavedPainter } from "@semafour/ui/lib/reading/saved-highlights";
 import {
 	buildTextIndex,
 	findQuote,
@@ -19,7 +19,7 @@ import {
 	quoteOf,
 	rangeOf,
 	type TextQuote,
-} from "@kilo-desktop/ui/lib/reading/text-anchor";
+} from "@semafour/ui/lib/reading/text-anchor";
 
 import type { ChatSaved, SavedSurface } from "./chat-saved";
 import { kindOf } from "./chat-saved";

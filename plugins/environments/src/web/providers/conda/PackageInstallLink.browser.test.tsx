@@ -3,9 +3,9 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelError, type KernelLogger } from "@kilo-desktop/kernel";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { Toaster, toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelError, type KernelLogger } from "@semafour/kernel";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { Toaster, toast } from "@semafour/ui/components/sonner";
 
 import type {
 	CondaChannelsAddInput,
@@ -706,16 +706,17 @@ describe("an anaconda.org install link", () => {
 		expect(host.navigations).toEqual([{ path: "/settings/environments", search: {} }]);
 	});
 
-	it("waits on the route while the person is signed out", async () => {
+	it("opens an install link while the person is signed out", async () => {
 		const { host } = await renderLink({
 			page: "page",
 			identity: SIGNED_OUT,
 			search: link({ package: "numpy" }),
 		});
 
-		await expect.element(screen.getByTestId("kilo-auth-gate-signin")).toBeVisible();
-		expect(screen.getByTestId("environments-install-link-dialog").elements()).toHaveLength(0);
-		expect(host.navigations).toEqual([]);
-		expect(host.tracked).toEqual([]);
+		await expect.element(screen.getByTestId("environments-install-link-dialog")).toBeVisible();
+		await expect.element(screen.getByTestId("kilo-auth-gate-signin")).not.toBeInTheDocument();
+		await vi.waitFor(() => {
+			expect(host.navigations).toEqual([{ path: "/settings/environments", search: {} }]);
+		});
 	});
 });

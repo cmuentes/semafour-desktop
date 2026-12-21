@@ -2,11 +2,8 @@ import { act, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import type { FileChange } from "@kilo-desktop/plugin-work-sessions/contracts";
-import {
-	fileManagerName,
-	revealInFileManagerLabel,
-} from "@kilo-desktop/ui/lib/reveal-in-file-manager";
+import type { FileChange } from "@semafour/plugin-work-sessions/contracts";
+import { fileManagerName, revealInFileManagerLabel } from "@semafour/ui/lib/reveal-in-file-manager";
 
 import { FILE_ENTITY } from "../contracts/panes.js";
 import {

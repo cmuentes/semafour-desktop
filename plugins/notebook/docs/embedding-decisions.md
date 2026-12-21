@@ -5,8 +5,8 @@ and rejected, so a later reader does not have to re-derive the tradeoffs.
 
 ## D1. The notebook bundle gets its own protocol **host**, not a path under `app`
 
-Chosen: serve nteract's built SPA at `kilo-desktop://notebook/`, a second host on the
-existing scheme. The app stays at `kilo-desktop://app/`.
+Chosen: serve nteract's built SPA at `semafour://notebook/`, a second host on the
+existing scheme. The app stays at `semafour://app/`.
 
 **Why:** three problems a same-origin path would need solved all disappear rather than getting solved.
 
@@ -102,10 +102,10 @@ documents, where arbitrary dynamic output code is not part of the contract.
 
 Chosen: probe the standard `runtimed` endpoint before starting anything. If a compatible daemon is
 already listening, attach without taking process ownership. If the endpoint is idle, start the
-pinned executable packaged with Kilo Desktop. The app never searches `PATH`, displaces an
+pinned executable packaged with Semafour. The app never searches `PATH`, displaces an
 existing daemon, or signals a process it did not start.
 
-**Why:** the singleton remains the collaboration authority, while a fresh Kilo Desktop install
+**Why:** the singleton remains the collaboration authority, while a fresh Semafour install
 must have working notebooks without a separate runtime installation. "Prefer bundled" therefore
 means prefer those bytes when a new process is needed—not prefer a second process over a live
 singleton.
@@ -157,7 +157,7 @@ is retained separately for right-panel navigation tools.
 
 The daemon's loopback blob/output HTTP server is third-party, is not designed to be embedded by
 remote origins, and cannot be hardened by spawn flags. Remote pages in the in-app browser
-(`persist:kilo-desktop-browser`) must not be able to reach it.
+(`persist:semafour-browser`) must not be able to reach it.
 
 Chosen: close the crossing at the partition, not the daemon. `ElectronBrowserHost.initialize()`
 installs a `webRequest.onBeforeRequest` filter (`shouldCancelLoopbackRequest`) that cancels loopback

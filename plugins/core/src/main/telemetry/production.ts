@@ -1,4 +1,4 @@
-import { mainHost, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type PluginSdk } from "@semafour/kernel";
 
 import type { TelemetryOptions } from "./index";
 import { PostHogProvider } from "./provider";
@@ -14,7 +14,7 @@ export function productionTelemetryOptions(sdk: PluginSdk): TelemetryOptions {
 					// Unset in source builds, which then send nothing (see PostHogProvider).
 					posthogKey: import.meta.env.VITE_POSTHOG_KEY ?? "",
 					posthogHost: import.meta.env.VITE_POSTHOG_HOST || POSTHOG_DEFAULT_HOST,
-					serviceId: "kilo-desktop",
+					serviceId: "semafour",
 					serviceVersion: appVersion,
 				},
 				logger: sdk.logger,

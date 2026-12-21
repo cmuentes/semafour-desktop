@@ -18,13 +18,13 @@ import {
 	AvatarFallback,
 	AvatarGroup,
 	AvatarGroupCount,
-} from "@kilo-desktop/ui/components/avatar";
+} from "@semafour/ui/components/avatar";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	getKindMeta,

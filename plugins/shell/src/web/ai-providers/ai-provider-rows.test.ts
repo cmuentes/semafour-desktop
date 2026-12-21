@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AiProvider } from "@kilo-desktop/plugin-core/contracts";
+import type { AiProvider } from "@semafour/plugin-core/contracts";
 
 import {
 	aiProviderSourceLabel,

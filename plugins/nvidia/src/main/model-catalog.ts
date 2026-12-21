@@ -1,11 +1,11 @@
-import type { KernelLogger } from "@kilo-desktop/kernel";
+import type { KernelLogger } from "@semafour/kernel";
 import type {
 	ModelCatalog,
 	ModelCatalogEntry,
 	ModelCatalogFile,
 	ModelCatalogQuantization,
 	ModelCatalogSource,
-} from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/plugin-local-inference/contracts";
 
 import type { HfClient, HfFileInfo } from "./hf/HfClient";
 import { hfFileName, hfResolveUrl, remainingShards, type HfFileRef } from "./hf/hf-url";

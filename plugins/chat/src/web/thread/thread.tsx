@@ -9,10 +9,10 @@ import { ArrowDownIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FC, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
-import { useContextKey } from "@kilo-desktop/kernel/web";
-import { useFindScopeOpen } from "@kilo-desktop/ui/components/find-bar";
-import { menuSurface } from "@kilo-desktop/ui/lib/menu-styles";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { useContextKey } from "@semafour/kernel/web";
+import { useFindScopeOpen } from "@semafour/ui/components/find-bar";
+import { menuSurface } from "@semafour/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { ComposerHeader } from "../checkpoints/composer-header";
 import { Composer } from "../composer/composer";

@@ -41,8 +41,8 @@ import {
 	mainHost,
 	type AccountInput,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
-import { ModelCatalogPoint } from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/kernel";
+import { ModelCatalogPoint } from "@semafour/plugin-local-inference/contracts";
 
 import {
 	ANACONDA_API_KEY_READERS,
@@ -88,7 +88,7 @@ export function createAnacondaMainEntry(options: AnacondaMainOptions = {}): Plug
 		register(sdk) {
 			const host = mainHost(sdk);
 			const version = sdk.domainObjects.get(KernelApp)?.getState().version ?? "0.0.0";
-			const userAgent = `kilo-desktop/${version}`;
+			const userAgent = `semafour/${version}`;
 			const credentials =
 				options.credentials?.({ userAgent }) ??
 				new AnacondaCredentialStore({

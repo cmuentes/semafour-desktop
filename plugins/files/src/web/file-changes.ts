@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import useLatest from "react-use/esm/useLatest.js";
 
-import { useDomainObject } from "@kilo-desktop/kernel/web";
+import { useDomainObject } from "@semafour/kernel/web";
 import {
 	createWorkspaceChangeFilter,
 	escapeGlob,
 	FileWatcher,
 	toPosixPath,
 	type FileChange,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { useStableValue } from "@kilo-desktop/ui/hooks/use-stable";
+} from "@semafour/plugin-work-sessions/contracts";
+import { useStableValue } from "@semafour/ui/hooks/use-stable";
 
 const TRAILING_SLASHES = /\/+$/u;
 

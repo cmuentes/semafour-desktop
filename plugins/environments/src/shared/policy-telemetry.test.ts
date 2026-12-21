@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { formatEnvironmentsErrorMessage, type PolicyBlockedPackage } from "../contracts/common";
 import { policyBlockedTelemetry } from "./policy-telemetry";

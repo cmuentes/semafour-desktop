@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from "react";
 
-import { KernelKeybindings, type KeyboardPlatform } from "@kilo-desktop/kernel";
-import { useDomainObject } from "@kilo-desktop/kernel/web";
-import { SUMMARY_CARD_SURFACE } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import { ToggleGroup, ToggleGroupItem } from "@kilo-desktop/ui/components/toggle-group";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { KernelKeybindings, type KeyboardPlatform } from "@semafour/kernel";
+import { useDomainObject } from "@semafour/kernel/web";
+import { SUMMARY_CARD_SURFACE } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
+import { ToggleGroup, ToggleGroupItem } from "@semafour/ui/components/toggle-group";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	keysLabel,
@@ -177,7 +177,7 @@ function NumberKeysPreview({
 						"linear-gradient(118deg, transparent 36%, rgb(255 255 255 / 0.06) 49%, transparent 66%)",
 				}}
 			/>
-			{/* Both previews share the exact same Kilo Desktop sidebar (38%) + inset pane (62%) shell. */}
+			{/* Both previews share the exact same Semafour sidebar (38%) + inset pane (62%) shell. */}
 			<div className="bg-sidebar relative flex h-full w-full overflow-hidden rounded-[8px] shadow-[0_12px_24px_rgb(0_0_0/0.45),0_2px_6px_rgb(0_0_0/0.25)]">
 				<div
 					className={cn(

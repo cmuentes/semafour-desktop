@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { KernelError, type DomainObjectContext, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectContext, type PluginSdk } from "@semafour/kernel";
 
 import {
 	defaultWorkSessionTitle,

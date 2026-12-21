@@ -1,14 +1,14 @@
 import { QueryClient } from "@tanstack/react-query";
 
-import { definePlugin, KernelCommand, type DomainObjectAccess } from "@kilo-desktop/kernel";
-import { Chats, KiloServer } from "@kilo-desktop/plugin-core/contracts";
+import { definePlugin, KernelCommand, type DomainObjectAccess } from "@semafour/kernel";
+import { Chats, KiloServer } from "@semafour/plugin-core/contracts";
 import {
 	PaneKind,
 	WorkSessionAction,
 	WorkSessionStarter,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
-import { Takeover } from "@kilo-desktop/plugin-shell/contracts";
+import { Takeover } from "@semafour/plugin-shell/contracts";
 
 import { ChatWindow, ComposerAction, paneChatId, ToolRenderer } from "../contracts";
 import { AgentIcon, createAgentPane } from "./AgentPane";

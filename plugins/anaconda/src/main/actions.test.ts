@@ -5,7 +5,7 @@ import { exchangeForApiKey, passportToUser, whoamiResponseSchema } from "./actio
 
 const DOMAIN = "anaconda.test";
 const TOKEN = "access-token";
-const USER_AGENT = "kilo-desktop/1.2.3";
+const USER_AGENT = "semafour/1.2.3";
 
 function jsonResponse(body: unknown, status: number): Response {
 	return new Response(JSON.stringify(body), {

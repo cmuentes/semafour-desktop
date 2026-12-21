@@ -37,7 +37,7 @@ export interface PrepareWindowsFeedInput {
 
 interface WindowsUpdateFeedOptions {
 	readonly directory: string;
-	/** Squirrel package id (`KiloDesktop`); RELEASES entries for other ids are ignored. */
+	/** Squirrel package id (`Semafour`); RELEASES entries for other ids are ignored. */
 	readonly packageName: string;
 	readonly fetch: typeof globalThis.fetch;
 }
@@ -209,9 +209,10 @@ export class WindowsUpdateFeed {
 
 	async #removeEntriesExcept(...keep: string[]): Promise<void> {
 		const entries = await readdir(this.directory).catch(() => []);
+		const kept = new Set(keep);
 		await Promise.all(
 			entries
-				.filter((entry) => !keep.includes(entry))
+				.filter((entry) => !kept.has(entry))
 				.map((entry) => rm(path.join(this.directory, entry), { recursive: true, force: true })),
 		);
 	}

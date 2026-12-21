@@ -16,9 +16,9 @@ import {
 	type PluginRegistration,
 	type PluginSdk,
 	type PluginStorage,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost } from "@semafour/kernel/testing";
 
 import manifest from "../../../plugin.json";
 import {
@@ -196,7 +196,7 @@ export async function bootAgent(options: BootOptions = {}): Promise<BootedAgent>
 		},
 	});
 	const kernel = createMainKernel({
-		host: createTestHost({ rendererOrigins: ["kilo-desktop://app"] }),
+		host: createTestHost({ rendererOrigins: ["semafour://app"] }),
 		registrations: [{ manifest, definitions: CORE_DEFINITIONS, entry }, ...(options.plugins ?? [])],
 		hostServices: (pluginId) => {
 			const root = options.pluginRoots?.[pluginId];

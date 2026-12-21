@@ -1,6 +1,6 @@
 import pLimit from "p-limit";
 
-import { KernelApp, type DomainObjectContext, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelApp, type DomainObjectContext, type PluginSdk } from "@semafour/kernel";
 
 import { FileWatcher, Workspaces, type WorkspacesState } from "../../contracts/model";
 import { WorkspaceWatcher, type WatchSubscribeFn } from "./watcher/workspace-watcher";

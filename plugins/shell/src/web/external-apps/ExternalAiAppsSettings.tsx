@@ -1,15 +1,15 @@
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-import type { DomainObjectMethods } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import type { DomainObjectMethods } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	EXTERNAL_APP_NAME_MAX_LENGTH,
 	ExternalApps,
 	type ExternalApp,
 	type ExternalAppsState,
-} from "@kilo-desktop/plugin-core/contracts";
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
+} from "@semafour/plugin-core/contracts";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -19,8 +19,8 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import { Button } from "@kilo-desktop/ui/components/button";
+} from "@semafour/ui/components/alert-dialog";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Dialog,
 	DialogContent,
@@ -28,22 +28,19 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
+} from "@semafour/ui/components/dialog";
+import { FieldError } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@kilo-desktop/ui/components/select";
-import {
-	SettingsPageHeader,
-	SettingsSection,
-} from "@kilo-desktop/ui/components/settings-page-header";
-import { SUMMARY_CARD_SURFACE, SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+} from "@semafour/ui/components/select";
+import { SettingsPageHeader, SettingsSection } from "@semafour/ui/components/settings-page-header";
+import { SUMMARY_CARD_SURFACE, SummaryCard } from "@semafour/ui/components/summary-card";
+import { Switch } from "@semafour/ui/components/switch";
 
 import {
 	EXTERNAL_CLIENT_KINDS,
@@ -138,8 +135,8 @@ function PairedAppDialog({
 						<DialogHeader>
 							<DialogTitle>Connect {paired.app.name}</DialogTitle>
 							<DialogDescription>
-								Copy the token now. Kilo Desktop only keeps a fingerprint of it, so it cannot be
-								shown again.
+								Copy the token now. Semafour only keeps a fingerprint of it, so it cannot be shown
+								again.
 							</DialogDescription>
 						</DialogHeader>
 						<div className="flex min-w-0 items-center gap-2">
@@ -318,9 +315,9 @@ export function ExternalAiAppsSettings() {
 								<label htmlFor="external-ai-apps-enabled">Allow external AI apps</label>
 							</SummaryCard.Title>
 							<SummaryCard.Description className="line-clamp-none">
-								Paired apps such as Cursor or Claude Code can use the same Kilo Desktop tools as the
+								Paired apps such as Cursor or Claude Code can use the same Semafour tools as the
 								built-in agent, including changing environments. They ask for approval themselves,
-								not Kilo Desktop.
+								not Semafour.
 							</SummaryCard.Description>
 						</SummaryCard.Content>
 						<SummaryCard.Actions>

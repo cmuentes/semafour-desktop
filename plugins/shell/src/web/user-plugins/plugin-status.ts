@@ -1,4 +1,4 @@
-import type { UserPluginRecord, PluginState } from "@kilo-desktop/kernel";
+import type { UserPluginRecord, PluginState } from "@semafour/kernel";
 
 export type PluginStatusKind = "active" | "pending" | "attention" | "idle" | "problem";
 

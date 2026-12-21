@@ -4,13 +4,9 @@ import {
 	mainHost,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Notifications } from "@kilo-desktop/plugin-shell/contracts";
-import {
-	Vcs,
-	Workspaces,
-	type VcsImplementation,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/kernel";
+import { Notifications } from "@semafour/plugin-shell/contracts";
+import { Vcs, Workspaces, type VcsImplementation } from "@semafour/plugin-work-sessions/contracts";
 
 import { GIT_PROTOCOL_SCHEME, Repository } from "../../contracts";
 import type { PullRequestSource } from "../shared/pull-request-source";

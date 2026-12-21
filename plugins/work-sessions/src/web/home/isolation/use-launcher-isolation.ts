@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { useContextKey, useDomainObject } from "@kilo-desktop/kernel/web";
+import { useContextKey, useDomainObject } from "@semafour/kernel/web";
 import { WorkSessions, type IsolationOptions, type WorkSessionIsolation } from "../../../contracts";
 import { HAS_VCS_KEY } from "../../../contracts";
 

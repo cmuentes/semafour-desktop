@@ -1,10 +1,10 @@
 import { createElement, type ComponentProps, type ElementType, type MouseEvent } from "react";
 
-import type { DomainObjectHandle, KernelOs, KernelTelemetry } from "@kilo-desktop/kernel";
-import type { MarkdownExtensionImplementation } from "@kilo-desktop/plugin-chat/contracts";
-import type { Panes } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { MarkdownAnchor } from "@kilo-desktop/ui/components/markdown-content";
-import type { MarkdownRendererComponents } from "@kilo-desktop/ui/lib/markdown-extension";
+import type { DomainObjectHandle, KernelOs, KernelTelemetry } from "@semafour/kernel";
+import type { MarkdownExtensionImplementation } from "@semafour/plugin-chat/contracts";
+import type { Panes } from "@semafour/plugin-work-sessions/contracts";
+import { MarkdownAnchor } from "@semafour/ui/components/markdown-content";
+import type { MarkdownRendererComponents } from "@semafour/ui/lib/markdown-extension";
 
 import { BROWSER_TELEMETRY_EVENTS, isWebUrl } from "../contracts/index.js";
 import { openUrl } from "../shared/open-url.js";

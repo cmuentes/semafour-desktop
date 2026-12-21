@@ -1,12 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { KernelCommand, KernelDataCollection } from "@kilo-desktop/kernel";
-import { Switch } from "@kilo-desktop/ui/components/switch";
-import {
-	SettingsPageHeader,
-	SettingsTarget,
-} from "@kilo-desktop/ui/components/settings-page-header";
+import { KernelCommand, KernelDataCollection } from "@semafour/kernel";
+import { Switch } from "@semafour/ui/components/switch";
+import { SettingsPageHeader, SettingsTarget } from "@semafour/ui/components/settings-page-header";
 
 import { Navigation, SettingsSection, ShortcutsPanel } from "../../contracts";
 import { contributor, expectSettingTargets, renderShell } from "../../testing";

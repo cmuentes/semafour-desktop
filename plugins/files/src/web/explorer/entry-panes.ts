@@ -1,4 +1,4 @@
-import { resolvePathInFolders } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { resolvePathInFolders } from "@semafour/plugin-work-sessions/contracts";
 
 import {
 	absoluteFilePath,

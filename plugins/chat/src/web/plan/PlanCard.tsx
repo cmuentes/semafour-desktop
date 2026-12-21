@@ -1,10 +1,10 @@
 import { CircleAlertIcon, ListTodoIcon } from "lucide-react";
 import { memo, type FC } from "react";
 
-import { Alert, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Skeleton } from "@kilo-desktop/ui/components/skeleton";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Alert, AlertTitle } from "@semafour/ui/components/alert";
+import { Button } from "@semafour/ui/components/button";
+import { Skeleton } from "@semafour/ui/components/skeleton";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { useOptionalOpenCodeSession } from "../runtime/use-optional-opencode-runtime-extras";
 import { OPTIMISTIC_AGENT_CATALOG } from "../selection/agent-catalog";

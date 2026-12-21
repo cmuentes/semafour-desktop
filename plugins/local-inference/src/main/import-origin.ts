@@ -1,7 +1,7 @@
 import { link, mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-import type { KvStore } from "@kilo-desktop/kernel";
+import type { KvStore } from "@semafour/kernel";
 
 import { localModelSchema, type LocalModel } from "../contracts";
 import type { PersistedLocalModels } from "./models/LocalModelRegistry";

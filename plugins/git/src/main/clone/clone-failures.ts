@@ -1,4 +1,4 @@
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 /** What a failure message can name: the repository and the server it lives on. */
 export type CloneFailureContext = { repository: string; host: string };

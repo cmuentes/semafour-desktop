@@ -58,7 +58,7 @@ export default defineConfig({
 		sentryVitePlugin({
 			authToken: process.env.SENTRY_AUTH_TOKEN,
 			...(process.env.SENTRY_ORG && { org: process.env.SENTRY_ORG }),
-			project: process.env.SENTRY_PROJECT ?? "kilo-desktop",
+			project: process.env.SENTRY_PROJECT ?? "semafour",
 			// The renderer SDK reports the release this injects, so it must be
 			// main's (config/sentry-release.ts). Unset, the plugin injects the
 			// git SHA. The desktop manifest is stamped with the track's publish
@@ -87,14 +87,14 @@ export default defineConfig({
 		},
 		// Linked plugin sources import these packages from their own module graph.
 		// Keep provider and consumer imports on one React/context instance.
-		dedupe: ["react", "react-dom", "@kilo-desktop/kernel"],
+		dedupe: ["react", "react-dom", "@semafour/kernel"],
 	},
 	server: {
 		host: "127.0.0.1",
 		port: 5173,
 		strictPort: true,
 		// The desktop shell loads the renderer over the custom
-		// `kilo-desktop-dev://app` scheme, so Vite's HMR client would
+		// `semafour-dev://app` scheme, so Vite's HMR client would
 		// otherwise derive a bogus `ws://app/` socket URL (ERR_NAME_NOT_RESOLVED).
 		// Pin the client to the real dev server so HMR connects directly.
 		hmr: {

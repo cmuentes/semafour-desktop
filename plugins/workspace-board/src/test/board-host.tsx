@@ -1,18 +1,18 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
-import type { MainKernelHost } from "@kilo-desktop/kernel/main";
-import { testManifest } from "@kilo-desktop/kernel/testing";
-import type { ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+import type { PluginSdk } from "@semafour/kernel";
+import type { MainKernelHost } from "@semafour/kernel/main";
+import { testManifest } from "@semafour/kernel/testing";
+import type { ChatSummary } from "@semafour/plugin-core/contracts";
 import {
 	WorkSessionDecoration,
 	type WorkSession,
 	type WorkSessionDecorationProps,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 import {
 	grantDataCollection,
 	renderWorkSessions,
 	telemetrySink,
-} from "@kilo-desktop/plugin-work-sessions/testing";
+} from "@semafour/plugin-work-sessions/testing";
 
 import manifest from "../../plugin.json";
 import { Board, BOARD_DEFINITIONS, BOARD_FEATURE_FLAG, BOARD_PLUGIN_ID } from "../contracts";

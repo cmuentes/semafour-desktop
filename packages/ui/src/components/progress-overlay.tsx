@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { Alert, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Alert, AlertTitle } from "@semafour/ui/components/alert";
+import { Spinner } from "@semafour/ui/components/spinner";
 
 interface ProgressOverlayProps {
 	readonly message: ReactNode;

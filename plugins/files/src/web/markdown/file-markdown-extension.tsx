@@ -7,11 +7,11 @@ import {
 	type ReactNode,
 } from "react";
 
-import { MarkdownAnchor } from "@kilo-desktop/ui/components/markdown-content";
+import { MarkdownAnchor } from "@semafour/ui/components/markdown-content";
 import type {
 	MarkdownRendererComponents,
 	MarkdownRendererExtension,
-} from "@kilo-desktop/ui/lib/markdown-extension";
+} from "@semafour/ui/lib/markdown-extension";
 
 import {
 	resolveInlineCodeFileLink,

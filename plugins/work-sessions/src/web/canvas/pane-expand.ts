@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { Arrangement } from "@kilo-desktop/pane-layout";
+import type { Arrangement } from "@semafour/pane-layout";
 
 export function canExpandPane(paneCount: number, canExpandSinglePane = false) {
 	return canExpandSinglePane ? paneCount > 0 : paneCount > 1;

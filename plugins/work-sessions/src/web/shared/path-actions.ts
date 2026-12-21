@@ -1,4 +1,4 @@
-import { KernelClipboard, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelClipboard, type PluginSdk } from "@semafour/kernel";
 
 import { Workspaces } from "../../contracts";
 import { foldersOfWorkSession, relativePanePath } from "./pane-path";

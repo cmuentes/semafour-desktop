@@ -2,15 +2,10 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import {
-	KernelError,
-	KernelFlagSource,
-	type FlagValue,
-	type KernelLogger,
-} from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelError, KernelFlagSource, type FlagValue, type KernelLogger } from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
+import { Navigation } from "@semafour/plugin-shell/contracts";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	MODEL_CATALOG_FLAG,
@@ -133,7 +128,7 @@ afterEach(() => {
 	cleanup();
 });
 
-describe("kilo-desktop://models/install deep links", () => {
+describe("semafour://models/install deep links", () => {
 	it("opens the catalog on the requested model and file, clears the route, and downloads that file", async () => {
 		const startDownload = vi.fn(
 			async (identity: { modelId: string; quantizationId: string }): Promise<ModelDownload> => ({

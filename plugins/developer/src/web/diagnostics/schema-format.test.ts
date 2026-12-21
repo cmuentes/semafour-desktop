@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { method } from "@kilo-desktop/kernel";
+import { method } from "@semafour/kernel";
 
 import { formatEvent, formatMethod, formatType } from "./schema-format";
 

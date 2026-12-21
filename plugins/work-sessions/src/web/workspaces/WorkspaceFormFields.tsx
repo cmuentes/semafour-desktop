@@ -2,9 +2,9 @@ import { FolderIcon, FolderPlusIcon, FolderXIcon, XIcon } from "lucide-react";
 import { motion } from "motion/react";
 import type { DragEvent, KeyboardEvent } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
+import { Button } from "@semafour/ui/components/button";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
 import {
 	Item,
 	ItemActions,
@@ -12,12 +12,12 @@ import {
 	ItemGroup,
 	ItemMedia,
 	ItemTitle,
-} from "@kilo-desktop/ui/components/item";
-import { ToggleGroup, ToggleGroupItem } from "@kilo-desktop/ui/components/toggle-group";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/item";
+import { ToggleGroup, ToggleGroupItem } from "@semafour/ui/components/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
-import { FILLED_INPUT_CLASS, FILLED_SWATCH_CLASS } from "@kilo-desktop/ui/lib/filled-styles";
+import { FILLED_INPUT_CLASS, FILLED_SWATCH_CLASS } from "@semafour/ui/lib/filled-styles";
 import { LocationPicker } from "./LocationPicker";
 import type { useWorkspaceForm } from "./useWorkspaceForm";
 import { WorkspaceIdentityColorPicker } from "./WorkspaceIdentityColorPicker";

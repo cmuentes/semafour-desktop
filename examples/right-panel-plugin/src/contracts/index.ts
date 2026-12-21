@@ -1,4 +1,4 @@
-import type { PluginDefinitions } from "@kilo-desktop/kernel";
+import type { PluginDefinitions } from "@semafour/kernel";
 
 /**
  * example.right-panel's public surface. It only contributes to another

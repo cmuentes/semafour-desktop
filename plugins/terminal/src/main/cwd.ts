@@ -1,8 +1,8 @@
 import { realpath } from "node:fs/promises";
 import { homedir } from "node:os";
 
-import { KernelError, type DomainObjectHandle } from "@kilo-desktop/kernel";
-import type { Workspaces } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { KernelError, type DomainObjectHandle } from "@semafour/kernel";
+import type { Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
 /**
  * Where a terminal may start: the home directory when no folder is asked

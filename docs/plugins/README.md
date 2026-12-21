@@ -1,6 +1,6 @@
 # Writing a plugin
 
-Every feature of Kilo Desktop is a plugin, the shell included. Bundled
+Every feature of Semafour is a plugin, the shell included. Bundled
 plugins use exactly the API described here — nothing is private to them.
 For the design and its reasons, read
 [plugin-architecture.md](../plugin-architecture.md); these pages are the
@@ -84,9 +84,9 @@ plugins/my-plugin/                (examples/hello-plugin for the example)
   for bundled plugins.
 - `package.json` declares every import (`pnpm check:plugin-isolation` builds
   each plugin outside the monorepo to prove it). `react`, `react-dom`,
-  `@kilo-desktop/ui` and `zod` are shared by the app: declare `react`,
-  `react-dom` and `@kilo-desktop/ui` as `peerDependencies`.
-- UI uses `@kilo-desktop/ui` components; interactive elements get a stable
+  `@semafour/ui` and `zod` are shared by the app: declare `react`,
+  `react-dom` and `@semafour/ui` as `peerDependencies`.
+- UI uses `@semafour/ui` components; interactive elements get a stable
   `data-qa-id`.
 - Plugins never import Electron or `apps/*`. Host features come through
   `kernel/*` domain objects and `mainHost(sdk)`.
@@ -103,7 +103,7 @@ validate, order and list everything up front. Every field:
 	"displayName": "Todos", // required
 	"version": "1.0.0", // required: semver
 	"description": "Todo lists for sessions.",
-	"engines": { "kilo-desktop": "^1.0" }, // app versions it supports
+	"engines": { "semafour": "^1.0" }, // app versions it supports
 	"main": "./src/main/index.ts", // informational; bundled entries are wired by the plugin list
 	"web": "./src/web/index.ts",
 
@@ -180,7 +180,7 @@ Each plugin has up to two entries: `main` (Electron main, one instance) and
 [lifecycle diagram in `docs/plugin-architecture.md`](../plugin-architecture.md#lifecycle)):
 
 ```ts
-import { definePlugin, mainHost } from "@kilo-desktop/kernel";
+import { definePlugin, mainHost } from "@semafour/kernel";
 import { Todos } from "../contracts";
 
 export const todosMainEntry = definePlugin({
@@ -243,14 +243,14 @@ Rules:
 
 ### Process-specific APIs
 
-| Need                                      | Where | API                                                                                                                                                                  |
-| ----------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Own storage folder, kv stores             | main  | `mainHost(sdk).storage` (`dir`, `kv({ namespace, defaults })`)                                                                                                       |
-| Sandboxed files, fetch                    | main  | `mainHost(sdk).fs`, `mainHost(sdk).net.fetch`                                                                                                                        |
-| Shipped files                             | main  | `mainHost(sdk).assets?.resolve("resources/…")`                                                                                                                       |
-| URL schemes, embedded frames              | main  | `mainHost(sdk).protocol`, `.embeddedHosts` (need permissions)                                                                                                        |
-| A stream between your web and main halves | both  | `sdk.ports.handle(name, handler)` in main, `sdk.ports.open(name)` in a window                                                                                        |
-| React access to the kernel                | web   | `@kilo-desktop/kernel/web`: `useSdk`, `useKernel`, `useExtensions`, `useExclusive`, `useDomainObject`, `useDomainObjectState`, `useContextKey`, `RenderContribution` |
+| Need                                      | Where | API                                                                                                                                                              |
+| ----------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Own storage folder, kv stores             | main  | `mainHost(sdk).storage` (`dir`, `kv({ namespace, defaults })`)                                                                                                   |
+| Sandboxed files, fetch                    | main  | `mainHost(sdk).fs`, `mainHost(sdk).net.fetch`                                                                                                                    |
+| Shipped files                             | main  | `mainHost(sdk).assets?.resolve("resources/…")`                                                                                                                   |
+| URL schemes, embedded frames              | main  | `mainHost(sdk).protocol`, `.embeddedHosts` (need permissions)                                                                                                    |
+| A stream between your web and main halves | both  | `sdk.ports.handle(name, handler)` in main, `sdk.ports.open(name)` in a window                                                                                    |
+| React access to the kernel                | web   | `@semafour/kernel/web`: `useSdk`, `useKernel`, `useExtensions`, `useExclusive`, `useDomainObject`, `useDomainObjectState`, `useContextKey`, `RenderContribution` |
 
 Each plugin's data lives in its own storage. Never read or write another
 plugin's files or kv; ask it through its domain object.

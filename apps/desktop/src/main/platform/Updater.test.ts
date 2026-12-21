@@ -53,7 +53,7 @@ class SquirrelMacUpdater extends FakeNativeUpdater {
 }
 
 const zipUrl = (host: string, version: string) =>
-	`${host}/kilo-desktop/latest/darwin/arm64/Kilo-darwin-arm64-${version}.zip`;
+	`${host}/semafour/latest/darwin/arm64/Kilo-darwin-arm64-${version}.zip`;
 
 /** A track's macOS `RELEASES.json`, as Electron Forge's ZIP maker writes it. */
 function releasesFeed(
@@ -349,7 +349,7 @@ describe("DesktopUpdaterService", () => {
 		expect(result.accepted).toBe(true);
 		expect(persistTrack).toHaveBeenCalledWith("stable");
 		expect(fetchNotes).toHaveBeenLastCalledWith(
-			"https://stable.example.com/kilo-desktop/latest/release-notes/latest.json",
+			"https://stable.example.com/semafour/latest/release-notes/latest.json",
 			expect.anything(),
 		);
 		expect(updater.checkForUpdates).toHaveBeenCalledOnce();
@@ -606,7 +606,7 @@ describe("DesktopUpdaterService on macOS", () => {
 
 describe("DesktopUpdaterService on Linux", () => {
 	const debUrl = (host: string, channel: string, arch: string) =>
-		`${host}/kilo-desktop/${channel}/linux/${arch}/kilo-desktop_${notes.version}_${arch}.deb`;
+		`${host}/semafour/${channel}/linux/${arch}/semafour_${notes.version}_${arch}.deb`;
 	const download = (
 		arch: string,
 		url = debUrl("https://updates.example.com", "preview", arch),
@@ -614,7 +614,7 @@ describe("DesktopUpdaterService on Linux", () => {
 		platform: "linux" as const,
 		arch,
 		type: "deb" as const,
-		fileName: "kilo-desktop.deb",
+		fileName: "semafour.deb",
 		url,
 		size: 1024,
 		sha256: "abc123",
@@ -624,7 +624,7 @@ describe("DesktopUpdaterService on Linux", () => {
 		track: "preview" as const,
 		version: notes.version,
 		publishedAt: notes.publishedAt,
-		releaseNotesUrl: `https://updates.example.com/kilo-desktop/preview/release-notes/${notes.version}.json`,
+		releaseNotesUrl: `https://updates.example.com/semafour/preview/release-notes/${notes.version}.json`,
 		downloads: [
 			download("x64"),
 			download("arm64"),
@@ -697,7 +697,7 @@ describe("DesktopUpdaterService on Linux", () => {
 		expect((await service.check()).accepted).toBe(true);
 
 		expect(fetchDocuments).toHaveBeenCalledWith(
-			"https://updates.example.com/kilo-desktop/preview/latest.json",
+			"https://updates.example.com/semafour/preview/latest.json",
 			expect.anything(),
 		);
 		expect(service.state).toMatchObject({
@@ -754,11 +754,11 @@ describe("DesktopUpdaterService on Linux", () => {
 
 	describe("installed from an RPM", () => {
 		const rpmUrl = (arch: string) =>
-			`https://updates.example.com/kilo-desktop/preview/linux/${arch}/kilo-desktop-1.2.3-1.${arch}.rpm`;
+			`https://updates.example.com/semafour/preview/linux/${arch}/semafour-1.2.3-1.${arch}.rpm`;
 		const rpm = (arch: string) => ({
 			...download(arch, rpmUrl(arch)),
 			type: "rpm",
-			fileName: "kilo-desktop.rpm",
+			fileName: "semafour.rpm",
 		});
 
 		it("offers the RPM for this architecture instead of the DEB", async () => {
@@ -992,7 +992,7 @@ describe("DesktopUpdaterService on Linux", () => {
 		expect(persistTrack).toHaveBeenCalledWith("stable");
 		expect(updater.setFeedURL).not.toHaveBeenCalled();
 		expect(fetchDocuments).toHaveBeenCalledWith(
-			"https://stable.example.com/kilo-desktop/latest/latest.json",
+			"https://stable.example.com/semafour/latest/latest.json",
 			expect.anything(),
 		);
 		expect(service.state).toMatchObject({
@@ -1022,7 +1022,7 @@ describe("DesktopUpdaterService on Windows", () => {
 
 		expect(windowsFeed.prepare).toHaveBeenCalledWith(
 			expect.objectContaining({
-				remoteFeedUrl: "https://updates.example.com/kilo-desktop/preview/win32/arm64",
+				remoteFeedUrl: "https://updates.example.com/semafour/preview/win32/arm64",
 				currentVersion: "1.2.2",
 			}),
 		);

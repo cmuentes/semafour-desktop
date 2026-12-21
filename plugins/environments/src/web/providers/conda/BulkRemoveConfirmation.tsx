@@ -7,7 +7,7 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
+} from "@semafour/ui/components/alert-dialog";
 
 import type { CondaEnv, CondaPackage } from "../../../contracts/providers/conda";
 import { useConda, useCondaMutation } from "../../conda";

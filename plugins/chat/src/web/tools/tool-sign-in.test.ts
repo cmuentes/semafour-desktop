@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
 	SIGN_IN_DECLINED_TOOL_ERROR_CODE,
 	SIGN_IN_REQUIRED_TOOL_ERROR_CODE,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import { isSignInRefusal, signInRefusalKind } from "./tool-sign-in";
 

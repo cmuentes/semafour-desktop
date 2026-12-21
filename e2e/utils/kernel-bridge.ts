@@ -2,7 +2,7 @@ import { setTimeout as delay } from "node:timers/promises";
 
 import { getPage } from "@anaconda/playwright-utils/page-utils";
 
-/** Main's answer to a kernel bridge request (`TransportResult` in @kilo-desktop/kernel). */
+/** Main's answer to a kernel bridge request (`TransportResult` in @semafour/kernel). */
 type BridgeResult =
 	| { readonly ok: true; readonly value: unknown }
 	| { readonly ok: false; readonly error: unknown };

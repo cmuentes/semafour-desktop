@@ -1,12 +1,12 @@
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Spinner } from "@semafour/ui/components/spinner";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { toast } from "@semafour/ui/components/sonner";
+import { cn } from "@semafour/ui/lib/utils";
 import { useAui, useAuiState } from "@assistant-ui/react";
 import { ChevronDownIcon } from "lucide-react";
 import { useEffect, useState, type FC } from "react";

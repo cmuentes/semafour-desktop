@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
-import type { CleanupSectionProps } from "@kilo-desktop/plugin-work-sessions/contracts";
-import { FieldError } from "@kilo-desktop/ui/components/field";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { SettingsTarget } from "@kilo-desktop/ui/components/settings-page-header";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { Switch } from "@kilo-desktop/ui/components/switch";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
+import type { CleanupSectionProps } from "@semafour/plugin-work-sessions/contracts";
+import { FieldError } from "@semafour/ui/components/field";
+import { Input } from "@semafour/ui/components/input";
+import { SettingsTarget } from "@semafour/ui/components/settings-page-header";
+import { Switch } from "@semafour/ui/components/switch";
 
 import {
 	DEFAULT_WORKTREE_CLEANUP_STATE,
@@ -17,6 +16,7 @@ import {
 	type WorktreeCleanupPatch,
 	type WorktreeCleanupState,
 } from "../../contracts";
+import { SettingsSummaryRow } from "./SettingsSummaryRow";
 
 interface WorktreesDraft {
 	readonly deleteMerged: boolean;
@@ -131,14 +131,11 @@ function RuleRow({
 }) {
 	return (
 		<SettingsTarget setting={setting}>
-			<SummaryCard.Row>
-				<SummaryCard.Content>
-					<SummaryCard.Title>
-						<label htmlFor={id}>{title}</label>
-					</SummaryCard.Title>
-					<SummaryCard.Description>{description}</SummaryCard.Description>
-				</SummaryCard.Content>
-				<SummaryCard.Actions>
+			<SettingsSummaryRow
+				htmlFor={id}
+				title={title}
+				description={description}
+				actions={
 					<Switch
 						id={id}
 						checked={checked}
@@ -147,8 +144,8 @@ function RuleRow({
 						aria-label={title}
 						data-qa-id={id}
 					/>
-				</SummaryCard.Actions>
-			</SummaryCard.Row>
+				}
+			/>
 		</SettingsTarget>
 	);
 }
@@ -174,14 +171,11 @@ function DaysRow({
 }) {
 	return (
 		<div>
-			<SummaryCard.Row>
-				<SummaryCard.Content>
-					<SummaryCard.Title>
-						<label htmlFor={qaId}>{label}</label>
-					</SummaryCard.Title>
-					<SummaryCard.Description>{description}</SummaryCard.Description>
-				</SummaryCard.Content>
-				<SummaryCard.Actions>
+			<SettingsSummaryRow
+				htmlFor={qaId}
+				title={label}
+				description={description}
+				actions={
 					<div className="flex items-center gap-2">
 						<Input
 							id={qaId}
@@ -198,8 +192,8 @@ function DaysRow({
 						/>
 						<span className="text-muted-foreground text-sm">days</span>
 					</div>
-				</SummaryCard.Actions>
-			</SummaryCard.Row>
+				}
+			/>
 			{valid ? null : (
 				<FieldError className="px-3 pb-3 text-sm">
 					Enter a whole number of days from {min} to {max}.

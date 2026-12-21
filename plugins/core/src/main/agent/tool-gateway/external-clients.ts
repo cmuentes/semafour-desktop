@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 
-import { KernelError, type KvStore } from "@kilo-desktop/kernel";
+import { KernelError, type KvStore } from "@semafour/kernel";
 
 import type {
 	ExternalApp as ExternalClient,

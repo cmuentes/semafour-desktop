@@ -1,7 +1,7 @@
 import { createContext, useContext, useRef, useSyncExternalStore, type ReactNode } from "react";
 
-import { KernelDomainObjects, type DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+import { KernelDomainObjects, type DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
 
 import { sameTarget, type InspectorTarget, type MainDomainObjects } from "../domain-model";
 

@@ -9,7 +9,7 @@ import type { Node, ParseError } from "jsonc-parser";
 import type { KiloLogger } from "./KiloServerManager.js";
 
 export const KILO_CONFIG_FILENAME = "kilo.jsonc";
-export const OWNERSHIP_SIDECAR_FILENAME = ".kilo-desktop-ownership.json";
+export const OWNERSHIP_SIDECAR_FILENAME = ".semafour-ownership.json";
 const LEGACY_OWNERSHIP_SIDECAR_FILENAMES = [
 	".anaconda-desktop-ownership.json",
 	".anaconda-desktop-managed.json",
@@ -490,7 +490,7 @@ export class KiloConfigManager {
 	}
 
 	/**
-	 * Read-only snapshot of `kilo.jsonc` and `.kilo-desktop-ownership.json`
+	 * Read-only snapshot of `kilo.jsonc` and `.semafour-ownership.json`
 	 * without mutating or migrating disk state. Enforces an optional byte cap
 	 * and converts read errors into a layer-level `parseError` instead of throwing.
 	 */

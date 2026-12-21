@@ -4,7 +4,7 @@ import { useState } from "react";
 import type {
 	OnboardingStepImplementation,
 	OnboardingStepProps,
-} from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/plugin-shell/contracts";
 
 import type { WorkspaceDraft } from "../new-folder-context";
 import {

@@ -7,23 +7,23 @@ import {
 	type DomainObjectProvider,
 	type KernelLogger,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { createMainKernel, type MainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testPlugin } from "@kilo-desktop/kernel/testing";
-import shellManifest from "@kilo-desktop/plugin-shell/plugin.json";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testPlugin } from "@semafour/kernel/testing";
+import shellManifest from "@semafour/plugin-shell/plugin.json";
 import {
 	Notifications,
 	SHELL_DEFINITIONS,
 	type NotificationContent,
-} from "@kilo-desktop/plugin-shell/contracts";
-import workSessionsManifest from "@kilo-desktop/plugin-work-sessions/plugin.json";
+} from "@semafour/plugin-shell/contracts";
+import workSessionsManifest from "@semafour/plugin-work-sessions/plugin.json";
 import {
 	Vcs,
 	WORK_SESSIONS_DEFINITIONS,
 	Workspaces,
 	type VcsImplementation,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import manifest from "../../../plugin.json";
 import {
@@ -37,7 +37,7 @@ import { createGitMainEntry, type GitMainOptions } from "../entry";
 
 /* Boots kilo.git's whole main entry on a real main kernel, with stand-ins for kilo.work-sessions' workspaces and kilo.shell's notifications. */
 
-export const APP_ORIGIN = "kilo-desktop://app";
+export const APP_ORIGIN = "semafour://app";
 
 const unused = () => {
 	throw new Error("unused");

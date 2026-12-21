@@ -48,10 +48,10 @@ describe("missingCommand", () => {
 
 describe("missingCommandMessage", () => {
 	it.each([
-		["npx", "npx was not found. Install Node.js, then restart Kilo Desktop."],
-		["uvx", "uvx was not found. Install uv, then restart Kilo Desktop."],
-		["docker", "docker was not found. Install Docker, then restart Kilo Desktop."],
-		["azmcp", "azmcp was not found. Install it, then restart Kilo Desktop."],
+		["npx", "npx was not found. Install Node.js, then restart Semafour."],
+		["uvx", "uvx was not found. Install uv, then restart Semafour."],
+		["docker", "docker was not found. Install Docker, then restart Semafour."],
+		["azmcp", "azmcp was not found. Install it, then restart Semafour."],
 	])("tells the user what to install for %s", (command, message) => {
 		expect(missingCommandMessage(command)).toBe(message);
 	});
@@ -61,12 +61,12 @@ describe("fixMissingCommandPrompt", () => {
 	it("asks for a reviewed install of the runtime and a restart", () => {
 		expect(fixMissingCommandPrompt("npx")).toBe(
 			[
-				"Kilo Desktop can't find the `npx` command, so MCP servers that need Node.js can't start.",
+				"Semafour can't find the `npx` command, so MCP servers that need Node.js can't start.",
 				"",
 				"Help me install Node.js on this computer:",
 				"1. Check my operating system and whether Node.js or a package manager (such as Homebrew or winget) is already installed.",
 				"2. Recommend the official way to install it here, and explain each command before running it.",
-				"3. Confirm `npx` works in a new terminal, then remind me to restart Kilo Desktop so it picks up the new PATH.",
+				"3. Confirm `npx` works in a new terminal, then remind me to restart Semafour so it picks up the new PATH.",
 			].join("\n"),
 		);
 	});

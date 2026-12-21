@@ -1,7 +1,7 @@
 import type {
 	LocalModel,
 	ModelLaunchRecipeSource,
-} from "@kilo-desktop/plugin-local-inference/contracts";
+} from "@semafour/plugin-local-inference/contracts";
 
 import { NVIDIA_MODEL_CATALOG_SOURCE } from "../contracts";
 import { buildLaunchRecipe } from "./recipes/launch-recipe";

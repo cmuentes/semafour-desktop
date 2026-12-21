@@ -8,11 +8,11 @@ import {
 	KernelUpdater,
 	type DomainObjectProvider,
 	type UpdaterState,
-} from "@kilo-desktop/kernel";
-import type { MainKernel } from "@kilo-desktop/kernel/main";
-import { createPluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
-import { toast } from "@kilo-desktop/ui/components/sonner";
-import { SIDEBAR_WIDTH_MIN, SIDEBAR_WIDTH_STORAGE_KEY } from "@kilo-desktop/ui/lib/sidebar-width";
+} from "@semafour/kernel";
+import type { MainKernel } from "@semafour/kernel/main";
+import { createPluginHost } from "@semafour/kernel/testing/plugin-host";
+import { toast } from "@semafour/ui/components/sonner";
+import { SIDEBAR_WIDTH_MIN, SIDEBAR_WIDTH_STORAGE_KEY } from "@semafour/ui/lib/sidebar-width";
 
 import manifest from "../../../plugin.json";
 import { SHELL_DEFINITIONS, SidebarNotice, UPDATE_TRACK_SWITCHER_FLAG } from "../../contracts";
@@ -37,7 +37,7 @@ const downloadedState: UpdateState = {
 	releaseNotes: [
 		{
 			version: "1.2.3",
-			title: "Kilo Desktop v1.2.3",
+			title: "Semafour v1.2.3",
 			publishedAt: "2026-08-26T12:00:00.000Z",
 			bodyMarkdown: "* Faster startup",
 			items: ["Faster startup"],
@@ -57,8 +57,7 @@ const availableState: UpdateState = {
 	...downloadedState,
 	status: "available",
 	downloadedVersion: null,
-	downloadUrl:
-		"https://updates.example.com/kilo-desktop/latest/linux/x64/kilo-desktop_1.2.3_amd64.deb",
+	downloadUrl: "https://updates.example.com/semafour/latest/linux/x64/semafour_1.2.3_amd64.deb",
 };
 
 /** A Preview installation on the Preview track, before any switch. */

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { KernelError } from "@kilo-desktop/kernel";
+import { KernelError } from "@semafour/kernel";
 
 import { chatPaneObject } from "../../contracts";
 import { bindChatToPane } from "./bind-pane-chat";

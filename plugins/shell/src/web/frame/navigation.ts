@@ -5,7 +5,7 @@ import {
 	type Contribution,
 	type DomainObjectAccess,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { DeepLink, Dialog, Navigation, Takeover, type WindowLocation } from "../../contracts";
 import type { ShellUiState } from "./ui-state";

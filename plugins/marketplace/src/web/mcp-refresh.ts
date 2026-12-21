@@ -1,4 +1,4 @@
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { toast } from "@semafour/ui/components/sonner";
 
 import type { MarketplaceMcpStatus } from "../contracts/index";
 

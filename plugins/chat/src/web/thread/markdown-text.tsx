@@ -9,12 +9,12 @@ import { memo, useState, type ComponentProps, type FC } from "react";
 import { defaultUrlTransform, type UrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import { markdownComponents as sharedMarkdownComponents } from "@kilo-desktop/ui/components/markdown-content";
+import { markdownComponents as sharedMarkdownComponents } from "@semafour/ui/components/markdown-content";
 import {
 	composeMarkdownRenderer,
 	type MarkdownRendererComponents,
-} from "@kilo-desktop/ui/components/markdown-extension";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/markdown-extension";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { ChatMarkdownContext } from "../../contracts";
 import { useChatMarkdownContext, useChatMarkdownExtensions } from "./chat-markdown";

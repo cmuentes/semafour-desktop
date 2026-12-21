@@ -7,8 +7,8 @@ import {
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "@kilo-desktop/ui/components/alert-dialog";
-import type { UpdaterState as DesktopUpdateState } from "@kilo-desktop/kernel";
+} from "@semafour/ui/components/alert-dialog";
+import type { UpdaterState as DesktopUpdateState } from "@semafour/kernel";
 
 import { getInstallConfirmation } from "./updateActions";
 

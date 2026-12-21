@@ -1,12 +1,12 @@
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Item,
 	ItemActions,
 	ItemContent,
 	ItemDescription,
 	ItemGroup,
-} from "@kilo-desktop/ui/components/item";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/ui/components/item";
+import { toast } from "@semafour/ui/components/sonner";
 import type { FC } from "react";
 
 import { COMPOSER_SHELF_ROW_CLASS } from "../thread/composer-shelf";

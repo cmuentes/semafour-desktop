@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { CircleAlertIcon } from "lucide-react";
 
-import { Alert, AlertDescription, AlertTitle } from "@kilo-desktop/ui/components/alert";
-import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@kilo-desktop/ui/components/empty";
-import { Spinner } from "@kilo-desktop/ui/components/spinner";
+import { Alert, AlertDescription, AlertTitle } from "@semafour/ui/components/alert";
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@semafour/ui/components/empty";
+import { Spinner } from "@semafour/ui/components/spinner";
 import { resource } from "@assistant-ui/tap";
 import type {
 	McpAppResource,
@@ -25,13 +25,13 @@ import { useMcpAppsHost } from "./mcp-apps-host";
 
 /**
  * URL of the isolated widget shell on the dedicated `mcp-app` origin. The
- * renderer's own origin carries the right scheme (`kilo-desktop` or
- * `kilo-desktop-dev`); only the host differs. Off the custom scheme (e.g. the
+ * renderer's own origin carries the right scheme (`semafour` or
+ * `semafour-dev`); only the host differs. Off the custom scheme (e.g. the
  * web dev server) there is no such origin, so callers fall back to a blob:
  * iframe — a context with no preload bridge anyway.
  */
 function mcpAppShellSrc(location: Pick<Location, "protocol">): string | undefined {
-	if (!location.protocol.startsWith("kilo-desktop")) return undefined;
+	if (!location.protocol.startsWith("semafour")) return undefined;
 	return `${location.protocol}//${MCP_APP_HOST}${MCP_APP_WIDGET_DOCUMENT_PATH}`;
 }
 
@@ -52,7 +52,7 @@ function isShellReadyMessage(data: unknown): boolean {
  */
 const MCP_APP_SHELL_READY_TIMEOUT_MS = 10_000;
 
-const HOST_INFO: McpAppHostInfo = { name: "Kilo Desktop", version: "1.0.0" };
+const HOST_INFO: McpAppHostInfo = { name: "Semafour", version: "1.0.0" };
 const HOST_CONTEXT: McpAppHostContext = {
 	displayMode: "inline",
 	availableDisplayModes: ["inline"],
@@ -102,7 +102,7 @@ function ElectronMcpAppFrame({
 	// Generous default: content-sized widgets stay fully visible (dynamic
 	// height), while absurd values from a buggy widget are still rejected.
 	maxHeight = 4000,
-	hostInfo = { name: "Kilo Desktop", version: "1.0.0" },
+	hostInfo = { name: "Semafour", version: "1.0.0" },
 	hostContext = { displayMode: "inline", availableDisplayModes: ["inline"] },
 	host,
 }: {

@@ -1,6 +1,6 @@
 import { Fragment, useRef, useState, type DragEvent, type ReactNode } from "react";
 
-import { useDomainObjectState, useDropTarget } from "@kilo-desktop/kernel/web";
+import { useDomainObjectState, useDropTarget } from "@semafour/kernel/web";
 import {
 	WorkSessionEntity,
 	WorkSessions,
@@ -9,8 +9,8 @@ import {
 	type WorkSessionRenderers,
 	type WorkSessionsViewProps,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { ScrollArea } from "@kilo-desktop/ui/components/scroll-area";
+} from "@semafour/plugin-work-sessions/contracts";
+import { ScrollArea } from "@semafour/ui/components/scroll-area";
 
 import { BOARD_TELEMETRY_EVENTS } from "../contracts";
 import { insertionIndex, resolveColumns, type BoardColumnView } from "./board-columns";

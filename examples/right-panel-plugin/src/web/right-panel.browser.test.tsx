@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import { renderShell } from "@kilo-desktop/plugin-shell/testing";
+import { renderShell } from "@semafour/plugin-shell/testing";
 
 import manifest from "../../plugin.json";
 import { RIGHT_PANEL_DEFINITIONS } from "../contracts";

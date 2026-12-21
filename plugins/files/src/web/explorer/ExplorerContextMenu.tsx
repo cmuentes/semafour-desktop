@@ -1,13 +1,10 @@
 import type { ContextMenuItem, ContextMenuOpenContext } from "@pierre/trees";
 import { useRef } from "react";
 
-import { useExtensions } from "@kilo-desktop/kernel/web";
-import { ResourceAction, shownResourceActions } from "@kilo-desktop/plugin-work-sessions/contracts";
-import {
-	ActionMenuGroups,
-	type ActionMenuItem,
-} from "@kilo-desktop/ui/components/action-menu-groups";
-import { DropdownMenu, DropdownMenuContent } from "@kilo-desktop/ui/components/dropdown-menu";
+import { useExtensions } from "@semafour/kernel/web";
+import { ResourceAction, shownResourceActions } from "@semafour/plugin-work-sessions/contracts";
+import { ActionMenuGroups, type ActionMenuItem } from "@semafour/ui/components/action-menu-groups";
+import { DropdownMenu, DropdownMenuContent } from "@semafour/ui/components/dropdown-menu";
 
 import { absoluteFilePath, FILE_ENTITY } from "../../contracts/panes.js";
 

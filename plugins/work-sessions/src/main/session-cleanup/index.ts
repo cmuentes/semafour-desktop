@@ -5,8 +5,8 @@ import {
 	type DomainObjectContext,
 	type DomainObjectProvider,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { Chats, type ChatSummary } from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/kernel";
+import { Chats, type ChatSummary } from "@semafour/plugin-core/contracts";
 
 import {
 	DEFAULT_INACTIVE_DAYS,

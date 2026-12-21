@@ -1,4 +1,4 @@
-import type { ModelCatalog } from "@kilo-desktop/plugin-local-inference/contracts";
+import type { ModelCatalog } from "@semafour/plugin-local-inference/contracts";
 
 import { estimateActiveParameters, marketedParameterCount } from "./active-parameters";
 import type { ModelCatalogApiResponse } from "./catalog-api-schemas";

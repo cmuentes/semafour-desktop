@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FC } from "react";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { cn } from "@semafour/ui/lib/utils";
 
 import { AnimatedKiloLogo } from "./animated-kilo-logo.js";
 import { KiloLogo } from "./kilo-logo.js";

@@ -1,9 +1,9 @@
 import * as React from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { useModalLayerRef } from "@kilo-desktop/ui/lib/modal-stack";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { cn } from "@semafour/ui/lib/utils";
+import { useModalLayerRef } from "@semafour/ui/lib/modal-stack";
+import { Button } from "@semafour/ui/components/button";
 
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
 	return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;

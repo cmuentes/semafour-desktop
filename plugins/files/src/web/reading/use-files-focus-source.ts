@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
-import type { FocusSource } from "@kilo-desktop/ui/lib/reading/focus-controller";
+import type { FocusSource } from "@semafour/ui/lib/reading/focus-controller";
 
 import { useFilesReading, type FileFocusTarget } from "./files-reading.js";
 

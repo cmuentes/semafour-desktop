@@ -1,7 +1,7 @@
 // The plugin's definitions, loaded in main and in every window. `zod` and
-// `@kilo-desktop/kernel` are shared by the app: never bundle them.
+// `@semafour/kernel` are shared by the app: never bundle them.
 import { z } from "zod";
-import { defineDomainObject, method } from "@kilo-desktop/kernel";
+import { defineDomainObject, method } from "@semafour/kernel";
 
 export const Counter = defineDomainObject({
 	id: "example.user-hello/counter",

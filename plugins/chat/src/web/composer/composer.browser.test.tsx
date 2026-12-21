@@ -8,13 +8,13 @@ import {
 	KernelKeybindings,
 	type CommandHandler,
 	type PluginEntry,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 import {
 	EMPTY_WORK_SESSION_PANES,
 	WorkSessionsWindow,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
-import { testWebEntry } from "@kilo-desktop/plugin-work-sessions/testing";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+} from "@semafour/plugin-work-sessions/contracts";
+import { testWebEntry } from "@semafour/plugin-work-sessions/testing";
+import { toast } from "@semafour/ui/components/sonner";
 
 import {
 	AutoApprove,

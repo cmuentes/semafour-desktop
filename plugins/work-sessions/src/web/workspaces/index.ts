@@ -1,5 +1,5 @@
-import { KernelCommand, type PluginSdk } from "@kilo-desktop/kernel";
-import { Dialog, Navigation, OnboardingStep } from "@kilo-desktop/plugin-shell/contracts";
+import { KernelCommand, type PluginSdk } from "@semafour/kernel";
+import { Dialog, Navigation, OnboardingStep } from "@semafour/plugin-shell/contracts";
 
 import {
 	WORKSPACE_DIALOGS_KEY,

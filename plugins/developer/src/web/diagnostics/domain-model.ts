@@ -8,7 +8,7 @@ import {
 	type MethodSpecs,
 	type QualifiedId,
 	type WhenExpression,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { formatEvent, formatMethod, formatType } from "./schema-format";
 

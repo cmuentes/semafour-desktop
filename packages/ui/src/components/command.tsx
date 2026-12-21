@@ -1,15 +1,15 @@
 import * as React from "react";
 import { Command as CommandPrimitive } from "cmdk";
 
-import { cn } from "@kilo-desktop/ui/lib/utils";
-import { menuListHeight, menuRow, menuSeparator } from "@kilo-desktop/ui/lib/menu-styles";
+import { cn } from "@semafour/ui/lib/utils";
+import { menuListHeight, menuRow, menuSeparator } from "@semafour/ui/lib/menu-styles";
 import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
-} from "@kilo-desktop/ui/components/dialog";
+} from "@semafour/ui/components/dialog";
 import { SearchIcon, CheckIcon } from "lucide-react";
 
 function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {

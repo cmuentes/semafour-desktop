@@ -13,7 +13,7 @@ import {
 	session,
 } from "electron";
 
-import { protocolSchemes, BUNDLED_PLUGINS } from "@kilo-desktop/bundled-plugins";
+import { protocolSchemes, BUNDLED_PLUGINS } from "@semafour/bundled-plugins";
 import {
 	USER_PLUGINS_CHANNEL,
 	KERNEL_API_VERSION,
@@ -24,12 +24,8 @@ import {
 	type EmbeddedHostRegistration,
 	type KernelLogger,
 	type KeyboardPlatform,
-} from "@kilo-desktop/kernel";
-import {
-	createMainKernel,
-	type MainKernel,
-	type WindowOpenRequest,
-} from "@kilo-desktop/kernel/main";
+} from "@semafour/kernel";
+import { createMainKernel, type MainKernel, type WindowOpenRequest } from "@semafour/kernel/main";
 
 import { getAppIdentity } from "$config/app-identity.js";
 import { requestDevRelaunch } from "$config/dev-relaunch.js";
@@ -91,7 +87,7 @@ import { createHostServices } from "./host-services.js";
 import { bundledPluginRoot, bundledWebPluginIds, mainRegistrations } from "./plugins.js";
 
 const SAFE_MODE_SWITCH = "--safe-mode";
-const KEYCHAIN_SERVICE = "Kilo Desktop Plugins";
+const KEYCHAIN_SERVICE = "Semafour Plugins";
 const KEYBOARD_SYNC_CHANNEL = "kernel:keyboard-sync";
 const ONLINE_POLL_MS = 30_000;
 
@@ -723,7 +719,7 @@ export class KernelApplication {
 	async #confirm(kind: "quit" | "window-close", reasons: readonly string[]): Promise<boolean> {
 		const options: Electron.MessageBoxOptions = {
 			type: "warning",
-			message: kind === "quit" ? "Quit Kilo Desktop?" : "Close this window?",
+			message: kind === "quit" ? "Quit Semafour?" : "Close this window?",
 			detail: reasons.join("\n"),
 			buttons: [kind === "quit" ? "Quit Anyway" : "Close Anyway", "Cancel"],
 			defaultId: 1,

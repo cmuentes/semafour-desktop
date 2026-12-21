@@ -8,7 +8,7 @@ const silentLogger = { info() {}, warn() {}, error() {}, debug() {} };
 const baseConfig: TelemetryConfig = {
 	posthogKey: "phc_test",
 	posthogHost: "https://us.i.posthog.com",
-	serviceId: "kilo-desktop",
+	serviceId: "semafour",
 	serviceVersion: "1.2.3",
 };
 
@@ -86,7 +86,7 @@ describe("PostHogProvider", () => {
 						foo: "bar",
 						installationId: "install-1",
 						appRunId: "run-1",
-						appName: "kilo-desktop",
+						appName: "semafour",
 						appVersion: "1.2.3",
 						platform: process.platform,
 						os_version: expect.any(String),

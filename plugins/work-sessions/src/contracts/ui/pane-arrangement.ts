@@ -1,8 +1,8 @@
 import type { ComponentType, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { z } from "zod";
 
-import { defineExtensionPoint, implementation } from "@kilo-desktop/kernel";
-import type { PaneDescriptor, PaneLayout } from "@kilo-desktop/pane-layout";
+import { defineExtensionPoint, implementation } from "@semafour/kernel";
+import type { PaneDescriptor, PaneLayout } from "@semafour/pane-layout";
 
 export {
 	addPane,
@@ -24,7 +24,7 @@ export {
 	type PaneDescriptor,
 	type PaneGroup,
 	type PaneLayout,
-} from "@kilo-desktop/pane-layout";
+} from "@semafour/pane-layout";
 
 import { paneArrangementSchema, type PaneStatus } from "../model/panes";
 

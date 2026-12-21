@@ -4,7 +4,7 @@ import type {
 	PermissionDetailProps,
 	PermissionInteraction,
 	PermissionRendererImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
+} from "@semafour/plugin-chat/contracts";
 
 import {
 	isPerActionCondaMutation,

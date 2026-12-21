@@ -6,7 +6,7 @@ import {
 	defineEntity,
 	implementation,
 	method,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 const nothing = z.undefined();
 

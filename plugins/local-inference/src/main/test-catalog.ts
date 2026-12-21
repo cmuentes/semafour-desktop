@@ -3,8 +3,8 @@
 // set by the test.
 import { vi } from "vitest";
 
-import { definePlugin, type PluginRegistration } from "@kilo-desktop/kernel";
-import { testPlugin } from "@kilo-desktop/kernel/testing";
+import { definePlugin, type PluginRegistration } from "@semafour/kernel";
+import { testPlugin } from "@semafour/kernel/testing";
 
 import {
 	ModelCatalogPoint,

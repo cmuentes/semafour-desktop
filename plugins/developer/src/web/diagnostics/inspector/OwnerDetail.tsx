@@ -1,10 +1,5 @@
-import {
-	KERNEL_OWNER,
-	KernelApp,
-	KernelPlugins,
-	type DomainObjectState,
-} from "@kilo-desktop/kernel";
-import { useDomainObjectState, useKernel } from "@kilo-desktop/kernel/web";
+import { KERNEL_OWNER, KernelApp, KernelPlugins, type DomainObjectState } from "@semafour/kernel";
+import { useDomainObjectState, useKernel } from "@semafour/kernel/web";
 
 import {
 	summarizeKernel,

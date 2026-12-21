@@ -9,9 +9,9 @@ import {
 	KernelIdentity,
 	KernelTelemetry,
 	type PluginRegistration,
-} from "@kilo-desktop/kernel";
-import { createMainKernel } from "@kilo-desktop/kernel/main";
-import { createMemoryStorage, createTestHost, testPlugin } from "@kilo-desktop/kernel/testing";
+} from "@semafour/kernel";
+import { createMainKernel } from "@semafour/kernel/main";
+import { createMemoryStorage, createTestHost, testPlugin } from "@semafour/kernel/testing";
 
 import manifest from "../../plugin.json";
 import {
@@ -113,7 +113,7 @@ async function bootCore(
 		}),
 	});
 	const kernel = createMainKernel({
-		host: createTestHost({ rendererOrigins: ["kilo-desktop://app"] }),
+		host: createTestHost({ rendererOrigins: ["semafour://app"] }),
 		registrations: [
 			...(overrides.extraPlugins ?? []),
 			{ manifest, definitions: CORE_DEFINITIONS, entry },

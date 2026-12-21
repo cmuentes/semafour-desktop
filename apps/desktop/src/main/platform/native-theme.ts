@@ -1,6 +1,6 @@
 import { nativeTheme, type NativeTheme } from "electron";
 
-import { DEFAULT_THEME_SOURCE } from "@kilo-desktop/ui/themes/theme-tokens";
+import { DEFAULT_THEME_SOURCE } from "@semafour/ui/themes/theme-tokens";
 
 import type { ElectronWindow } from "./ElectronWindow.js";
 import type { PreferencesStore } from "./PreferencesStore.js";

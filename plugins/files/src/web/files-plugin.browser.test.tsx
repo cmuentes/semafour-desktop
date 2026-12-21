@@ -5,8 +5,8 @@ import {
 	ComposerMention,
 	type ComposerMentionImplementation,
 	type MentionSearchContext,
-} from "@kilo-desktop/plugin-chat/contracts";
-import { PaneKind } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-chat/contracts";
+import { PaneKind } from "@semafour/plugin-work-sessions/contracts";
 
 import { FILES_PANE_KIND } from "../contracts/panes.js";
 import {

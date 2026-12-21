@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelError, KernelOs } from "@kilo-desktop/kernel";
-import { toast } from "@kilo-desktop/ui/components/sonner";
+import { KernelError, KernelOs } from "@semafour/kernel";
+import { toast } from "@semafour/ui/components/sonner";
 
 import { AboutSection, SupportRow } from "../../contracts";
 import { contributor, renderShell } from "../../testing";

@@ -93,7 +93,7 @@ Leave out `node_modules`: it isn't loaded.
 
 A v1 manifest, as for any plugin ([README.md](./README.md#the-manifest-pluginjson-v1)), plus:
 
-- `engines["kilo-desktop"]` — **required**: the plugin API versions it works
+- `engines["semafour"]` — **required**: the plugin API versions it works
   with, as a semver range (`"^1.0"`). The app offers `KERNEL_API_VERSION`
   (`1.0.0`) and refuses plugins outside the range.
 - `main`, `web`, `contracts` — paths of **built** ES modules (`.js`/`.mjs`),
@@ -109,7 +109,7 @@ other than `windows`, `dialogs`, `clipboard`, `os` and `notifications`.
 These are manifest checks, not a sandbox. They decide what a plugin may
 declare and so what the kernel grants it, but a user plugin's main code has
 full Node, and its window code shares the window with the app (including
-`@kilo-desktop/kernel/web`, which reaches the kernel and other plugins'
+`@semafour/kernel/web`, which reaches the kernel and other plugins'
 sdks). Your approval is the protection, not the permission list.
 
 ## Shared modules
@@ -118,10 +118,10 @@ Your code runs against the app's own copies of these — keep them external
 when you bundle (`external: [...]` in Vite/esbuild/rolldown), never bundle
 them:
 
-| Where   | Modules                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Main    | `zod`, `@kilo-desktop/kernel`                                                                                                                                                                                                                                                                                                                                                                      |
-| Windows | `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `zod`, `@kilo-desktop/kernel`, `@kilo-desktop/kernel/web`, `@kilo-desktop/ui/lib/utils`, and `@kilo-desktop/ui/components/` `alert`, `badge`, `button`, `card`, `checkbox`, `empty`, `field`, `input`, `item`, `kbd`, `label`, `scroll-area`, `select`, `separator`, `skeleton`, `spinner`, `switch`, `tabs`, `textarea`, `tooltip` |
+| Where   | Modules                                                                                                                                                                                                                                                                                                                                                                            |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Main    | `zod`, `@semafour/kernel`                                                                                                                                                                                                                                                                                                                                                          |
+| Windows | `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `zod`, `@semafour/kernel`, `@semafour/kernel/web`, `@semafour/ui/lib/utils`, and `@semafour/ui/components/` `alert`, `badge`, `button`, `card`, `checkbox`, `empty`, `field`, `input`, `item`, `kbd`, `label`, `scroll-area`, `select`, `separator`, `skeleton`, `spinner`, `switch`, `tabs`, `textarea`, `tooltip` |
 
 Anything else (icons, your own libraries) you bundle. The app's Tailwind
 classes exist only where the app itself uses them: style your own markup with

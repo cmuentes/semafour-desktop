@@ -1,4 +1,4 @@
-import { useKernel } from "@kilo-desktop/kernel/web";
+import { useKernel } from "@semafour/kernel/web";
 
 import { item } from "../diagnostics-summary";
 import { describeEntity } from "../domain-model";

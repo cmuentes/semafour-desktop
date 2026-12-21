@@ -2,14 +2,14 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
-import { KernelWindows } from "@kilo-desktop/kernel";
-import { KernelProvider, RenderContribution } from "@kilo-desktop/kernel/web";
+import { KernelWindows } from "@semafour/kernel";
+import { KernelProvider, RenderContribution } from "@semafour/kernel/web";
 import {
 	PANE_WINDOW_VIEW,
 	WorkSessionAction,
 	type WorkSession,
 	type WorkSessionActionProps,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { AGENT_PANE_KIND, chatPaneObject, paneChatId } from "../../contracts";
 import { agentPane, chatSummary, renderAgentPane, workSession } from "../../test/chat-host";

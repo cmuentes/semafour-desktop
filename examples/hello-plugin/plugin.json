@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"description": "A minimal example plugin: a domain object in main, a command and a telemetry event.",
 	"engines": {
-		"kilo-desktop": "^1.0"
+		"semafour": "^1.0"
 	},
 	"main": "./src/main/index.ts",
 	"web": "./src/web/index.ts",

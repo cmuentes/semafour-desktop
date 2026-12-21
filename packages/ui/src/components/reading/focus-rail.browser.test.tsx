@@ -3,7 +3,7 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import { FocusRail, type FocusRailTarget } from "./focus-rail";
 

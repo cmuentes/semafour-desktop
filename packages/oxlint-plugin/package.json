@@ -1,9 +1,9 @@
 {
-	"name": "@kilo-desktop/oxlint-plugin",
+	"name": "@semafour/oxlint-plugin",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"description": "Kilo Desktop's own oxlint rules (React Compiler coverage), loaded through jsPlugins in .oxlintrc.json",
+	"description": "Semafour's own oxlint rules (React Compiler coverage), loaded through jsPlugins in .oxlintrc.json",
 	"author": "Anaconda, Inc.",
 	"license": "SEE LICENSE IN ../../LICENSE.md",
 	"exports": {

@@ -1,4 +1,4 @@
-import { mainHost, type KvStore, type PluginSdk } from "@kilo-desktop/kernel";
+import { mainHost, type KvStore, type PluginSdk } from "@semafour/kernel";
 
 import { ONBOARDING_VERSION, Onboarding, type OnboardingState } from "../contracts";
 

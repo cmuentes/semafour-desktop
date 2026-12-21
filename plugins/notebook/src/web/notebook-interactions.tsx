@@ -1,9 +1,9 @@
-import { useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObjectState } from "@semafour/kernel/web";
 import type {
 	PermissionDetailProps,
 	PermissionRendererImplementation,
-} from "@kilo-desktop/plugin-chat/contracts";
-import { Panes, type WorkSessionPanes } from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-chat/contracts";
+import { Panes, type WorkSessionPanes } from "@semafour/plugin-work-sessions/contracts";
 
 import { NOTEBOOK_PANE_KIND, notebookFileOf, notebookIdOf } from "../contracts";
 

@@ -14,9 +14,9 @@ import {
 	type PluginRegistration,
 	type PluginSdk,
 	type TelemetryEnvelope,
-} from "@kilo-desktop/kernel";
-import { createMemoryStorage, testPlugin } from "@kilo-desktop/kernel/testing";
-import type { NotificationContent } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/kernel";
+import { createMemoryStorage, testPlugin } from "@semafour/kernel/testing";
+import type { NotificationContent } from "@semafour/plugin-shell/contracts";
 
 import {
 	DEFAULT_WORKSPACE_IDENTITY_COLOR,

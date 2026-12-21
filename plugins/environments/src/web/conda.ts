@@ -8,8 +8,8 @@ import {
 	type UseMutationResult,
 	type UseQueryResult,
 } from "@tanstack/react-query";
-import { KernelError, type DomainObjectMethods } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { KernelError, type DomainObjectMethods } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 
 import { Conda, type CondaStatus } from "../contracts/index";
 

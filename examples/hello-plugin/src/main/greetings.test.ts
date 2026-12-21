@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { definePlugin, KernelDataCollection, KernelTelemetrySink } from "@kilo-desktop/kernel";
-import { createPluginHost, type PluginHost } from "@kilo-desktop/kernel/testing/plugin-host";
+import { definePlugin, KernelDataCollection, KernelTelemetrySink } from "@semafour/kernel";
+import { createPluginHost, type PluginHost } from "@semafour/kernel/testing/plugin-host";
 
 import manifest from "../../plugin.json";
 import { Greetings, HELLO_DEFINITIONS } from "../contracts";

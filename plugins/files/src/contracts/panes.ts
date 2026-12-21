@@ -2,7 +2,7 @@ import {
 	FileEntity,
 	resolvePathInFolders,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 /**
  * The Files pane kind. A pane without a file is an explorer (the folder

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { UpdaterState } from "@kilo-desktop/kernel";
+import type { UpdaterState } from "@semafour/kernel";
 
 import { awaitedStableVersion } from "./awaitingStable";
 

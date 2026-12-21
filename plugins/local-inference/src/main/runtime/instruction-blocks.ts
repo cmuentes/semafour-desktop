@@ -1,7 +1,7 @@
 /**
  * Kilo writes each loaded instruction file (AGENTS.md) into the system prompt
  * as `Instructions from: <path>\n<content>`, blocks joined by blank lines, and
- * no end marker; Kilo Desktop writes the additional workspace folders' files
+ * no end marker; Semafour writes the additional workspace folders' files
  * the same way, inside its own context lines. The heading and those lines
  * live in kilo.chat's contracts so Desktop's writer and this reader agree.
  */
@@ -9,7 +9,7 @@ import {
 	DESKTOP_CONTEXT_END,
 	DESKTOP_CONTEXT_START,
 	INSTRUCTIONS_HEADING,
-} from "@kilo-desktop/plugin-chat/contracts";
+} from "@semafour/plugin-chat/contracts";
 
 /** The most instruction text a compact local prompt carries, whatever the model's context. */
 export const MAX_LOCAL_INSTRUCTIONS_CHARS = 48 * 1024;
@@ -70,7 +70,7 @@ function blocksOf(text: string): string[] {
 
 /**
  * The instruction-file blocks in a chat request's system messages. A block
- * runs from its heading to the next heading, one of Kilo Desktop's context
+ * runs from its heading to the next heading, one of Semafour's context
  * lines, or the end of its message. Kilo's own sections that follow its last
  * block before Desktop's context (skills, MCP instructions) still ride along
  * with it; the local prompt's budget bounds them.

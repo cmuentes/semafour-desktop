@@ -30,7 +30,7 @@ jobs:
         with:
           pnpm-cache: "false"
       - name: Install smoke-test dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts --filter '@kilo-desktop/desktop...'
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter '@semafour/desktop...'
       - name: Read the pinned artifact ID
         id: candidate
         shell: bash
@@ -57,6 +57,6 @@ jobs:
           RELEASE_ARTIFACT_PIN: ${{ inputs.artifact_pin }}
           RELEASE_ARTIFACT_DOWNLOAD: ${{ runner.temp }}/release-artifact
           RELEASE_ARTIFACT_DESTINATION: ${{ github.workspace }}/apps/desktop/out
-        run: pnpm --filter @kilo-desktop/desktop exec tsx config/install-release-artifact.ts
+        run: pnpm --filter @semafour/desktop exec tsx config/install-release-artifact.ts
       - name: Smoke-test updater payload
-        run: pnpm --filter @kilo-desktop/desktop run release:smoke
+        run: pnpm --filter @semafour/desktop run release:smoke

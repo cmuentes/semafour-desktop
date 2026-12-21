@@ -1,4 +1,4 @@
-import { defineEntity } from "@kilo-desktop/kernel";
+import { defineEntity } from "@semafour/kernel";
 
 /**
  * Entities kilo.work-sessions owns without a collection: openers,

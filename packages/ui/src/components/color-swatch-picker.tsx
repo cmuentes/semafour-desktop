@@ -8,12 +8,12 @@ import {
 } from "react";
 import { PipetteIcon } from "lucide-react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@kilo-desktop/ui/components/popover";
-import { ToggleGroup, ToggleGroupItem } from "@kilo-desktop/ui/components/toggle-group";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@kilo-desktop/ui/components/tooltip";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { Input } from "@semafour/ui/components/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@semafour/ui/components/popover";
+import { ToggleGroup, ToggleGroupItem } from "@semafour/ui/components/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@semafour/ui/components/tooltip";
+import { cn } from "@semafour/ui/lib/utils";
 
 type ColorSwatch = {
 	value: string;

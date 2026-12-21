@@ -1,4 +1,4 @@
-import { escapeGlob, toPosixPath } from "@kilo-desktop/plugin-work-sessions/contracts";
+import { escapeGlob, toPosixPath } from "@semafour/plugin-work-sessions/contracts";
 
 import { KILO_WORKTREE_SEGMENTS, type DiffMode, type GitRepositoryType } from "../../../contracts";
 import { folderName } from "./folder-name";

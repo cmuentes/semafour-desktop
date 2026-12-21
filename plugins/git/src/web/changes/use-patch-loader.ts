@@ -1,5 +1,5 @@
 // Derived from Pierre's diffshub (apps/diffshub/components/usePatchLoader.ts), Copyright 2025 Pierre Computer Company,
-// Apache-2.0. Modified for Kilo Desktop; see THIRD_PARTY_NOTICES.md.
+// Apache-2.0. Modified for Semafour; see THIRD_PARTY_NOTICES.md.
 
 import { type CodeViewItem, processFile } from "@pierre/diffs";
 import { type CodeViewHandle, useStableCallback } from "@pierre/diffs/react";

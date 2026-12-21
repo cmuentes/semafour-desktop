@@ -30,8 +30,8 @@ import {
 	type PluginManifest,
 	type PluginRegistration,
 	type WindowUserPlugin,
-} from "@kilo-desktop/kernel";
-import type { UserPluginsHost } from "@kilo-desktop/kernel/main";
+} from "@semafour/kernel";
+import type { UserPluginsHost } from "@semafour/kernel/main";
 
 import { readPluginArchive } from "./user-plugin-archive.js";
 import { pluginRelativePath } from "./plugin-relative-path.js";
@@ -108,7 +108,7 @@ export interface UserPluginsOptions {
 	readonly store: KvStore<UserPluginsSettings>;
 	/** Bundled plugin ids, which a user plugin may not take. */
 	readonly reservedIds: ReadonlySet<string>;
-	/** The kernel's plugin API version, checked against `engines["kilo-desktop"]`. */
+	/** The kernel's plugin API version, checked against `engines["semafour"]`. */
 	readonly apiVersion: string;
 	/**
 	 * The `user-plugins` flag's value when it is already known at launch (see
@@ -188,7 +188,7 @@ const MODULE_EXTENSIONS = new Set([".js", ".mjs"]);
  * Host permissions a user plugin's manifest may declare; the rest govern the
  * app itself or other plugins. This is a manifest check, not a boundary: a
  * user plugin's main code has full Node, and its web code shares the
- * window's realm and `@kilo-desktop/kernel/web` (so it can reach the kernel
+ * window's realm and `@semafour/kernel/web` (so it can reach the kernel
  * sdk and other plugins' sdks). It keeps a plugin from *asking* for app-level
  * access through the kernel; consent is what keeps untrusted code out.
  */
@@ -765,7 +765,7 @@ export function approvalPrompt(request: ApprovalRequest): {
 				`Folder: ${promptText(request.folder)}`,
 				`Files (SHA-256): ${request.hash}`,
 			].join("\n"),
-			"It will have the same access to your files, network and accounts as Kilo Desktop.",
+			"It will have the same access to your files, network and accounts as Semafour.",
 			"ONLY ENABLE PLUGINS YOU WROTE OR TRUST.",
 		].join("\n\n"),
 	};
@@ -994,9 +994,9 @@ function manifestProblem(
 	if (manifest.id.split(".")[0] === RESERVED_PUBLISHER || options.reservedIds.has(manifest.id)) {
 		return `The id "${manifest.id}" is reserved for plugins that ship with the app.`;
 	}
-	const range = manifest.engines?.["kilo-desktop"];
+	const range = manifest.engines?.["semafour"];
 	if (range === undefined) {
-		return 'Its manifest must name the plugin API versions it supports in engines["kilo-desktop"] (e.g. "^1.0").';
+		return 'Its manifest must name the plugin API versions it supports in engines["semafour"] (e.g. "^1.0").';
 	}
 	if (validRange(range) === null || !satisfies(options.apiVersion, range)) {
 		return `Needs plugin API ${range}; this app offers ${options.apiVersion}.`;

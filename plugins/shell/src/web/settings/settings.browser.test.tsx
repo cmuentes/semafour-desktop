@@ -6,7 +6,7 @@ import { useState } from "react";
 import {
 	SettingsPageHeader,
 	useSettingsBreadcrumbs,
-} from "@kilo-desktop/ui/components/settings-page-header";
+} from "@semafour/ui/components/settings-page-header";
 
 import { SettingsSection } from "../../contracts";
 import { contributor, renderShell } from "../../testing";

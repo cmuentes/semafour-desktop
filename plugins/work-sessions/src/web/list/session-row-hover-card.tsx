@@ -3,12 +3,12 @@ import {
 	PreviewCard,
 	PreviewCardContent,
 	PreviewCardTrigger,
-} from "@kilo-desktop/ui/components/preview-card";
-import { TOOLTIP_DELAY_MS } from "@kilo-desktop/ui/components/tooltip";
+} from "@semafour/ui/components/preview-card";
+import { TOOLTIP_DELAY_MS } from "@semafour/ui/components/tooltip";
 import { CircleAlertIcon, FolderIcon, GitBranchIcon, GitForkIcon, MonitorIcon } from "lucide-react";
 import { createContext, use, useState, type FC, type ReactElement, type ReactNode } from "react";
 
-import { RenderContribution, useExtensions } from "@kilo-desktop/kernel/web";
+import { RenderContribution, useExtensions } from "@semafour/kernel/web";
 import { type WorkSession } from "../../contracts";
 
 import type { SessionActivity } from "./session-activity";

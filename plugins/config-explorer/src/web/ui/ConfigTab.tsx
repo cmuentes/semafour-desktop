@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { ChevronDownIcon, SearchIcon } from "lucide-react";
 
-import { Badge } from "@kilo-desktop/ui/components/badge";
-import { Button } from "@kilo-desktop/ui/components/button";
+import { Badge } from "@semafour/ui/components/badge";
+import { Button } from "@semafour/ui/components/button";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@kilo-desktop/ui/components/collapsible";
-import { Input } from "@kilo-desktop/ui/components/input";
-import { SettingsSection } from "@kilo-desktop/ui/components/settings-page-header";
-import { SUMMARY_CARD_SURFACE } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+} from "@semafour/ui/components/collapsible";
+import { Input } from "@semafour/ui/components/input";
+import { SettingsSection } from "@semafour/ui/components/settings-page-header";
+import { SUMMARY_CARD_SURFACE } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import {
 	filterConfigSectionsByLayer,

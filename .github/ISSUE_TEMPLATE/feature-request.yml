@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea or improvement for Kilo Desktop
+description: Suggest an idea or improvement for Semafour
 labels: ["enhancement", "needs-triage"]
 body:
   - type: markdown
@@ -19,7 +19,7 @@ body:
     id: area
     attributes:
       label: Area
-      description: Which part of Kilo Desktop is this about? It helps us route your request.
+      description: Which part of Semafour is this about? It helps us route your request.
       options:
         - Chat and work sessions
         - Files and git changes

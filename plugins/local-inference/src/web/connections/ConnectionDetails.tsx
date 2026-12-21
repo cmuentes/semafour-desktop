@@ -1,10 +1,10 @@
 import { CopyIcon, EyeIcon, EyeOffIcon } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@kilo-desktop/ui/components/button";
-import { SettingsSection } from "@kilo-desktop/ui/components/settings-page-header";
-import { SummaryCard } from "@kilo-desktop/ui/components/summary-card";
-import { cn } from "@kilo-desktop/ui/lib/utils";
+import { Button } from "@semafour/ui/components/button";
+import { SettingsSection } from "@semafour/ui/components/settings-page-header";
+import { SummaryCard } from "@semafour/ui/components/summary-card";
+import { cn } from "@semafour/ui/lib/utils";
 
 import type { LocalConnectionInfo } from "../../contracts/index";
 import { ConnectionRequestPopover } from "./ConnectionRequestPopover";

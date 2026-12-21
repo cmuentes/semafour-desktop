@@ -48,7 +48,7 @@ runs:
     - uses: ./.github/actions/install-test-runtime
       with:
         runtime: electron
-        package-name: "@kilo-desktop/desktop"
+        package-name: "@semafour/desktop"
 
     # Specs drive the packaged app through `_electron.launch` and never open a
     # Playwright browser, so no Chromium download. The runner images already
@@ -60,7 +60,7 @@ runs:
 
     - name: Package desktop for e2e
       shell: bash
-      run: pnpm --filter @kilo-desktop/desktop run package:e2e
+      run: pnpm --filter @semafour/desktop run package:e2e
 
     - name: Run e2e
       shell: bash
@@ -87,9 +87,9 @@ runs:
         args=()
         if [ -n "$E2E_SHARD" ] && [ -n "$E2E_GREP" ]; then args+=(--pass-with-no-tests); fi
         if [ "$INPUT_XVFB" = "true" ]; then
-          xvfb-run --auto-servernum pnpm --filter @kilo-desktop/e2e run "$INPUT_SCRIPT" "${args[@]}"
+          xvfb-run --auto-servernum pnpm --filter @semafour/e2e run "$INPUT_SCRIPT" "${args[@]}"
         else
-          pnpm --filter @kilo-desktop/e2e run "$INPUT_SCRIPT" "${args[@]}"
+          pnpm --filter @semafour/e2e run "$INPUT_SCRIPT" "${args[@]}"
         fi
     - name: Report flaky tests
       if: ${{ !cancelled() }}

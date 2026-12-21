@@ -5,7 +5,7 @@ import {
 	KERNEL_CONTEXT_KEYS,
 	KERNEL_DEFINITIONS,
 	manifestSchema,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { BUNDLED_PLUGINS } from "./plugins";
 import { withEntries } from "./registrations";

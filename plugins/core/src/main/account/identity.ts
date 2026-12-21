@@ -1,4 +1,4 @@
-import type { AccountInput } from "@kilo-desktop/kernel";
+import type { AccountInput } from "@semafour/kernel";
 
 import type { AccountState } from "../../contracts";
 

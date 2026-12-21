@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { useDomainObject, useDomainObjectState } from "@kilo-desktop/kernel/web";
+import { useDomainObject, useDomainObjectState } from "@semafour/kernel/web";
 import {
 	Workspaces,
 	type WorkSession,
 	type Workspace,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 import { PullRequests, Repository, type PullRequestEntry } from "../../contracts";
 import { statusQuery } from "../shared/repository-queries";

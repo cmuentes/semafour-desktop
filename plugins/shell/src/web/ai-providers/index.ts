@@ -1,4 +1,4 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 
 /**
  * AI providers: the list, connect and custom-provider dialogs of Settings →

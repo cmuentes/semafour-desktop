@@ -1,10 +1,10 @@
-import type { PluginSdk } from "@kilo-desktop/kernel";
+import type { PluginSdk } from "@semafour/kernel";
 import {
 	workSessionFolders,
 	WorkSessions,
 	Workspaces,
 	type WorkSessionFolder,
-} from "@kilo-desktop/plugin-work-sessions/contracts";
+} from "@semafour/plugin-work-sessions/contracts";
 
 /** The folders a work session shows (its isolated copy standing in for the primary); none without a workspace. */
 export function foldersOfWorkSession(sdk: PluginSdk, workSessionId: string): WorkSessionFolder[] {

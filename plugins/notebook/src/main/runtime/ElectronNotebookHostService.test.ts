@@ -196,7 +196,7 @@ describe("ElectronNotebookHostService", () => {
 			packageManager: "conda",
 			workingDir: "/projects/analysis",
 			socketPath: "/tmp/nightly.sock",
-			peerLabel: "kilo-desktop:kilo-1",
+			peerLabel: "semafour:kilo-1",
 			description: "Analysis",
 		});
 		expect(mocks.serve).toHaveBeenCalledWith(
@@ -254,7 +254,7 @@ describe("ElectronNotebookHostService", () => {
 			});
 			expect(mocks.openRelayPath).toHaveBeenCalledWith(canonicalNotebookPath, {
 				socketPath: "/tmp/nightly.sock",
-				peerLabel: "kilo-desktop:open-file",
+				peerLabel: "semafour:open-file",
 				description: "analysis.ipynb",
 			});
 			expect(nativeRelay.close).not.toHaveBeenCalled();
@@ -451,7 +451,7 @@ describe("ElectronNotebookHostService", () => {
 
 		expect(mocks.openRelayPath).toHaveBeenCalledWith("/tmp/analysis.ipynb", {
 			socketPath: "/tmp/nightly.sock",
-			peerLabel: "kilo-desktop:kilo-1",
+			peerLabel: "semafour:kilo-1",
 			description: "analysis.ipynb",
 		});
 		expect(mocks.createRelay).not.toHaveBeenCalled();
@@ -947,7 +947,7 @@ describe("ElectronNotebookHostService", () => {
 		await expect(handler.invoke("system.getFontFamilies", undefined)).resolves.toEqual([]);
 	});
 
-	it("rejects opening or cloning notebooks outside the Kilo Desktop side panel", async () => {
+	it("rejects opening or cloning notebooks outside the Semafour side panel", async () => {
 		const platform = fakePlatform({ host: desktopHost() });
 		const service = new ElectronNotebookHostService({ platform, socketPath: "/tmp/nightly.sock" });
 		await service.connect(
@@ -962,10 +962,10 @@ describe("ElectronNotebookHostService", () => {
 
 		await expect(
 			handler.invoke("notebook.openInNewWindow", { path: "/tmp/a.ipynb" }),
-		).rejects.toThrow(/Opening a notebook outside its Kilo Desktop side panel is unavailable/);
+		).rejects.toThrow(/Opening a notebook outside its Semafour side panel is unavailable/);
 		await expect(
 			handler.invoke("notebook.openHostedInNewWindow", { url: "https://example.test" }),
-		).rejects.toThrow(/Opening a notebook outside its Kilo Desktop side panel is unavailable/);
+		).rejects.toThrow(/Opening a notebook outside its Semafour side panel is unavailable/);
 		await expect(handler.invoke("notebook.cloneToEphemeral", undefined)).rejects.toThrow(
 			/Cloning the sidecar notebook is not supported/,
 		);

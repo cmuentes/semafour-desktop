@@ -2,7 +2,7 @@ import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, type AnyRouter } from "@tanstack/react-router";
 
-import { TooltipProvider } from "@kilo-desktop/ui/components/tooltip";
+import { TooltipProvider } from "@semafour/ui/components/tooltip";
 
 import { ShellUiProvider, type ShellUiState } from "./ui-state";
 

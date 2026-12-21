@@ -1,6 +1,6 @@
 import { lstat, realpath, stat } from "node:fs/promises";
 
-import { KernelError, type DomainObjectMethodImpls } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectMethodImpls } from "@semafour/kernel";
 
 import {
 	type Conda,

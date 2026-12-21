@@ -1,5 +1,5 @@
-import { KernelCommand, KernelWindows, type PluginSdk } from "@kilo-desktop/kernel";
-import type { PaneKind as LayoutKind } from "@kilo-desktop/pane-layout";
+import { KernelCommand, KernelWindows, type PluginSdk } from "@semafour/kernel";
+import type { PaneKind as LayoutKind } from "@semafour/pane-layout";
 
 import {
 	PaneKind,

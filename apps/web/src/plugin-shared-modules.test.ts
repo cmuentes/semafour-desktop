@@ -33,7 +33,7 @@ describe("pluginSharedModules", () => {
 
 		expect(Object.keys(imports)).toEqual(SHARED_MODULES.map((shared) => shared.specifier));
 		expect(imports["react"]).toBe("/plugin-shared/react.js");
-		expect(imports["@kilo-desktop/kernel/web"]).toBe("/plugin-shared/kilo-desktop__kernel__web.js");
+		expect(imports["@semafour/kernel/web"]).toBe("/plugin-shared/semafour__kernel__web.js");
 	});
 
 	it("builds each shared module as an entry, keeping the app's startup code in one shared chunk", () => {
@@ -63,12 +63,12 @@ describe("pluginSharedModules", () => {
 	it("re-exports CommonJS modules by name and ES modules wholesale", () => {
 		const resolved = call<string>(plugin.resolveId, "virtual:kilo-shared/react");
 		const react = call<string>(plugin.load, resolved);
-		const kernel = call<string>(plugin.load, "\0virtual:kilo-shared/kilo-desktop__kernel");
+		const kernel = call<string>(plugin.load, "\0virtual:kilo-shared/semafour__kernel");
 		const zod = call<string>(plugin.load, "\0virtual:kilo-shared/zod");
 
 		expect(react).toContain('import shared from "react";');
 		expect(react).toMatch(/export const \{[^}]*\buseState\b[^}]*\} = shared;/);
-		expect(kernel).toBe('export * from "@kilo-desktop/kernel";\n');
+		expect(kernel).toBe('export * from "@semafour/kernel";\n');
 		expect(zod).toBe('export * from "zod";\nexport { default } from "zod";\n');
 		expect(call(plugin.load, "/src/main.tsx")).toBeUndefined();
 	});

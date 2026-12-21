@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { WhenExpression } from "@kilo-desktop/kernel";
-import { PaneKind } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { WhenExpression } from "@semafour/kernel";
+import { PaneKind } from "@semafour/plugin-work-sessions/contracts";
 
 import { CHANGES_PANE_KIND, GIT_COMMANDS } from "../../contracts";
 import {

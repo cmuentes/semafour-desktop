@@ -11,7 +11,7 @@ function info(id: string, overrides: Partial<ChatInfo> = {}): ChatInfo {
 		title: `Chat ${id}`,
 		parentId: null,
 		directory: "/repo",
-		metadata: { "kilo-desktop": {} },
+		metadata: { semafour: {} },
 		createdAt: 10,
 		updatedAt: 20,
 		...overrides,
@@ -271,7 +271,7 @@ function rawInfo(id: string, overrides: Record<string, unknown> = {}) {
 		id,
 		title: `Chat ${id}`,
 		directory: "/repo",
-		metadata: { "kilo-desktop": {} },
+		metadata: { semafour: {} },
 		time: { created: 10, updated: 20 },
 		...overrides,
 	};

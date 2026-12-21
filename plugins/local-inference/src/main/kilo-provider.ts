@@ -1,4 +1,4 @@
-import type { AiProviderSource } from "@kilo-desktop/plugin-core/contracts";
+import type { AiProviderSource } from "@semafour/plugin-core/contracts";
 
 import type { KiloCapability, ProviderEntryExtras } from "./inference/LocalInferenceService";
 import { LLAMA_API_KEY_ENV } from "./integrations/kilo-constants";

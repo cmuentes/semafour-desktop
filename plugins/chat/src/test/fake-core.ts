@@ -6,7 +6,7 @@
 // CORE_DEFINITIONS.
 import { vi } from "vitest";
 
-import { KernelError, type DomainObjectProvider, type PluginSdk } from "@kilo-desktop/kernel";
+import { KernelError, type DomainObjectProvider, type PluginSdk } from "@semafour/kernel";
 import {
 	Chats,
 	KiloAccount,
@@ -22,7 +22,7 @@ import {
 	type ModelsState,
 	type PermissionRequest,
 	type PromptChatInput,
-} from "@kilo-desktop/plugin-core/contracts";
+} from "@semafour/plugin-core/contracts";
 
 import { FakeKiloServer } from "./fake-kilo-server";
 

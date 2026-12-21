@@ -5,7 +5,7 @@ import {
 	type KeybindingCommand,
 	type KeyboardPlatform,
 	type WhenExpression,
-} from "@kilo-desktop/kernel";
+} from "@semafour/kernel";
 
 import { BUNDLED_PLUGINS } from "./plugins";
 

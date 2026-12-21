@@ -13,8 +13,8 @@ import {
 	type FC,
 } from "react";
 
-import { useExtensions } from "@kilo-desktop/kernel/web";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
+import { useExtensions } from "@semafour/kernel/web";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
 
 import {
 	ComposerMention,

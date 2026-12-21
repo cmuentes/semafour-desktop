@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CircleAlertIcon, SquareTerminalIcon } from "lucide-react";
 
-import type { DomainObjectState } from "@kilo-desktop/kernel";
-import { useDomainObject, useDomainObjectState, useSdk } from "@kilo-desktop/kernel/web";
-import { Theme } from "@kilo-desktop/plugin-shell/contracts";
-import type { PaneProps } from "@kilo-desktop/plugin-work-sessions/contracts";
+import type { DomainObjectState } from "@semafour/kernel";
+import { useDomainObject, useDomainObjectState, useSdk } from "@semafour/kernel/web";
+import { Theme } from "@semafour/plugin-shell/contracts";
+import type { PaneProps } from "@semafour/plugin-work-sessions/contracts";
 import {
 	Empty,
 	EmptyDescription,
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@kilo-desktop/ui/components/empty";
-import { useLatestRef } from "@kilo-desktop/ui/hooks/use-latest-ref";
-import type { TerminalPalette } from "@kilo-desktop/ui/themes/appearance-types";
+} from "@semafour/ui/components/empty";
+import { useLatestRef } from "@semafour/ui/hooks/use-latest-ref";
+import type { TerminalPalette } from "@semafour/ui/themes/appearance-types";
 
 import { TERMINAL_PORT, TERMINAL_SESSION_METADATA_KEY, Terminals } from "../contracts";
 import { TERMINAL_PROTOCOL_VERSION, type TerminalIdentity } from "../contracts/session";

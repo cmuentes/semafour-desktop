@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { GenerateInput } from "@kilo-desktop/plugin-core/contracts";
+import type { GenerateInput } from "@semafour/plugin-core/contracts";
 
 import { createSourceControlWriter } from "./source-control-writer";
 

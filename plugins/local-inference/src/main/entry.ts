@@ -1,7 +1,7 @@
 /**
  * kilo.local-inference in main: the Local Model Server — GGUF models served by
  * one managed llama.cpp router behind an OpenAI-compatible proxy, offered to
- * Kilo as the `kilo-desktop-model-server` AI provider.
+ * Kilo as the `semafour-model-server` AI provider.
  *
  * Ownership and lifecycle:
  * - `LocalInferenceService` reconciles the registry (kv `models`, origin's),
@@ -52,9 +52,9 @@ import {
 	type Contribution,
 	type PluginEntry,
 	type PluginSdk,
-} from "@kilo-desktop/kernel";
-import { AiProviderPoint, Tool } from "@kilo-desktop/plugin-core/contracts";
-import { Navigation } from "@kilo-desktop/plugin-shell/contracts";
+} from "@semafour/kernel";
+import { AiProviderPoint, Tool } from "@semafour/plugin-core/contracts";
+import { Navigation } from "@semafour/plugin-shell/contracts";
 
 import {
 	LlamaRuntime,
