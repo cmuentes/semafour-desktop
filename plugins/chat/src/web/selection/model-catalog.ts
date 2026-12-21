@@ -241,9 +241,6 @@ export function attachGatewayModelDetails(
 	};
 }
 
-const LOCAL_MODEL_SERVER_PROVIDER_ID = "semafour-model-server";
-const KILO_GATEWAY_PROVIDER_ID = "kilo";
-
 export function isSelectableModel(
 	catalog: KiloModelCatalog | undefined,
 	model: KiloModelRef | undefined,
@@ -286,7 +283,7 @@ export function pickDefaultModel(catalog: KiloModelCatalog | undefined): KiloMod
 	const local = offeredDefault(catalog, LOCAL_MODEL_SERVER_PROVIDER_ID);
 	if (local) return local;
 	for (const provider of catalog.providers) {
-		if (!provider.connected || provider.id === KILO_GATEWAY_PROVIDER_ID) continue;
+		if (!provider.connected || provider.id === KILO_PROVIDER_ID) continue;
 		const model = offeredDefault(catalog, provider.id);
 		if (model) return model;
 	}
