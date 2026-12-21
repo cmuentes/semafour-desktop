@@ -77,27 +77,6 @@ export function semafourCliPackageDirectory(
 				new URL("../../../../../../../semafour/packages/opencode/dist/", import.meta.url),
 			);
 	const packageDirectory = path.join(distRoot, artifact.packageName);
-	// #region agent log
-	fetch("http://127.0.0.1:7793/ingest/125cbbd3-7272-4d26-be3b-9e53954e5c0d", {
-		method: "POST",
-		headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "e20036" },
-		body: JSON.stringify({
-			sessionId: "e20036",
-			runId: "pre-fix",
-			hypothesisId: "A",
-			location: "artifacts.ts:semafourCliPackageDirectory",
-			message: "resolved CLI package directory",
-			data: {
-				configured: configured ?? null,
-				distRoot,
-				packageDirectory,
-				packageName: artifact.packageName,
-				importMetaUrl: import.meta.url,
-			},
-			timestamp: Date.now(),
-		}),
-	}).catch(() => {});
-	// #endregion
 	return packageDirectory;
 }
 
