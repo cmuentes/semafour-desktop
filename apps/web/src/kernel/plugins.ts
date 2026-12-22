@@ -21,6 +21,8 @@ import localInferenceManifest from "@semafour/plugin-local-inference/plugin.json
 import { localInferenceWebEntry } from "@semafour/plugin-local-inference/web";
 import marketplaceManifest from "@semafour/plugin-marketplace/plugin.json";
 import { marketplaceWebEntry } from "@semafour/plugin-marketplace/web";
+import mobileManifest from "@semafour/plugin-mobile/plugin.json";
+import { mobileWebEntry } from "@semafour/plugin-mobile/web";
 import notebookManifest from "@semafour/plugin-notebook/plugin.json";
 import { notebookWebEntry } from "@semafour/plugin-notebook/web";
 import pagesManifest from "@semafour/plugin-pages/plugin.json";
@@ -53,4 +55,5 @@ export const WEB_ENTRIES: Readonly<Record<string, PluginEntry>> = {
 	[configExplorerManifest.id]: configExplorerWebEntry,
 	[domainMapManifest.id]: domainMapWebEntry,
 	[pagesManifest.id]: pagesWebEntry,
+	[mobileManifest.id]: mobileWebEntry,
 };

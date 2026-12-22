@@ -31,6 +31,7 @@
 		"@semafour/plugin-marketplace": "workspace:*",
 		"@semafour/plugin-notebook": "workspace:*",
 		"@semafour/plugin-nvidia": "workspace:*",
+		"@semafour/plugin-mobile": "workspace:*",
 		"@semafour/plugin-pages": "workspace:*",
 		"@semafour/plugin-shell": "workspace:*",
 		"@semafour/plugin-terminal": "workspace:*",

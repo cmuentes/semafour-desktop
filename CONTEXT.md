@@ -24,7 +24,7 @@ packages/
 ├── oxlint-plugin/ @semafour/oxlint-plugin Semafour's own oxlint rules that keep renderer code compilable by React Compiler
 └── vite-plugin-externalize-deps/            Vite plugin that keeps native/runtime deps out of the main bundle
 
-e2e/              @semafour/e2e          Playwright/Electron e2e (plugin-aware; kernel, kilo.core, kilo.shell, kilo.developer, kilo.config-explorer, kilo.domain-map, kilo.work-sessions, kilo.chat, kilo.git, kilo.files, kilo.terminal, kilo.browser, kilo.notebook, kilo.marketplace, kilo.local-inference, kilo.environments, kilo.anaconda, kilo.nvidia, kilo.pages and kilo.workspace-board specs)
+e2e/              @semafour/e2e          Playwright/Electron e2e (plugin-aware; kernel, kilo.core, kilo.shell, kilo.developer, kilo.config-explorer, kilo.domain-map, kilo.work-sessions, kilo.chat, kilo.git, kilo.files, kilo.terminal, kilo.browser, kilo.notebook, kilo.marketplace, kilo.mobile, kilo.local-inference, kilo.environments, kilo.anaconda, kilo.nvidia, kilo.pages and kilo.workspace-board specs)
 examples/
 ├── hello-plugin/ @semafour/example-hello example.hello: the example plugin for authors — workspace-built and tested, never bundled
 ├── right-panel-plugin/ @semafour/example-right-panel example.right-panel: example panels in the shell's right sidebar rail — never bundled
@@ -42,6 +42,7 @@ plugins/          Bundled plugins, in layers: kernel → kilo.core → kilo.shel
 ├── git/          @semafour/plugin-git   kilo.git: git for workspace folders — work sessions' isolation (`kilo.work-sessions/vcs`), the Changes pane, branches, repository actions, pull requests (and the automatic archive rules built on them) and cloning a repository into a new workspace
 ├── local-inference/ @semafour/plugin-local-inference kilo.local-inference: the Local Model Server — GGUF models on this device through a managed llama.cpp router, offered to Kilo as an AI provider and to the composer's model picker
 ├── marketplace/  @semafour/plugin-marketplace kilo.marketplace: Kilo's Marketplace of agents, skills and MCP servers — the Agent Behavior settings section
+├── mobile/       @semafour/plugin-mobile kilo.mobile: LAN phone access to this desktop's local Kilo chats
 ├── nvidia/       @semafour/plugin-nvidia kilo.nvidia: NVIDIA's recommended GGUF models as a Local Model Server catalog, launched with NVIDIA's local inference recipes (behind the `nvidia-models` flag)
 ├── notebook/     @semafour/plugin-notebook kilo.notebook: Notebook panes — nteract notebooks over the runtimed daemon, the `*.ipynb` opener, notebook agent tools and Kilo plugin
 ├── pages/        @semafour/plugin-pages kilo.pages: Pages MCP tool-call rendering in chat — shows which Pages were read or updated, with external links to open them in the system browser

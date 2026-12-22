@@ -30,6 +30,8 @@ import domainMapManifest from "@semafour/plugin-domain-map/plugin.json";
 import { DOMAIN_MAP_DEFINITIONS } from "@semafour/plugin-domain-map/contracts";
 import pagesManifest from "@semafour/plugin-pages/plugin.json";
 import { PAGES_DEFINITIONS } from "@semafour/plugin-pages/contracts";
+import mobileManifest from "@semafour/plugin-mobile/plugin.json";
+import { MOBILE_DEFINITIONS } from "@semafour/plugin-mobile/contracts";
 import shellManifest from "@semafour/plugin-shell/plugin.json";
 import { SHELL_DEFINITIONS } from "@semafour/plugin-shell/contracts";
 import terminalManifest from "@semafour/plugin-terminal/plugin.json";
@@ -63,4 +65,5 @@ export const BUNDLED_PLUGINS: readonly BundledPlugin[] = [
 	{ manifest: configExplorerManifest, definitions: CONFIG_EXPLORER_DEFINITIONS },
 	{ manifest: domainMapManifest, definitions: DOMAIN_MAP_DEFINITIONS },
 	{ manifest: pagesManifest, definitions: PAGES_DEFINITIONS },
+	{ manifest: mobileManifest, definitions: MOBILE_DEFINITIONS },
 ];

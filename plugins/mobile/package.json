@@ -1,0 +1,55 @@
+{
+	"name": "@semafour/plugin-mobile",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "kilo.mobile — LAN phone access to this desktop's local Kilo chats",
+	"author": "Anaconda, Inc.",
+	"license": "SEE LICENSE IN ../../LICENSE.md",
+	"exports": {
+		"./plugin.json": "./plugin.json",
+		"./main": "./src/main/index.ts",
+		"./web": "./src/web/index.ts",
+		"./contracts": "./src/contracts/index.ts"
+	},
+	"scripts": {
+		"check": "tsc --noEmit -p tsconfig.json",
+		"test": "vitest run",
+		"coverage": "vitest run --coverage"
+	},
+	"dependencies": {
+		"@semafour/kernel": "workspace:*",
+		"@semafour/plugin-chat": "workspace:*",
+		"@semafour/plugin-core": "workspace:*",
+		"@semafour/plugin-shell": "workspace:*",
+		"lucide-react": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@semafour/plugin-work-sessions": "workspace:*",
+		"@semafour/ui": "workspace:*",
+		"@tailwindcss/vite": "^4.3.5",
+		"@testing-library/react": "^16.3.2",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.2.3",
+		"@vitejs/plugin-react": "^6.3.1",
+		"@vitest/browser": "5.1.2",
+		"@vitest/browser-playwright": "5.1.2",
+		"@vitest/coverage-v8": "catalog:",
+		"oxc-transform-react": "~0.163.0",
+		"playwright": "catalog:",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:",
+		"zod": "catalog:"
+	},
+	"peerDependencies": {
+		"@semafour/ui": "workspace:*",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
+	}
+}

@@ -31,6 +31,7 @@
 		"@semafour/plugin-git": "workspace:*",
 		"@semafour/plugin-local-inference": "workspace:*",
 		"@semafour/plugin-marketplace": "workspace:*",
+		"@semafour/plugin-mobile": "workspace:*",
 		"@semafour/plugin-notebook": "workspace:*",
 		"@semafour/plugin-pages": "workspace:*",
 		"@semafour/plugin-shell": "workspace:*",

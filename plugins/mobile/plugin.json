@@ -1,0 +1,51 @@
+{
+	"manifestVersion": 1,
+	"id": "kilo.mobile",
+	"displayName": "Mobile",
+	"version": "1.0.0",
+	"description": "Lets a phone on the same local network drive this desktop's Kilo chats.",
+	"main": "./src/main/index.ts",
+	"web": "./src/web/index.ts",
+	"requires": {
+		"kilo.core/server": "optional",
+		"kilo.chat/composer-action": "optional",
+		"kernel/clipboard": "optional",
+		"kernel/os": "optional",
+		"kilo.shell/notifications": "optional"
+	},
+	"permissions": {
+		"host": ["os", "clipboard"]
+	},
+	"domainObjects": [
+		{
+			"id": "bridge",
+			"home": "main",
+			"description": "LAN mobile bridge: start, stop, advertised URLs, and the focused chat target."
+		}
+	],
+	"contributes": {
+		"extensions": {
+			"kernel/command": [
+				{
+					"id": "toggle",
+					"title": "Open mobile server",
+					"category": "Mobile"
+				},
+				{
+					"id": "copy-url",
+					"title": "Copy mobile server URL",
+					"category": "Mobile"
+				}
+			],
+			"kilo.chat/composer-action": [
+				{
+					"id": "server",
+					"slot": "toolbar-end",
+					"kind": "view",
+					"title": "Mobile Connection Settings",
+					"priority": 50
+				}
+			]
+		}
+	}
+}

@@ -17,6 +17,7 @@ export const SERVER_CLIENT_PLUGINS: readonly string[] = [
 	"kilo.shell",
 	"kilo.chat",
 	"kilo.marketplace",
+	"kilo.mobile",
 ];
 
 export const serverStatusSchema = z.object({

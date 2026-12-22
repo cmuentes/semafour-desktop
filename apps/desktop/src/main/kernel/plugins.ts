@@ -23,6 +23,8 @@ import localInferenceManifest from "@semafour/plugin-local-inference/plugin.json
 import { localInferenceMainEntry } from "@semafour/plugin-local-inference/main";
 import marketplaceManifest from "@semafour/plugin-marketplace/plugin.json";
 import { marketplaceMainEntry } from "@semafour/plugin-marketplace/main";
+import mobileManifest from "@semafour/plugin-mobile/plugin.json";
+import { mobileMainEntry } from "@semafour/plugin-mobile/main";
 import nvidiaManifest from "@semafour/plugin-nvidia/plugin.json";
 import { nvidiaMainEntry } from "@semafour/plugin-nvidia/main";
 import notebookManifest from "@semafour/plugin-notebook/plugin.json";
@@ -54,6 +56,7 @@ export const MAIN_ENTRIES: Readonly<Record<string, PluginEntry>> = {
 	[nvidiaManifest.id]: nvidiaMainEntry,
 	[boardManifest.id]: boardMainEntry,
 	[configExplorerManifest.id]: configExplorerMainEntry,
+	[mobileManifest.id]: mobileMainEntry,
 };
 
 /** Packages of bundled plugins that ship files in `resources/`, by plugin id. */
