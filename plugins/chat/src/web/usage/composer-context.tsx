@@ -12,6 +12,7 @@ import {
 	type ComposerContextUsage,
 	type ComposerTokenUsage,
 } from "./session-model-usage";
+import { CompactConversationButton } from "./CompactConversationButton";
 import { clamp, pct } from "./range";
 import { ghostButton } from "./surfaces";
 
@@ -30,6 +31,8 @@ export function ComposerContext({
 	tokens,
 	className,
 	children,
+	onCompact,
+	compactDisabled,
 	rail,
 	onClick,
 	...props
@@ -37,6 +40,8 @@ export function ComposerContext({
 	usage: ComposerContextUsage;
 	tokens: ComposerTokenUsage;
 	children?: ReactNode;
+	onCompact?: () => void;
+	compactDisabled?: boolean;
 	rail?: ReactNode;
 }) {
 	const used = usage.used;
@@ -148,6 +153,18 @@ export function ComposerContext({
 					<>
 						<Separator />
 						{children}
+					</>
+				) : null}
+				{onCompact ? (
+					<>
+						<Separator />
+						<CompactConversationButton
+							disabled={compactDisabled === true}
+							onClick={() => {
+								onCompact();
+								setOpen(false);
+							}}
+						/>
 					</>
 				) : null}
 			</PopoverContent>

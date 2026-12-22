@@ -83,6 +83,38 @@ function toCommandSelection(selection: PromptSelection): ClientSlashCommandConte
 	};
 }
 
+export function useClientSlashCommandContext(): () => ClientSlashCommandContext {
+	const aui = useAui();
+	const composer = useComposerContext();
+	const getSelection = useContext(SelectionContext);
+	return useStableCallback(() => ({
+		...composer,
+		selection: toCommandSelection(getSelection?.() ?? {}),
+		running: aui.thread.getState().isRunning,
+	}));
+}
+
+export function useExecuteClientSlashCommand(): (
+	command: string,
+	options?: { readonly name?: string; readonly onError?: (error: unknown) => void },
+) => void {
+	const kernel = useKernel();
+	const read = useClientSlashCommandContext();
+	return useStableCallback((command, options) => {
+		const name = options?.name ?? command;
+		kernel.commands.execute(command, read()).catch((error: unknown) => {
+			if (options?.onError) {
+				options.onError(error);
+				return;
+			}
+			console.error(`[kilo.chat] /${name} failed`, error);
+			toast.error(`/${name} failed`, {
+				description: error instanceof Error ? error.message : undefined,
+			});
+		});
+	});
+}
+
 /**
  * Runs a placed command by its placement's key, with the composer's context
  * as it is at that moment: clears the composer's text (and, for a typed
@@ -96,9 +128,7 @@ export function useRunClientSlashCommand(): (
 	options?: { readonly clearAttachments?: boolean },
 ) => void {
 	const aui = useAui();
-	const kernel = useKernel();
-	const composer = useComposerContext();
-	const getSelection = useContext(SelectionContext);
+	const execute = useExecuteClientSlashCommand();
 	const placements = useExtensions(ClientSlashCommand);
 
 	return useStableCallback((key: string, options?: { readonly clearAttachments?: boolean }) => {
@@ -107,17 +137,7 @@ export function useRunClientSlashCommand(): (
 		const { command, name } = placement.metadata;
 		aui.composer.setText("");
 		if (options?.clearAttachments) void aui.composer.clearAttachments().catch(() => undefined);
-		const context: ClientSlashCommandContext = {
-			...composer,
-			selection: toCommandSelection(getSelection?.() ?? {}),
-			running: aui.thread.getState().isRunning,
-		};
-		kernel.commands.execute(command, context).catch((error: unknown) => {
-			console.error(`[kilo.chat] /${name} failed`, error);
-			toast.error(`/${name} failed`, {
-				description: error instanceof Error ? error.message : undefined,
-			});
-		});
+		execute(command, { name });
 	});
 }
 

@@ -354,6 +354,40 @@ describe("client slash commands", () => {
 		await expect.element(page.getByText("The model is overloaded")).toBeVisible();
 	});
 
+	it("shows Compact Conversation in the usage popover", async () => {
+		await renderOnChat();
+		await page.getByRole("button", { name: "Context usage" }).click();
+		await expect.element(page.getByTestId("kilo-composer-context-popover")).toBeVisible();
+		await expect.element(page.getByRole("button", { name: "Compact Conversation" })).toBeVisible();
+	});
+
+	it("compacts the chat from Compact Conversation without sending a prompt", async () => {
+		const host = await renderOnChat();
+		await userEvent.fill(input(), "keep this draft");
+		await page.getByRole("button", { name: "Context usage" }).click();
+		await page.getByRole("button", { name: "Compact Conversation" }).click();
+
+		await expect.poll(() => summarizeCalls(host).length).toBe(1);
+		expect(summarizeCalls(host)[0]).toMatchObject({
+			directory: "/projects/app",
+			body: { providerID: "acme", modelID: "fast-1" },
+		});
+		expect(host.server.requestsTo("POST", "/session/ses_a/prompt_async")).toEqual([]);
+		expect(host.server.requestsTo("POST", "/session/ses_a/command")).toEqual([]);
+		await expect.element(input()).toHaveTextContent("keep this draft");
+	});
+
+	it("disables Compact Conversation while the chat is running", async () => {
+		const server = new FakeKiloServer();
+		const onChat = await renderOnChat(server);
+		await vi.waitFor(() => expect(server.openStreams).toBe(1));
+		server.emit("session.status", { sessionID: "ses_a", status: { type: "busy" } });
+		await expect.element(page.getByTestId("kilo-composer-stop")).toBeVisible();
+		await page.getByRole("button", { name: "Context usage" }).click();
+		await expect.element(page.getByRole("button", { name: "Compact Conversation" })).toBeDisabled();
+		expect(summarizeCalls(onChat)).toEqual([]);
+	});
+
 	/**
 	 * A pane on a chat with acme.tools' `wave` command placed in the `/` menu
 	 * as `/wave`; `implement` binds the command, or leaves it unimplemented.

@@ -1,10 +1,12 @@
 import type { FC, ReactNode } from "react";
+import { useAuiState } from "@assistant-ui/react";
 import { ArrowDownToLineIcon, ArrowUpIcon, FolderIcon, GitForkIcon } from "lucide-react";
 
 import type { DomainObjectState } from "@semafour/kernel";
 import { useDomainObjectState } from "@semafour/kernel/web";
 import { Workspaces } from "@semafour/plugin-work-sessions/contracts";
 
+import { useCompactChat } from "../compaction/use-compact-chat";
 import type { ComposerUsageView } from "../usage/session-model-usage";
 import { useComposerUsageView } from "../usage/use-session-model-usage";
 import { ComposerContext as ComposerUsage } from "../usage/composer-context";
@@ -88,34 +90,40 @@ export const ComposerFooter: FC = () => {
 };
 
 /** The chat's context and cost, once it has run. */
-const FooterUsage: FC<{ view: ComposerUsageView }> = ({ view }) => (
-	<ComposerUsage
-		className="relative shrink-0"
-		usage={view.context}
-		tokens={view.tokenUsage}
-		rail={
-			<span className="flex items-center gap-2.5">
-				<span className="flex items-center gap-2.5 @max-[32rem]:hidden">
-					<Metric
-						icon={<ArrowUpIcon className={metricIcon} aria-hidden />}
-						value={view.tokensInLabel}
-						qa="kilo-composer-footer-tokens-in"
-					/>
-					<Metric
-						icon={<ArrowDownToLineIcon className={metricIcon} aria-hidden />}
-						value={view.tokensOutLabel}
-						qa="kilo-composer-footer-tokens-out"
-					/>
+const FooterUsage: FC<{ view: ComposerUsageView }> = ({ view }) => {
+	const running = useAuiState((state) => state.thread.isRunning);
+	const compact = useCompactChat();
+	return (
+		<ComposerUsage
+			className="relative shrink-0"
+			usage={view.context}
+			tokens={view.tokenUsage}
+			rail={
+				<span className="flex items-center gap-2.5">
+					<span className="flex items-center gap-2.5 @max-[32rem]:hidden">
+						<Metric
+							icon={<ArrowUpIcon className={metricIcon} aria-hidden />}
+							value={view.tokensInLabel}
+							qa="kilo-composer-footer-tokens-in"
+						/>
+						<Metric
+							icon={<ArrowDownToLineIcon className={metricIcon} aria-hidden />}
+							value={view.tokensOutLabel}
+							qa="kilo-composer-footer-tokens-out"
+						/>
+					</span>
+					<Metric value={view.costLabel} qa="kilo-composer-footer-cost" />
 				</span>
-				<Metric value={view.costLabel} qa="kilo-composer-footer-cost" />
-			</span>
-		}
-	>
-		<CostMeter
-			runCost={view.runCost}
-			sessionCost={view.sessionCost}
-			lines={view.lines}
-			className="max-w-none border-0 bg-transparent p-0 shadow-none"
-		/>
-	</ComposerUsage>
-);
+			}
+			onCompact={compact}
+			compactDisabled={running}
+		>
+			<CostMeter
+				runCost={view.runCost}
+				sessionCost={view.sessionCost}
+				lines={view.lines}
+				className="max-w-none border-0 bg-transparent p-0 shadow-none"
+			/>
+		</ComposerUsage>
+	);
+};
