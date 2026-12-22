@@ -37,6 +37,8 @@ export interface AiProviderListInput {
 	readonly contributed: ReadonlySet<string>;
 	/** Context windows contributed AI providers state for models Kilo lists without one, by provider then model id. */
 	readonly contributedContextWindows?: Readonly<Record<string, Readonly<Record<string, number>>>>;
+	/** Default reasoning efforts contributed AI providers state, by provider then model id. */
+	readonly contributedDefaultVariants?: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	/** Auth methods reported by Kilo's `provider.auth` endpoint, keyed by provider id. */
 	readonly authMethods?: Readonly<Record<string, readonly KiloProviderAuthMethod[]>>;
 }
@@ -207,6 +209,7 @@ function modelInfo(
 	aiProviderId: string,
 	model: KiloProviderModel,
 	statedContextWindow?: number,
+	statedDefaultVariant?: string,
 ): ModelInfo {
 	const contextWindow =
 		positiveInteger(model.limit?.context) ?? positiveInteger(statedContextWindow);
@@ -220,11 +223,17 @@ function modelInfo(
 	const description = optionalText(model.options?.description);
 	const subtitle = optionalText(model.options?.subtitle);
 	const facts = parseFacts(model.options?.facts);
+	const variants = variantsOf(model);
+	const defaultVariant =
+		statedDefaultVariant && variants.includes(statedDefaultVariant)
+			? statedDefaultVariant
+			: undefined;
 	return {
 		aiProviderId,
 		modelId: model.id,
 		name: displayModelName(model.name),
-		variants: variantsOf(model),
+		variants,
+		...(defaultVariant ? { defaultVariant } : {}),
 		...(contextWindow ? { contextWindow } : {}),
 		...(maxOutputTokens ? { maxOutputTokens } : {}),
 		attachments: model.capabilities?.attachment === true,
@@ -260,6 +269,7 @@ export function mapAiProviderList(input: AiProviderListInput): AiProviderListSta
 				provider.id,
 				model,
 				input.contributedContextWindows?.[provider.id]?.[model.id],
+				input.contributedDefaultVariants?.[provider.id]?.[model.id],
 			);
 			models[modelKey(info)] = info;
 		}

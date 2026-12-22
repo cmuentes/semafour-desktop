@@ -378,6 +378,7 @@ export function createLocalInferenceMainEntry(
 				proxy,
 				getKilo: () => provider.kilo,
 				launchRecipe: (model) => launchRecipes.recipeFor(model),
+				fetch: host.net.fetch,
 				describeModel: (model) => withCodingToolsEnforced(withMaxContextLength(model)),
 				emit: () => sync(),
 				logger: sdk.logger,

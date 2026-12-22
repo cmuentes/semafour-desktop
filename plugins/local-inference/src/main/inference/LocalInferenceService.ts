@@ -21,7 +21,9 @@ import {
 	createProviderEntry,
 	hiddenContextWindows,
 	type LaunchRecipeLookup,
+	type LlamaModelReasoning,
 } from "../integrations/kilo-provider-config";
+import { probeLlamaReasoningCaps } from "../integrations/llama-reasoning-caps";
 import type { LlamaRouterConnection, LlamaRouterStatus } from "../runtime/LlamaRouterManager";
 import type { LocalModelRegistry } from "../models/LocalModelRegistry";
 
@@ -37,6 +39,8 @@ export const MODELS_CHANGED_EVENT = "models-changed";
 export interface ProviderEntryExtras {
 	/** The real context of models whose entry hides it from Kilo (`hiddenContextWindows`). */
 	readonly contextWindows: Readonly<Record<string, number>>;
+	/** The effort llama.cpp uses when a request omits one, by model id. */
+	readonly defaultVariants?: Readonly<Record<string, string>>;
 }
 
 export interface KiloCapability extends Record<string, unknown> {
@@ -93,6 +97,7 @@ export interface LocalInferenceServiceOptions {
 	readonly getKilo: () => KiloCapability | null;
 	/** A model's launch recipe, so Kilo is told the context llama.cpp runs it with. */
 	readonly launchRecipe?: LaunchRecipeLookup;
+	readonly fetch?: (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 	/** Adds derived fields (the catalog's maximum context) to a registered model before it runs. */
 	readonly describeModel?: (model: LocalModel) => LocalModel;
 	/** Waits for `start()` before running the router (the kernel service starts it). */
@@ -202,8 +207,10 @@ export interface AddLocalModelInput {
  * Provider registration is fast and happens before llama-server is ready so
  * Kilo's first spawn already sees `semafour-model-server`. The router and
  * the entry see the same described models (`describeModel`), so the context
- * the preset pins is the `limit` Kilo compacts against. Starting the router and
- * loading GGUF weights stay in the background until the first prompt.
+ * the preset pins is the `limit` Kilo compacts against. After the router is
+ * ready, `/props` reasoning efforts are published on the same entry so Kilo
+ * does not invent a fallback list. Starting the router and loading GGUF
+ * weights stay in the background until the first prompt.
  * Disconnect keeps registered GGUF files but unpublishes the provider and
  * stops the router until Start. Status is `stopping` while the process
  * exits, then `disconnected`. Launching with any registered models, or
@@ -228,6 +235,7 @@ export class LocalInferenceService {
 	#halted: boolean;
 	/** Halted by `stop()`, which also closed the public proxy: nothing reopens it before `start()`. */
 	#stopped = false;
+	#reasoning: Record<string, LlamaModelReasoning> = {};
 
 	constructor(options: LocalInferenceServiceOptions) {
 		this.#options = options;
@@ -415,9 +423,21 @@ export class LocalInferenceService {
 			proxyBindHost(settings.serveOnLocalNetwork),
 		);
 		if (!kilo) return;
-		const entry = createProviderEntry(available, `${proxy.baseUrl}/v1`, this.#options.launchRecipe);
+		const entry = createProviderEntry(
+			available,
+			`${proxy.baseUrl}/v1`,
+			this.#options.launchRecipe,
+			this.#reasoning,
+		);
 		const extras = {
 			contextWindows: hiddenContextWindows(available, this.#options.launchRecipe),
+			...(Object.keys(this.#reasoning).length > 0
+				? {
+						defaultVariants: Object.fromEntries(
+							Object.entries(this.#reasoning).map(([id, caps]) => [id, caps.defaultEffort]),
+						),
+					}
+				: {}),
 		};
 		if (kilo.kiloService.providerConfig.replace) {
 			await kilo.kiloService.providerConfig.replace(
@@ -505,8 +525,31 @@ export class LocalInferenceService {
 			settings.port,
 			proxyBindHost(settings.serveOnLocalNetwork),
 		);
+		await this.#readReasoning(connection, available);
 		this.#error = undefined;
 		this.#emitModels();
+	}
+
+	async #readReasoning(
+		connection: LlamaRouterConnection,
+		models: readonly LocalModel[],
+	): Promise<void> {
+		const fetch = this.#options.fetch;
+		if (!fetch) return;
+		const next: Record<string, LlamaModelReasoning> = { ...this.#reasoning };
+		await Promise.all(
+			models.map(async (model) => {
+				const caps = await probeLlamaReasoningCaps({
+					fetch,
+					baseURL: connection.baseUrl,
+					modelId: model.id,
+					apiKey: this.#options.router.apiKey,
+				});
+				if (caps) next[model.id] = caps;
+			}),
+		);
+		this.#reasoning = next;
+		await this.#publishProvider();
 	}
 
 	dispose(): void {

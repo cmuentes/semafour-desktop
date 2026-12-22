@@ -275,6 +275,72 @@ describe("LocalInferenceService", () => {
 		expect(remove).toHaveBeenLastCalledWith("local-inference", "semafour-model-server");
 	});
 
+	it("publishes llama.cpp reasoning efforts after the managed router is ready", async () => {
+		const set = vi.fn(async () => {});
+		const fetch = vi.fn(async (input: string | URL | Request) => {
+			const url = String(input);
+			if (url.includes("/props?")) {
+				return new Response(
+					JSON.stringify({
+						chat_template_caps: {
+							supports_reasoning_effort: true,
+							reasoning_effort_levels: ["low", "high", "xhigh"],
+							reasoning_effort_rejected: ["minimal", "medium", "max"],
+						},
+					}),
+					{ status: 200 },
+				);
+			}
+			if (url.endsWith("/models")) {
+				return new Response(JSON.stringify({ data: [] }), { status: 200 });
+			}
+			return new Response("missing", { status: 404 });
+		});
+		const registry = new LocalModelRegistry(store(), () => 1);
+		const service = new LocalInferenceService({
+			registry,
+			router: {
+				apiKey: "secret",
+				status: { status: "idle" },
+				ensureRunning: async () => ({ baseUrl: "http://127.0.0.1:43123", port: 43123 }),
+				restart: async () => ({ baseUrl: "http://127.0.0.1:43123", port: 43123 }),
+				prepareModel: async () => {},
+				dispose() {},
+			},
+			proxy: {
+				ensureListening: async () => ({ baseUrl: "http://127.0.0.1:44123", port: 44123 }),
+				ensureRunning: async () => ({ baseUrl: "http://127.0.0.1:44123", port: 44123 }),
+				close() {},
+			},
+			fetch,
+			getKilo: () => ({
+				kiloService: {
+					serverEnv: { contribute: () => vi.fn() },
+					providerConfig: { set, remove: async () => {} },
+				},
+			}),
+			emit: vi.fn(),
+			logger: { debug() {}, info() {}, warn() {}, error() {} },
+		});
+
+		const model = await service.add({ path: await fixture() });
+		await service.reconcile();
+
+		expect(set).toHaveBeenLastCalledWith(
+			"local-inference",
+			"semafour-model-server",
+			expect.objectContaining({
+				models: {
+					[model.id]: expect.objectContaining({
+						reasoning: true,
+						variants: { low: {}, high: {}, xhigh: {} },
+					}),
+				},
+			}),
+			{ contextWindows: {}, defaultVariants: { [model.id]: "high" } },
+		);
+	});
+
 	it("persists model settings and reconciles them into the router preset", async () => {
 		const ensureRunning = vi.fn(async () => ({
 			baseUrl: "http://127.0.0.1:43123",

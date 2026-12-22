@@ -61,6 +61,8 @@ export type ModelOption = {
 	 * configurable reasoning.
 	 */
 	efforts?: boolean | readonly ModelSelectorEffortOption[];
+	/** The effort the provider uses when none is chosen. */
+	defaultEffort?: string;
 };
 
 export function getModelEfforts(
@@ -73,12 +75,15 @@ export function getModelEfforts(
 function resolveEffort(
 	efforts: readonly ModelSelectorEffortOption[] | undefined,
 	effort: string | undefined,
+	defaultEffort: string | undefined,
 ): string | undefined {
 	if (!efforts?.length) return undefined;
 	if (effort !== undefined && efforts.some((e) => e.id === effort)) {
 		return effort;
 	}
-	// No per-model default from the provider — prefer medium, then high, else the middle effort.
+	if (defaultEffort !== undefined && efforts.some((e) => e.id === defaultEffort)) {
+		return defaultEffort;
+	}
 	return (
 		efforts.find((option) => option.id === "medium")?.id ??
 		efforts.find((option) => option.id === "high")?.id ??
@@ -89,7 +94,7 @@ function resolveEffort(
 /**
  * Returns the effort id that applies to the given model.
  * Effort selection is sticky across model switches when still supported; otherwise
- * falls back to medium (if available) or the model's first effort level. Models
+ * it uses the model's provider default, then medium, then high. Models
  * without configurable reasoning return undefined.
  */
 export function resolveModelEffort(
@@ -97,7 +102,8 @@ export function resolveModelEffort(
 	modelId: string | undefined,
 	effort: string | undefined,
 ): string | undefined {
-	return resolveEffort(getModelEfforts(models.find((m) => m.id === modelId)), effort);
+	const model = models.find((m) => m.id === modelId);
+	return resolveEffort(getModelEfforts(model), effort, model?.defaultEffort);
 }
 
 function useControllableState<T>({
@@ -212,7 +218,7 @@ function ModelSelectorRoot({
 
 	const selectedModel = models.find((m) => m.id === value);
 	const efforts = getModelEfforts(selectedModel);
-	const activeEffort = resolveEffort(efforts, effort);
+	const activeEffort = resolveEffort(efforts, effort, selectedModel?.defaultEffort);
 	const contextValue = {
 		models,
 		value,

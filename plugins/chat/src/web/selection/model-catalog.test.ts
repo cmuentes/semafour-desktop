@@ -176,6 +176,29 @@ describe("model-catalog", () => {
 		expect(catalog.models[0]?.contextWindow).toBe(200_000);
 	});
 
+	it("carries the provider default effort onto catalog models", () => {
+		const catalog = buildCatalogFromModels(
+			state(
+				[aiProvider("llama_local", "Llama Local")],
+				[
+					model("llama_local", "qwen4-agent", {
+						variants: ["low", "high", "xhigh"],
+						defaultVariant: "high",
+						reasoning: true,
+					}),
+				],
+			),
+		);
+		expect(catalog.models[0]).toMatchObject({
+			efforts: [
+				{ id: "low", name: "Low" },
+				{ id: "high", name: "High" },
+				{ id: "xhigh", name: "xHigh" },
+			],
+			defaultEffort: "high",
+		});
+	});
+
 	it("orders providers like the AI providers page: Kilo, Local, then others by name", () => {
 		const catalog = buildCatalogFromModels(
 			state(

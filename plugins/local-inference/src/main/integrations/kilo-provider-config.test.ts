@@ -225,6 +225,18 @@ n-predict = 1024
 		).toBe(1024);
 	});
 
+	it("publishes llama.cpp reasoning efforts on the local provider entry", () => {
+		const entry = createProviderEntry(models, "http://127.0.0.1:43123/v1", () => null, {
+			"qwen-3-a1b2c3d4": { levels: ["low", "high", "xhigh"], defaultEffort: "high" },
+		});
+		expect(entry.models).toEqual({
+			"qwen-3-a1b2c3d4": expect.objectContaining({
+				reasoning: true,
+				variants: { low: {}, high: {}, xhigh: {} },
+			}),
+		});
+	});
+
 	it("creates one OpenAI-compatible provider containing every available model", () => {
 		expect(createProviderEntry(models, "http://127.0.0.1:43123/v1")).toEqual({
 			npm: "@ai-sdk/openai-compatible",

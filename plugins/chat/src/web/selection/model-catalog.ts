@@ -58,6 +58,7 @@ export type KiloCatalogModel = ModelOption & {
 	 * as authoritative and let it supersede the Free badge.
 	 */
 	hasByok?: boolean;
+	defaultEffort?: string;
 };
 
 export type KiloModelCatalog = {
@@ -192,6 +193,9 @@ export function buildCatalogFromModels(
 			disabled: false,
 			...(model.recommendedIndex === undefined ? {} : { recommendedIndex: model.recommendedIndex }),
 			...(efforts ? { efforts } : {}),
+			...(model.defaultVariant && efforts?.some((effort) => effort.id === model.defaultVariant)
+				? { defaultEffort: model.defaultVariant }
+				: {}),
 			...(costTier ? { costTier } : {}),
 			...(model.contextWindow === undefined ? {} : { contextWindow: model.contextWindow }),
 			...(model.maxOutputTokens === undefined ? {} : { maxOutputTokens: model.maxOutputTokens }),

@@ -147,6 +147,7 @@ vite.config.ts.timestamp-*
 # Electron-Forge
 out/
 apps/desktop/.electron-rebuild-cache/
+apps/desktop/.dev-electron/
 
 # OS
 .DS_Store

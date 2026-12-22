@@ -15,6 +15,7 @@ export function createKiloProvider(apiKey: () => string): {
 } {
 	let entry: Readonly<Record<string, unknown>> | undefined;
 	let contextWindows: ProviderEntryExtras["contextWindows"] = {};
+	let defaultVariants: ProviderEntryExtras["defaultVariants"];
 	const listeners = new Set<() => void>();
 	const publish = async (
 		next: Readonly<Record<string, unknown>> | undefined,
@@ -22,6 +23,7 @@ export function createKiloProvider(apiKey: () => string): {
 	) => {
 		entry = next;
 		contextWindows = extras?.contextWindows ?? {};
+		defaultVariants = extras?.defaultVariants;
 		for (const listener of listeners) listener();
 	};
 	return {
@@ -42,6 +44,9 @@ export function createKiloProvider(apiKey: () => string): {
 							entry,
 							env: { [LLAMA_API_KEY_ENV]: apiKey() },
 							...(Object.keys(contextWindows).length > 0 ? { contextWindows } : {}),
+							...(defaultVariants && Object.keys(defaultVariants).length > 0
+								? { defaultVariants }
+								: {}),
 						}
 					: undefined,
 			subscribe: (onChange) => {

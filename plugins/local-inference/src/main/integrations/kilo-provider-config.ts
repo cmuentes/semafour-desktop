@@ -109,10 +109,16 @@ export function hiddenContextWindows(
 	);
 }
 
+export interface LlamaModelReasoning {
+	readonly levels: readonly string[];
+	readonly defaultEffort: string;
+}
+
 export function createProviderEntry(
 	models: readonly LocalModel[],
 	baseURL: string,
 	recipeFor: LaunchRecipeLookup = () => null,
+	reasoning: Readonly<Record<string, LlamaModelReasoning>> = {},
 ): Readonly<Record<string, unknown>> {
 	return {
 		npm: "@ai-sdk/openai-compatible",
@@ -125,6 +131,7 @@ export function createProviderEntry(
 			available(models).map((model) => {
 				const limits = resolveContextLimits(model, recipeFor(model));
 				const promptReplaced = hidesContextFromKilo(model);
+				const caps = reasoning[model.id];
 				return [
 					model.id,
 					{
@@ -134,6 +141,12 @@ export function createProviderEntry(
 							context: promptReplaced ? 0 : limits.contextLength,
 							output: limits.maxOutputTokens,
 						},
+						...(caps
+							? {
+									reasoning: true,
+									variants: Object.fromEntries(caps.levels.map((level) => [level, {}])),
+								}
+							: {}),
 					},
 				];
 			}),

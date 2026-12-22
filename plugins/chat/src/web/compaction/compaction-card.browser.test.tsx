@@ -169,7 +169,7 @@ describe("the compaction card", () => {
 		await expect.element(card).not.toMatchTextContent(OVERFLOW_MESSAGE);
 	});
 
-	it("shows the summary being written while Kilo compacts", async () => {
+	it("shows the summary being written while Semafour compacts", async () => {
 		const server = new FakeKiloServer();
 		const messages = compactedChat({ auto: true });
 		const summary = messages.at(-1)!;
@@ -180,6 +180,7 @@ describe("the compaction card", () => {
 		server.emit("session.status", { sessionID: "ses_a", status: { type: "busy" } });
 
 		await expect.element(card).toMatchTextContent(/Summarizing conversation…/);
+		await expect.element(card).toMatchTextContent(/Semafour began summarizing earlier messages/);
 		server.emit("message.updated", { info: { ...summary.info, finish: "stop" } });
 		server.emit("session.status", { sessionID: "ses_a", status: { type: "idle" } });
 		await expect.element(card).toMatchTextContent(/Conversation summarized/);

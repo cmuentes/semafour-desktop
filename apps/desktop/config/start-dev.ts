@@ -1,8 +1,12 @@
 import { spawn } from "node:child_process";
 import { rmSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+import { getAppIdentity } from "./app-identity.js";
+import { prepareDevElectronDist } from "./dev-electron-app.js";
 import { DEV_RELAUNCH_FILE_ENV, takeDevRelaunch } from "./dev-relaunch.js";
 
 // Runs `electron-forge start` and starts it again whenever the app asks to
@@ -22,6 +26,20 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 }
 process.on("exit", () => rmSync(requestFile, { force: true }));
 
+const desktopRoot = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+
+function developmentElectronEnv(): NodeJS.ProcessEnv {
+	const electronPackage = path.dirname(require.resolve("electron/package.json"));
+	const dist = prepareDevElectronDist({
+		platform: process.platform,
+		sourceDist: path.join(electronPackage, "dist"),
+		cacheDir: path.join(desktopRoot, "..", ".dev-electron"),
+		identity: getAppIdentity("development"),
+	});
+	return dist ? { ELECTRON_OVERRIDE_DIST_PATH: dist } : {};
+}
+
 function start(safeMode: boolean): void {
 	rmSync(requestFile, { force: true });
 	child = spawn(
@@ -30,7 +48,7 @@ function start(safeMode: boolean): void {
 		{
 			stdio: "inherit",
 			shell: process.platform === "win32",
-			env: { ...process.env, [DEV_RELAUNCH_FILE_ENV]: requestFile },
+			env: { ...process.env, [DEV_RELAUNCH_FILE_ENV]: requestFile, ...developmentElectronEnv() },
 		},
 	);
 	child.on("exit", (code, signal) => {

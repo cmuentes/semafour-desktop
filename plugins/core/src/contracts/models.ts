@@ -138,6 +138,8 @@ export const modelSchema = modelRefSchema.extend({
 	name: z.string(),
 	/** Reasoning efforts it accepts, empty when it has none. */
 	variants: z.array(z.string()),
+	/** The effort the provider uses when none is sent, when it is one of `variants`. */
+	defaultVariant: z.string().min(1).optional(),
 	contextWindow: z.number().int().positive().optional(),
 	maxOutputTokens: z.number().int().positive().optional(),
 	/** Accepts images and files besides text. */
@@ -344,6 +346,11 @@ export interface AiProviderConfig {
 	 * off). Shown to people as the model's context; never written to Kilo.
 	 */
 	readonly contextWindows?: Readonly<Record<string, number>>;
+	/**
+	 * Each model's default reasoning effort, by model id, when the provider
+	 * reports one. Shown to people as the picker's default; never written to Kilo.
+	 */
+	readonly defaultVariants?: Readonly<Record<string, string>>;
 }
 
 export interface AiProviderSource {

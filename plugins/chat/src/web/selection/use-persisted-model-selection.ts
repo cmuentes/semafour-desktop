@@ -263,7 +263,10 @@ export function usePersistedModelSelection(
 		const nextEffort = entry
 			? ([localEffort, preferredEffort, agentEffort].find((effort) =>
 					nextEfforts?.some(({ id }) => id === effort),
-				) ?? preserveEffort(selection.effort, nextEfforts))
+				) ??
+				(entry.defaultEffort && nextEfforts?.some(({ id }) => id === entry.defaultEffort)
+					? entry.defaultEffort
+					: preserveEffort(selection.effort, nextEfforts)))
 			: (localEffort ?? preferredEffort ?? agentEffort ?? selection.effort);
 		store.update((current) => {
 			const active = current[scope] ?? selection;

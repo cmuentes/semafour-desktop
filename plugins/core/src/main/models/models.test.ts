@@ -436,6 +436,189 @@ describe("gateway catalog", () => {
 });
 
 describe("AI providers and models", () => {
+	it("replaces a custom llama.cpp model's CLI fallback efforts with /props levels", async () => {
+		const fake = createFakeKiloClient({
+			list: {
+				all: [
+					{
+						id: "llama_local",
+						name: "Llama Local",
+						source: "config",
+						models: {
+							"qwen4-agent": {
+								id: "qwen4-agent",
+								name: "Qwen4 Coder",
+								capabilities: { reasoning: true, attachment: true },
+								variants: {
+									none: {},
+									low: {},
+									medium: {},
+									high: {},
+									xhigh: {},
+									max: {},
+								},
+							},
+						},
+					},
+				],
+				connected: ["llama_local"],
+			},
+			config: {
+				provider: {
+					llama_local: {
+						npm: "@ai-sdk/openai-compatible",
+						name: "Llama Local",
+						options: { baseURL: "http://localhost:9931" },
+						models: { "qwen4-agent": { name: "Qwen4 Coder", reasoning: true } },
+					},
+				},
+			},
+		});
+		const fetch = vi.fn<typeof globalThis.fetch>(async (input) => {
+			const url = String(input);
+			if (url.includes("/props?")) {
+				return new Response(
+					JSON.stringify({
+						chat_template_caps: {
+							supports_reasoning_effort: true,
+							reasoning_effort_levels: ["low", "high", "xhigh"],
+							reasoning_effort_rejected: ["minimal", "medium", "max"],
+						},
+					}),
+					{ status: 200 },
+				);
+			}
+			if (url.endsWith("/models")) {
+				return new Response(
+					JSON.stringify({
+						data: [
+							{
+								id: "qwen4-agent",
+								status: {
+									preset: `[qwen4-agent]\nchat-template-kwargs = {"reasoning_effort": "high"}\n`,
+								},
+							},
+						],
+					}),
+					{ status: 200 },
+				);
+			}
+			return new Response("missing", { status: 404 });
+		});
+		const { models, readsSettled } = await bootModels({ fake, fetch });
+		await readsSettled(1);
+		await vi.waitFor(() =>
+			expect(models.getState().models["llama_local/qwen4-agent"]).toMatchObject({
+				variants: ["low", "high", "xhigh"],
+				defaultVariant: "high",
+			}),
+		);
+
+		fetch.mockImplementation(async () => new Response("unloaded", { status: 400 }));
+		await models.methods.refresh(undefined);
+		expect(models.getState().models["llama_local/qwen4-agent"]).toMatchObject({
+			variants: ["low", "high", "xhigh"],
+			defaultVariant: "high",
+		});
+	});
+
+	it("keeps cached llama.cpp efforts while a catalog refresh is still probing", async () => {
+		const fake = createFakeKiloClient({
+			list: {
+				all: [
+					{
+						id: "llama_local",
+						name: "Llama Local",
+						source: "config",
+						models: {
+							"qwen4-agent": {
+								id: "qwen4-agent",
+								name: "Qwen4 Coder",
+								capabilities: { reasoning: true, attachment: true },
+								variants: {
+									none: {},
+									low: {},
+									medium: {},
+									high: {},
+									xhigh: {},
+									max: {},
+								},
+							},
+						},
+					},
+				],
+				connected: ["llama_local"],
+			},
+			config: {
+				provider: {
+					llama_local: {
+						npm: "@ai-sdk/openai-compatible",
+						name: "Llama Local",
+						options: { baseURL: "http://localhost:9931" },
+						models: { "qwen4-agent": { name: "Qwen4 Coder", reasoning: true } },
+					},
+				},
+			},
+		});
+		let holdProbe = false;
+		let releaseProbe: (() => void) | undefined;
+		const fetch = vi.fn<typeof globalThis.fetch>(async (input) => {
+			const url = String(input);
+			if (holdProbe && url.includes("/props?")) {
+				await new Promise<void>((resolve) => {
+					releaseProbe = resolve;
+				});
+			}
+			if (url.includes("/props?")) {
+				return new Response(
+					JSON.stringify({
+						chat_template_caps: {
+							supports_reasoning_effort: true,
+							reasoning_effort_levels: ["low", "high", "xhigh"],
+							reasoning_effort_rejected: ["minimal", "medium", "max"],
+						},
+					}),
+					{ status: 200 },
+				);
+			}
+			if (url.endsWith("/models")) {
+				return new Response(
+					JSON.stringify({
+						data: [
+							{
+								id: "qwen4-agent",
+								status: {
+									preset: `[qwen4-agent]\nchat-template-kwargs = {"reasoning_effort": "high"}\n`,
+								},
+							},
+						],
+					}),
+					{ status: 200 },
+				);
+			}
+			return new Response("missing", { status: 404 });
+		});
+		const { models, readsSettled } = await bootModels({ fake, fetch });
+		await readsSettled(1);
+		await vi.waitFor(() =>
+			expect(models.getState().models["llama_local/qwen4-agent"]).toMatchObject({
+				variants: ["low", "high", "xhigh"],
+				defaultVariant: "high",
+			}),
+		);
+
+		holdProbe = true;
+		const refresh = models.methods.refresh(undefined);
+		await readsSettled(2);
+		await vi.waitFor(() => expect(releaseProbe).toBeTypeOf("function"));
+		expect(models.getState().models["llama_local/qwen4-agent"]).toMatchObject({
+			variants: ["low", "high", "xhigh"],
+			defaultVariant: "high",
+		});
+		releaseProbe?.();
+		await refresh;
+	});
+
 	it("reads the AI providers and their models once the server is ready", async () => {
 		const { models, readsSettled, connections } = await bootModels();
 		await readsSettled(1);
@@ -479,6 +662,7 @@ describe("AI providers and models", () => {
 	it("runs one more read for refreshes that come during a read", async () => {
 		const { models, fake, readsSettled } = await bootModels();
 		await readsSettled(1);
+		await vi.waitFor(() => expect(models.getState().ready).toBe(true));
 		let open!: () => void;
 		fake.listGate = new Promise((resolve) => (open = resolve));
 

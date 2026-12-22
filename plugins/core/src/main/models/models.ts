@@ -19,6 +19,12 @@ import {
 } from "../../contracts";
 import { mapAiProviderList } from "./ai-provider-list";
 import {
+	applyCachedLlamaReasoning,
+	applyLlamaReasoning,
+	needsLlamaReasoningProbe,
+	type CachedLlamaReasoning,
+} from "./apply-llama-reasoning";
+import {
 	authorizeAiProviderOAuth,
 	completeAiProviderOAuth,
 	connectAiProvider,
@@ -37,7 +43,10 @@ import { presentEnvNames } from "./present-env";
  *
  * AI providers and models are read from the running Kilo server
  * (`provider.list` and the user's global config), through kilo.core's own
- * `kilo.core/server` connection. Reads happen when the server becomes ready,
+ * `kilo.core/server` connection. Custom and plugin-contributed providers
+ * whose config has a llama.cpp `baseURL` are then asked for `/props`
+ * reasoning efforts, which replace the CLI fallback list. Reads happen when
+ * the server becomes ready,
  * on `refresh()`, after this area's own mutations, when the signed-in
  * account or its organisation changes (`kilo.core/account`, optional) and
  * when `kilo.core/ai-provider` contributions change. Reads never overlap:
@@ -123,6 +132,8 @@ export async function activateModels(sdk: PluginSdk, options: ModelsOptions): Pr
 	let gatewayRead: Promise<void> | undefined;
 	let reading: Promise<void> | undefined;
 	let readAgain = false;
+	let readGeneration = 0;
+	const llamaReasoning = new Map<string, CachedLlamaReasoning>();
 	/** A read is waiting for the server, so the server becoming ready needs no read of its own. */
 	let connecting = false;
 	let startServerOnNextRead = false;
@@ -273,6 +284,15 @@ export async function activateModels(sdk: PluginSdk, options: ModelsOptions): Pr
 		return windows;
 	}
 
+	function contributedDefaultVariants(): Record<string, Readonly<Record<string, string>>> {
+		const variants: Record<string, Readonly<Record<string, string>>> = {};
+		for (const contribution of sdk.extensions.list(AiProviderPoint)) {
+			const stated = contribution.implementation?.read()?.defaultVariants;
+			if (stated) variants[contribution.metadata.aiProviderId] = stated;
+		}
+		return variants;
+	}
+
 	function assertManagedHere(aiProviderId: string): void {
 		if (aiProviderId === KILO_AI_PROVIDER_ID) {
 			throw new KernelError("BUSINESS", "Kilo's gateway is connected by signing in to Kilo.");
@@ -329,6 +349,7 @@ export async function activateModels(sdk: PluginSdk, options: ModelsOptions): Pr
 	async function readOnce(startServer: boolean, forAccount: number): Promise<void> {
 		const server = modelsCtx!.domainObjects.get(KiloServer);
 		if (!startServer && server?.getState().status !== "ready") return;
+		const generation = ++readGeneration;
 		connecting = true;
 		const client = await connectClient().finally(() => {
 			connecting = false;
@@ -345,19 +366,35 @@ export async function activateModels(sdk: PluginSdk, options: ModelsOptions): Pr
 			return;
 		}
 		emptyListReads = 0;
+		const contributed = contributedAiProviders();
 		const mapped = mapAiProviderList({
 			list,
 			config,
-			contributed: contributedAiProviders(),
+			contributed,
 			contributedContextWindows: contributedContextWindows(),
+			contributedDefaultVariants: contributedDefaultVariants(),
 			authMethods,
 		});
+		const published = {
+			...mapped,
+			models: applyCachedLlamaReasoning(mapped.models, llamaReasoning),
+		};
 		models.update(({ configuredModel: _previous, ...state }) => ({
 			...state,
 			ready: true,
 			followingAccount: state.followingAccount && forAccount !== accountChanges,
-			...mapped,
+			...published,
 		}));
+		if (!needsLlamaReasoningProbe(mapped.models, config, contributed)) return;
+		const modelsWithReasoning = await applyLlamaReasoning(
+			mapped.models,
+			config,
+			options.fetch,
+			contributed,
+			llamaReasoning,
+		);
+		if (generation !== readGeneration) return;
+		models.update((state) => ({ ...state, models: modelsWithReasoning }));
 	}
 
 	function readAutomatically(): void {

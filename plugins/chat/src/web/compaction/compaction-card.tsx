@@ -92,7 +92,7 @@ function reasonText(compaction: CompactionData): string {
 	const outcome =
 		compaction.status === "complete"
 			? "earlier messages were summarized"
-			: "Kilo began summarizing earlier messages";
+			: "Semafour began summarizing earlier messages";
 	if (compaction.overflow) {
 		return `The model's context limit was reached, so the reply above was cut off and ${outcome}.`;
 	}
@@ -117,7 +117,7 @@ function StatusIcon({ status }: { status: CompactionStatus }) {
 }
 
 /**
- * One compaction: why it ran, what Kilo kept word for word, the provider's
+ * One compaction: why it ran, what Semafour kept word for word, the provider's
  * overflow message when this app saw it, and the summary, folded. Inside a
  * settled turn's fold it renders nothing: the fold shows it below instead.
  */

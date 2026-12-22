@@ -30,6 +30,17 @@ const models: ModelOption[] = [
 			{ id: "max", name: "Max" },
 		],
 	},
+	{
+		id: "qwen4",
+		name: "Qwen4 Coder",
+		efforts: [
+			{ id: "low", name: "Low" },
+			{ id: "medium", name: "Med" },
+			{ id: "high", name: "High" },
+			{ id: "xhigh", name: "xHigh" },
+		],
+		defaultEffort: "high",
+	},
 ];
 
 describe("resolveModelEffort", () => {
@@ -53,5 +64,24 @@ describe("resolveModelEffort", () => {
 		expect(resolveModelEffort(models, "high-only", "low")).toBe("high");
 		expect(resolveModelEffort(models, "no-medium", undefined)).toBe("high");
 		expect(resolveModelEffort(models, "no-medium", "medium")).toBe("high");
+	});
+
+	it("uses the model's provider default instead of medium", () => {
+		expect(resolveModelEffort(models, "qwen4", undefined)).toBe("high");
+		expect(resolveModelEffort(models, "qwen4", "xhigh")).toBe("xhigh");
+	});
+
+	it("drops a remembered effort the model no longer supports", () => {
+		const qwen = {
+			id: "qwen4-live",
+			name: "Qwen4 Coder",
+			efforts: [
+				{ id: "low", name: "Low" },
+				{ id: "high", name: "High" },
+				{ id: "xhigh", name: "xHigh" },
+			],
+			defaultEffort: "high",
+		};
+		expect(resolveModelEffort([qwen], "qwen4-live", "medium")).toBe("high");
 	});
 });

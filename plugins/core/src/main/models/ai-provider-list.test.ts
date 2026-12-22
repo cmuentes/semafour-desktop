@@ -389,6 +389,31 @@ describe("mapAiProviderList", () => {
 		expect(models["local-server/shown"]?.contextWindow).toBe(8192);
 	});
 
+	it("carries the default reasoning effort a contributed AI provider states", () => {
+		const { models } = mapAiProviderList({
+			list: {
+				all: [
+					provider("local-server", "custom", {
+						models: {
+							qwen: model("qwen", {
+								variants: { low: {}, high: {}, xhigh: {} },
+								capabilities: { reasoning: true, attachment: false },
+							}),
+						},
+					}),
+				],
+				connected: ["local-server"],
+			},
+			config: {},
+			contributed: new Set(["local-server"]),
+			contributedDefaultVariants: { "local-server": { qwen: "high" } },
+		});
+		expect(models["local-server/qwen"]).toMatchObject({
+			variants: ["low", "high", "xhigh"],
+			defaultVariant: "high",
+		});
+	});
+
 	it("maps provider auth methods, description, priority, and treats OAuth-backed custom source as disconnectable oauth", () => {
 		const openaiOauth = provider("openai", "custom", {
 			name: "OpenAI",
