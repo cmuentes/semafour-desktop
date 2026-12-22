@@ -8,14 +8,15 @@ import { bootAccount, disposeHosts, renderOnboardingStep } from "./test-harness"
 afterEach(disposeHosts);
 
 describe("welcome and terms", () => {
-	it("needs the terms accepted before Get started, then records the acceptance", async () => {
+	it("lets Get started continue without a terms checkbox, then records the acceptance", async () => {
 		const { host, accept } = await bootAccount({ termsAccepted: false });
 		const next = vi.fn();
 		renderOnboardingStep(host, next);
 
 		await expect.element(page.getByTestId("onboarding-welcome")).toBeVisible();
-		await expect.element(page.getByTestId("onboarding-get-started")).toBeDisabled();
-		await page.getByTestId("onboarding-accept-terms").click();
+		await expect.element(page.getByText("Welcome to Semafour")).toBeVisible();
+		await expect.element(page.getByTestId("onboarding-accept-terms")).not.toBeInTheDocument();
+		await expect.element(page.getByTestId("onboarding-get-started")).toBeEnabled();
 		await page.getByTestId("onboarding-get-started").click();
 
 		await vi.waitFor(() => expect(accept).toHaveBeenCalledWith(KILO_TERMS_VERSION));
@@ -28,7 +29,6 @@ describe("welcome and terms", () => {
 		const next = vi.fn();
 		renderOnboardingStep(host, next);
 
-		await page.getByTestId("onboarding-accept-terms").click();
 		await page.getByTestId("onboarding-get-started").click();
 
 		await expect

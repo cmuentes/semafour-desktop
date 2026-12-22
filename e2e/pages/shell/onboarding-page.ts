@@ -16,7 +16,6 @@ import { onboardingData } from "../../testdata/onboarding.js";
 export class OnboardingPage {
 	private readonly overlay = () => getLocatorByTestId("onboarding-overlay");
 	private readonly welcome = () => getLocatorByTestId("onboarding-welcome");
-	private readonly acceptTermsBox = () => getLocatorByTestId("onboarding-accept-terms");
 	private readonly getStarted = () => getLocatorByTestId("onboarding-get-started");
 	private readonly signedIn = () => getLocatorByTestId("onboarding-signed-in");
 	private readonly continueButton = () => getLocatorByTestId("onboarding-continue");
@@ -29,21 +28,19 @@ export class OnboardingPage {
 	async verifyWelcomeShown(): Promise<void> {
 		await expectElementToBeVisible(
 			this.overlay(),
-			"First-run onboarding should cover the app while the terms are not accepted",
+			"First-run onboarding should cover the app on a fresh profile",
 		);
 		await expectElementToBeVisible(this.welcome(), "Onboarding should open on the welcome step");
 	}
 
-	/** Get started stays disabled until the terms box is checked. */
-	async acceptTerms(): Promise<void> {
-		await click(this.acceptTermsBox());
+	async continueFromWelcome(): Promise<void> {
 		await expectElementToBeEnabled(
 			this.getStarted(),
-			"Get started should be enabled once the terms are accepted",
+			"Get started should be enabled on the welcome step",
 		);
 		await click(this.getStarted());
 		await expectElementToBeHidden(this.welcome(), {
-			message: "Accepting the terms should move past the welcome step",
+			message: "Get started should move past the welcome step",
 		});
 	}
 

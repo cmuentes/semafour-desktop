@@ -48,7 +48,7 @@ function WorkspaceOnboardingStep({ next, children }: OnboardingStepProps) {
 	return children({
 		title: "Create a workspace",
 		subtitle:
-			"Point Kilo at the folders you want the agent to work in. You can add more workspaces anytime.",
+			"Point Semafour at the folders you want the agent to work in. You can add more workspaces anytime.",
 		body: (
 			<ScreensViewport>
 				{chosen ? (

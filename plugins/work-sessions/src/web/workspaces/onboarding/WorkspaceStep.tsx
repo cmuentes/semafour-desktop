@@ -121,11 +121,11 @@ export function WorkspacePreview({ draft }: { draft: WorkspaceDraft | null }) {
 					<span className="text-foreground size-3.5 shrink-0">
 						<KiloLogo />
 					</span>
-					Kilo
+					Semafour
 				</span>
 			</div>
 			<p className="text-muted-foreground text-center text-xs">
-				Kilo reads and edits only the folders in this workspace.
+				Semafour reads and edits only the folders in this workspace.
 			</p>
 		</div>
 	);

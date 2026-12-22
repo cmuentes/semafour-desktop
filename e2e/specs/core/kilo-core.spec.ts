@@ -2,7 +2,7 @@ import { test } from "../../fixtures/core.js";
 import { coreData } from "../../testdata/core.js";
 
 test.describe("kilo.core @smoke @packaged", () => {
-	test("starts the packaged Kilo server once the terms are accepted and signs in the e2e identity", async ({
+	test("starts the packaged Kilo server once Get started is clicked and signs in the e2e identity", async ({
 		appShellPage,
 		onboardingPage,
 		externalAiAppsPage,
@@ -12,7 +12,7 @@ test.describe("kilo.core @smoke @packaged", () => {
 	}) => {
 		test.setTimeout(240_000);
 		await onboardingPage.verifyWelcomeShown();
-		await onboardingPage.acceptTerms();
+		await onboardingPage.continueFromWelcome();
 		await onboardingPage.verifySignInStepAbsent();
 		await onboardingPage.chooseWorkStyle();
 		await onboardingPage.skipWorkspace();

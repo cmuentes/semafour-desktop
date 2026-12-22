@@ -92,7 +92,6 @@ export class UtsAuthPage {
 
 	private readonly onboardingOverlay = () => getLocatorByTestId("onboarding-overlay");
 	private readonly onboardingWelcome = () => getLocatorByTestId("onboarding-welcome");
-	private readonly onboardingTerms = () => getLocatorByTestId("onboarding-accept-terms");
 	private readonly onboardingGetStarted = () => getLocatorByTestId("onboarding-get-started");
 	private readonly onboardingSignedIn = () => getLocatorByTestId("onboarding-signed-in");
 	private readonly onboardingContinue = () => getLocatorByTestId("onboarding-continue");
@@ -731,25 +730,20 @@ export class UtsAuthPage {
 		await expectElementToBeVisible(this.onboardingWelcome(), {
 			message: "Onboarding should open on the welcome step",
 		});
-		await expectElementToBeDisabled(
+		await expectElementToBeEnabled(
 			this.onboardingGetStarted(),
-			"Get started should stay disabled until the terms are accepted",
+			"Get started should be enabled on the welcome step",
 		);
 	}
 
-	/** Accepts the terms through the checkbox, which enables Get started. */
-	async acceptWelcomeTerms(): Promise<void> {
-		// A resumed profile already has them accepted; clicking again would uncheck.
-		if ((await getAttribute(this.onboardingTerms(), "aria-checked")) !== "true") {
-			await click(this.onboardingTerms());
-		}
+	async continueFromWelcome(): Promise<void> {
 		await expectElementToBeEnabled(
 			this.onboardingGetStarted(),
-			"Accepting the terms should enable Get started",
+			"Get started should be enabled on the welcome step",
 		);
 		await click(this.onboardingGetStarted());
 		await expectElementToBeHidden(this.onboardingWelcome(), {
-			message: "Accepting the terms should leave the welcome step",
+			message: "Get started should leave the welcome step",
 			timeout: utsAuthTimeouts.accountSettledMs,
 		});
 	}
@@ -764,7 +758,7 @@ export class UtsAuthPage {
 				{ message: "Onboarding should show the welcome or sign-in step" },
 			)
 			.toBe(true);
-		if (await isElementVisible(this.onboardingWelcome())) await this.acceptWelcomeTerms();
+		if (await isElementVisible(this.onboardingWelcome())) await this.continueFromWelcome();
 	}
 
 	async verifySignInWithKiloStep(): Promise<void> {
