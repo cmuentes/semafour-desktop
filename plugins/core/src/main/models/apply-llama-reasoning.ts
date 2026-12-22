@@ -89,11 +89,12 @@ export async function applyLlamaReasoning(
 			const entry = config.provider?.[model.aiProviderId];
 			const baseURL = providerBaseURL(entry);
 			if (!baseURL) return;
+			const headers = providerHeaders(entry);
 			const caps = await probeLlamaReasoningCaps({
 				fetch,
 				baseURL,
 				modelId: model.modelId,
-				headers: providerHeaders(entry),
+				...(headers ? { headers } : {}),
 			});
 			const cached = caps
 				? { variants: caps.levels, defaultVariant: caps.defaultEffort }
