@@ -3,6 +3,7 @@ import { memo, type FC } from "react";
 
 import { Alert, AlertTitle } from "@semafour/ui/components/alert";
 import { Button } from "@semafour/ui/components/button";
+import { MarkdownContent } from "@semafour/ui/components/markdown-content";
 import { Skeleton } from "@semafour/ui/components/skeleton";
 import { cn } from "@semafour/ui/lib/utils";
 
@@ -11,7 +12,6 @@ import { OPTIMISTIC_AGENT_CATALOG } from "../selection/agent-catalog";
 import { ApprovePlanButton } from "./ApprovePlanButton";
 import { buildCollapsedProposedPlanPreviewMarkdown, proposedPlanTitle } from "./plan-markdown";
 import { isCurrentPlanVersion, type PlanProjection } from "./plan-projection";
-import { PlanMarkdown } from "./PlanMarkdown";
 import { useApprovePlan } from "./use-approve-plan";
 import { useOpenPlanPane } from "./open-plan-pane";
 import { usePlanContent } from "./use-plan-content";
@@ -126,7 +126,7 @@ export const PlanCard: FC<PlanCardProps> = memo(({ projection }) => {
 							)}
 							data-qa-id="kilo-plan-preview"
 						>
-							<PlanMarkdown text={preview} />
+							<MarkdownContent text={preview} />
 						</div>
 					) : null}
 

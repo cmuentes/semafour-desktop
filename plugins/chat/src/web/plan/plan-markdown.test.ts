@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
 	buildCollapsedProposedPlanPreviewMarkdown,
+	openedPlanMarkdown,
 	proposedPlanTitle,
 	stripDisplayedPlanMarkdown,
 } from "./plan-markdown";
@@ -45,6 +46,14 @@ describe("stripDisplayedPlanMarkdown", () => {
 	it("preserves non-summary headings after dropping the title heading", () => {
 		expect(stripDisplayedPlanMarkdown("# Integrate RPC\n\n## Scope\n\n- step 1\n")).toBe(
 			"## Scope\n\n- step 1",
+		);
+	});
+});
+
+describe("openedPlanMarkdown", () => {
+	it("keeps the document title heading for the opened plan", () => {
+		expect(openedPlanMarkdown("# Integrate RPC\n\n## Scope\n\n- step 1\n")).toBe(
+			"# Integrate RPC\n\n## Scope\n\n- step 1",
 		);
 	});
 });

@@ -121,7 +121,9 @@ describe("the plan card", () => {
 				},
 			}),
 		);
-		await expect.element(planPane().getByText("Ship the login fix"), WAIT).toBeVisible();
+		await expect
+			.element(planPane().getByRole("heading", { name: "Ship the login fix" }), WAIT)
+			.toBeVisible();
 		await expect.element(planPane().getByText("Patch the session check")).toBeVisible();
 	});
 
@@ -271,12 +273,49 @@ describe("the plan pane", () => {
 		});
 
 		await expect.element(planPane().getByText("Patch the session check"), WAIT).toBeVisible();
+		expect(planPane().element().querySelector("h1")?.textContent).toBe("Ship the login fix");
 		fake.askQuestion("ses_a", planFollowup("que_pane"));
 		await planPane().getByTestId("chat-pane-plan-approve").click(WAIT);
 
 		await expect
 			.poll(() => fake.requestsTo("POST", "/question/que_pane/reply")[0]?.body, WAIT)
 			.toEqual({ answers: [["Continue here"]] });
+	});
+
+	it("renders the opened plan as a document with a sequence diagram", async () => {
+		const markdown = [
+			"# Ship the login fix",
+			"",
+			"## Scope",
+			"",
+			"### Session check",
+			"",
+			"#### Cookie path",
+			"",
+			"```mermaid",
+			"sequenceDiagram",
+			"  participant User",
+			"  participant App",
+			"  User->>App: Open plan",
+			"```",
+		].join("\n");
+		await show(server(planTurn([writePlan(markdown), planExit()])), {
+			otherPanes: [planPaneOf("ses_a")],
+		});
+
+		await expect
+			.element(planPane().getByRole("heading", { level: 1, name: "Ship the login fix" }), WAIT)
+			.toBeVisible();
+		await expect
+			.element(planPane().getByRole("heading", { level: 3, name: "Session check" }))
+			.toBeVisible();
+		await expect
+			.element(planPane().getByRole("heading", { level: 4, name: "Cookie path" }))
+			.toBeVisible();
+		await expect
+			.element(planPane().getByRole("img", { name: "Mermaid diagram" }), { timeout: 15_000 })
+			.toBeVisible();
+		expect(planPane().element().querySelector('[data-qa-id="mermaid-diagram"] svg')).not.toBeNull();
 	});
 
 	it("reads the plan in Reading Mode from its paragraph rail, with Aa inside Reading Mode only", async () => {

@@ -27,7 +27,7 @@ import {
 import { PaneFocusRail } from "../reading/reading-ui";
 import { useFocusSource } from "../reading/use-focus-source";
 import { ApprovePlanButton } from "./ApprovePlanButton";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "./plan-markdown";
+import { openedPlanMarkdown, proposedPlanTitle } from "./plan-markdown";
 import {
 	isCurrentPlanVersion,
 	resolveDisplayedPlan,
@@ -122,7 +122,7 @@ function PlanRevision({
 	const { markdown, isLoading, isError } = usePlanContent(projection);
 
 	const title = proposedPlanTitle(markdown) ?? "Plan";
-	const body = markdown ? stripDisplayedPlanMarkdown(markdown) : "";
+	const body = markdown ? openedPlanMarkdown(markdown) : "";
 	const canApprove =
 		projection.status === "ready" && isCurrentPlanVersion(planThread, projection.anchorCallId);
 	const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
